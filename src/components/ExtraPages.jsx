@@ -27,8 +27,8 @@ const CONTACT = {
   whatsappDisplay: '+201558334626',
   whatsappHref:
     'https://wa.me/201558334626?text=أهلًا،%20محتاج%20أعرف%20أنسب%20حل%20لموقعي%20أو%20متجري.%20ممكن%20تفاصيل%20الباقات%20والخطوات؟',
-  facebook: 'https://www.facebook.com/cart.makerss/?ref=PROFILE_EDIT_xav_ig_profile_page_web#',
-  instagram: 'https://www.instagram.com/cart.makers/',
+  facebook: 'https://www.facebook.com/cart.makerss/',
+  instagram: 'https://www.instagram.com/car.tmakers/',
   tiktok: 'https://www.tiktok.com/@cart.makers',
 };
 
@@ -127,11 +127,10 @@ function ContactFooter() {
    ============================================================================ */
 
 const PLATFORMS = [
-  { id: 'WordPress', label: 'WordPress', note: 'موقع تعريفي أو منصة محتوى' },
+  { id: 'WordPress', label: 'WordPress', note: 'موقع شركة أو خدمات احترافي' },
   { id: 'WooCommerce', label: 'WooCommerce', note: 'متجر إلكتروني مملوك بالكامل' },
-  { id: 'Shopify', label: 'Shopify', note: 'متجر سريع للتوسع' },
-  { id: 'Salla', label: 'Salla', note: 'تخصيص متاجر السعودية' },
-  { id: 'Zid', label: 'Zid', note: 'تجهيز وربط متاجر الخليج' },
+  { id: 'Landing Page', label: 'Landing Page', note: 'صفحة هبوط للحملات الإعلانية' },
+  { id: 'Redesign', label: 'تطوير موقع حالي', note: 'تحسين السرعة والـ Checkout' },
 ];
 
 const PACKAGES = [
@@ -186,7 +185,7 @@ export function ContactUsPage({ selectedSite, onSelectSite }) {
       return;
     }
     if (phone.trim().length < 7) {
-      setError('من فضلك اكتب رقم هاتف صحيح (مصر أو الخليج).');
+      setError('من فضلك اكتب رقم موبايل أو واتساب صحيح.');
       return;
     }
 
@@ -293,7 +292,7 @@ export function ContactUsPage({ selectedSite, onSelectSite }) {
               </span>
               <div>
                 <small>ساعات العمل</small>
-                <strong>السبت – الخميس · القاهرة والخليج</strong>
+                <strong>السبت – الخميس · القاهرة، مصر</strong>
               </div>
             </div>
           </div>
@@ -392,7 +391,7 @@ export function ContactUsPage({ selectedSite, onSelectSite }) {
                         autoComplete="tel"
                         inputMode="tel"
                         dir="ltr"
-                        placeholder="01xxxxxxxxx / +9665xxxxxxxx"
+                        placeholder="01xxxxxxxxx"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                       />
@@ -859,17 +858,17 @@ export function AboutUsPage() {
           <div className="ep-hero-copy">
             <div className="section-kicker lime">ABOUT CARTMAKERS</div>
             <h1>
-              ليش بنبني أنظمة تجارة ومواقع
+              ليه بنبني مواقع ومتاجر
               <br />
-              <em>تشتغل فعلًا مش مجرد شكل؟</em>
+              <em>تشتغل وتبيع فعلًا مش مجرد شكل؟</em>
             </h1>
             <p className="ep-hero-lede">
-              لأن الموقع الجميل اللي مبيبيعش أو بيضيع فيه العميل عند الـ Checkout هو تكلفة، مش استثمار. في{' '}
-              <bdi dir="ltr">CartMakers</bdi> بنبدأ من رحلة الشراء والتشغيل، وبعدها نلبّسها هوية تليق ببراندك.
+              لأن الموقع الجميل اللي مبيبيعش أو بيضيع فيه العميل عند الطلب هو تكلفة، مش استثمار. في{' '}
+              <bdi dir="ltr">CartMakers</bdi> بنبدأ من رحلة العميل في السوق المصري، وبعدها نلبّسها هوية تليق ببراندك.
             </p>
             <div className="ep-hero-badges">
               <span>
-                <Sparkles size={16} /> <bdi dir="ltr">Egypt-first · GCC-ready</bdi>
+                <Sparkles size={16} /> متخصصون في السوق المصري
               </span>
               <span>
                 <Check size={16} /> <bdi dir="ltr">CartMakers · Cart Makers · كارت ميكرز</bdi>
@@ -891,7 +890,7 @@ export function AboutUsPage() {
             <div>
               <div className="section-kicker">قصتنا وطريقتنا</div>
               <h2>
-                من مصر إلى الخليج —
+                مبنيين للسوق المصري —
                 <br />
                 <em>أنظمة مبنية على تشغيل حقيقي.</em>
               </h2>
@@ -899,12 +898,10 @@ export function AboutUsPage() {
             <div className="ep-story-copy">
               <p>
                 بدأنا في السوق المصري وفهمنا تحدياته الواقعية: عميل بيتصفح من الموبايل، بيطلب عبر السوشيال أو واتساب،
-                بيحتاج وضوح في السعر والشحن والـ COD، وفريق تشغيل محتاج لوحة تحكم سهلة من غير تعقيد تقني.
+                بيحتاج وضوح في السعر والشحن والـ <bdi dir="ltr">COD</bdi>، وفريق تشغيل محتاج لوحة تحكم سهلة من غير تعقيد تقني.
               </p>
               <p>
-                ومع توسع عملائنا في السعودية والإمارات والبحرين، بنينا خبرة عملية في تجهيز المتاجر والمواقع لتكون{' '}
-                <strong>Egypt-first &amp; GCC-ready</strong> — سواء على WordPress وWooCommerce أو Shopify وسلة وزد، مع
-                ربط بوابات الدفع والشحن والتتبع.
+                تركيزنا الأساسي على <strong><bdi dir="ltr">WordPress</bdi> و<bdi dir="ltr">WooCommerce</bdi></strong> لتجهيز مواقع شركات ومتاجر سريعة ومملوكة بالكامل لك، مربوطة بـ <bdi dir="ltr">Paymob</bdi> و<bdi dir="ltr">InstaPay</bdi> وبوسطة، مع قياس واضح للأداء.
               </p>
             </div>
           </div>

@@ -7,7 +7,6 @@ import {
   Globe,
   Layers,
   Package,
-  Sparkles,
 } from 'lucide-react';
 
 const VERTICALS = [
@@ -15,37 +14,33 @@ const VERTICALS = [
     id: 'fashion',
     label: 'ملابس وبراندات',
     speedScore: '96/100',
-    recommendedPackage: 'Business Website',
+    recommendedPackage: 'Business · 7,000 EGP',
     estimatedLaunch: '7 أيام عمل',
-    stackByMarket: {
-      EGP: ['Paymob', 'InstaPay', 'Bosta', 'WhatsApp COD'],
-      SAR: ['Tabby', 'Tamara', 'Mada / Apple Pay', 'Aramex / SMSA'],
-      AED: ['Tabby', 'Tamara', 'Apple Pay', 'Aramex'],
-    },
+    stack: ['WooCommerce', 'Paymob', 'InstaPay', 'Bosta COD'],
     flow: [
       {
         num: '01',
         tag: 'DEMAND',
-        title: 'حملات Reels وCatalog واضح',
+        title: 'حملات إعلانية وكتالوج واضح',
         detail: 'وصول سريع من الإعلان لصفحة المنتج والمقاسات',
       },
       {
         num: '02',
         tag: 'CONVERSION',
-        title: 'اختيار مقاس وCheckout في خطوة',
+        title: 'اختيار مقاس وطلب في خطوة',
         detail: 'تقليل تردد الموبايل وتأكيد فوري للطلب',
       },
       {
         num: '03',
         tag: 'OPERATIONS',
-        title: 'تأكيد COD وشحن أوتوماتيك',
-        detail: 'ربط البوليصة وتحديث حالة الشحنة على واتساب',
+        title: 'تأكيد الدفع عند الاستلام وشحن بوسطة',
+        detail: 'إصدار البوليصة وتحديث حالة الشحنة على واتساب',
       },
       {
         num: '04',
         tag: 'GROWTH',
-        title: 'إعادة استهداف وRepeat Orders',
-        detail: 'تتبع Meta Pixel وGA4 لرفع قيمة العميل',
+        title: 'إعادة استهداف وطلبات متكررة',
+        detail: 'تتبع Meta Pixel و GA4 لرفع مبيعات متجرك',
       },
     ],
   },
@@ -53,13 +48,9 @@ const VERTICALS = [
     id: 'electronics',
     label: 'إلكترونيات',
     speedScore: '95/100',
-    recommendedPackage: 'Premium Website',
+    recommendedPackage: 'Premium · 10,000 EGP',
     estimatedLaunch: '7–10 أيام عمل',
-    stackByMarket: {
-      EGP: ['Paymob', 'ValU / Installments', 'Bosta', 'WhatsApp COD'],
-      SAR: ['Tabby', 'Tamara', 'Mada / Apple Pay', 'SMSA / Aramex'],
-      AED: ['Tabby', 'Tamara', 'Apple Pay', 'Aramex'],
-    },
+    stack: ['WooCommerce', 'Paymob', 'ValU / تقسيط', 'Bosta'],
     flow: [
       {
         num: '01',
@@ -71,19 +62,19 @@ const VERTICALS = [
         num: '02',
         tag: 'CONVERSION',
         title: 'عرض تقسيط وضمان قبل الدفع',
-        detail: 'بناء ثقة عالية في السلع ذات السعر المرتفع',
+        detail: 'بناء ثقة عالية في المنتجات ذات السعر المرتفع',
       },
       {
         num: '03',
         tag: 'OPERATIONS',
-        title: 'تتبع مخزون وسيريال وشحن مؤمّن',
+        title: 'تتبع مخزون وشحن مؤمّن',
         detail: 'إشعارات فورية وتقليل المرتجعات في التوصيل',
       },
       {
         num: '04',
         tag: 'GROWTH',
-        title: 'Upsell للإكسسوارات والضمان',
-        detail: 'زيادة متوسط قيمة السلة مع كل عملية شراء',
+        title: 'اقتراح إكسسوارات وضمان إضافي',
+        detail: 'زيادة قيمة السلة مع كل عملية شراء',
       },
     ],
   },
@@ -91,37 +82,33 @@ const VERTICALS = [
     id: 'services',
     label: 'عيادات وخدمات',
     speedScore: '98/100',
-    recommendedPackage: 'Business Website',
+    recommendedPackage: 'Business · 7,000 EGP',
     estimatedLaunch: '7 أيام عمل',
-    stackByMarket: {
-      EGP: ['Paymob', 'InstaPay', 'WhatsApp Booking', 'GA4 + Pixel'],
-      SAR: ['Mada / Apple Pay', 'Tabby', 'WhatsApp Booking', 'GA4 + Pixel'],
-      AED: ['Apple Pay', 'Tabby', 'WhatsApp Booking', 'GA4 + Pixel'],
-    },
+    stack: ['WordPress', 'حجز واتساب', 'SEO محلي', 'GA4'],
     flow: [
       {
         num: '01',
         tag: 'DEMAND',
-        title: 'صفحات خدمات وSEO محلي',
-        detail: 'ظهور واضح لخدمات العيادة أو الشركة في جوجل',
+        title: 'ظهور في بحث جوجل وإعلانات السوشيال',
+        detail: 'صفحة خدمة مخصصة تشرح القيمة من أول ثانية',
       },
       {
         num: '02',
         tag: 'CONVERSION',
-        title: 'حجز موعد أو طلب عرض سعر',
-        detail: 'نماذج سريعة بدون تعقيد + تحويل مباشر لواتساب',
+        title: 'حجز موعد أو طلب عرض سعر فوري',
+        detail: 'نماذج سريعة بدون تعقيد أو خطوات مملة',
       },
       {
         num: '03',
         tag: 'OPERATIONS',
-        title: 'تأكيد المواعيد ودفع مسبق',
-        detail: 'تقليل نسبة الغياب وتنظيم جدول الفريق',
+        title: 'تحويل الحجز مباشرة لواتساب',
+        detail: 'تنظيم بيانات العميل وتقليل ضياع الاستفسارات',
       },
       {
         num: '04',
         tag: 'GROWTH',
-        title: 'متابعة الزيارات وتقييمات العملاء',
-        detail: 'قياس تكلفة الحجز الفعلي من كل حملة إعلانية',
+        title: 'تقييمات حقيقية وثقة مستمرة',
+        detail: 'قياس مصدر كل عميل وتحسين تكلفة الحجز',
       },
     ],
   },
@@ -129,139 +116,98 @@ const VERTICALS = [
     id: 'fb',
     label: 'مطاعم ومنتجات غذائية',
     speedScore: '97/100',
-    recommendedPackage: 'Business Website',
-    estimatedLaunch: '7 أيام عمل',
-    stackByMarket: {
-      EGP: ['Paymob', 'InstaPay', 'Local Delivery Zones', 'WhatsApp COD'],
-      SAR: ['Mada / Apple Pay', 'Tamara', 'Local Zones / SMSA', 'WhatsApp'],
-      AED: ['Apple Pay', 'Tabby', 'Local Zones / Aramex', 'WhatsApp'],
-    },
+    recommendedPackage: 'Starter · 5,000 EGP',
+    estimatedLaunch: '5–7 أيام عمل',
+    stack: ['WordPress / WooCommerce', 'منيو سريع', 'InstaPay', 'واتساب'],
     flow: [
       {
         num: '01',
         tag: 'DEMAND',
-        title: 'منيو سريع وخفيف على الموبايل',
-        detail: 'تصفح الأصناف والإضافات في ثواني من السوشيال',
+        title: 'منيو تفاعلي سريع من الموبايل',
+        detail: 'تصفح الأصناف والعروض في ثوانٍ بدون PDF ثقيل',
       },
       {
         num: '02',
         tag: 'CONVERSION',
-        title: 'طلب مباشر بدون عمولة تطبيقات',
-        detail: 'تحديد المنطقة والعنوان وإتمام الطلب في شاشة واحدة',
+        title: 'طلب مباشر مع تحديد المنطقة',
+        detail: 'سلة طلبات واضحة مع الإضافات وتكلفة التوصيل',
       },
       {
         num: '03',
         tag: 'OPERATIONS',
-        title: 'توزيع تلقائي حسب نطاق التوصيل',
-        detail: 'رسائل تأكيد فورية للعميل والمطبخ أو المخزن',
+        title: 'إشعار فوري للفرع وتأكيد التوصيل',
+        detail: 'تقليل أخطاء الطلبات الهاتفية وتسريع التحضير',
       },
       {
         num: '04',
         tag: 'GROWTH',
-        title: 'عروض إعادة الطلب والباقات',
-        detail: 'تحويل عملاء أول مرة إلى طلبات أسبوعية متكررة',
+        title: 'عروض أسبوعية وإعادة طلب بضغطة',
+        detail: 'تحويل الزبون العابر لعميل دائم يطلب كل أسبوع',
       },
     ],
   },
 ];
 
-const MARKETS = [
-  { id: 'EGP', code: 'EGP', label: 'مصر' },
-  { id: 'SAR', code: 'SAR', label: 'السعودية' },
-  { id: 'AED', code: 'AED', label: 'الإمارات' },
-];
-
 export function InteractiveHeroControlRoom() {
-  const [activeVerticalId, setActiveVerticalId] = useState('fashion');
-  const [activeMarketId, setActiveMarketId] = useState('EGP');
-  const [activeFlowIndex, setActiveFlowIndex] = useState(3);
+  const [verticalId, setVerticalId] = useState('fashion');
+  const [activeStage, setActiveStage] = useState(0);
 
-  const vertical =
-    VERTICALS.find((item) => item.id === activeVerticalId) || VERTICALS[0];
-  const market =
-    MARKETS.find((item) => item.id === activeMarketId) || MARKETS[0];
-  const stack = vertical.stackByMarket[market.id] || vertical.stackByMarket.EGP;
+  const vertical = VERTICALS.find((v) => v.id === verticalId) || VERTICALS[0];
 
   return (
-    <div className="icr-card" aria-label="Commerce Control Room">
+    <aside className="hero-panel icr-card" aria-label="معاينة نظام التجارة والموقع">
       <div className="icr-header">
-        <div className="icr-title">
-          <span>COMMERCE CONTROL ROOM</span>
-          <small>LIVE SYSTEM PREVIEW</small>
-        </div>
-        <div className="icr-live-badge">
-          <span className="icr-pulse" aria-hidden="true" />
-          <span>{market.code} · LIVE</span>
-        </div>
+        <span className="icr-title">
+          <bdi dir="ltr">COMMERCE CONTROL ROOM</bdi>
+        </span>
+        <span className="icr-live-badge" dir="ltr">
+          <i className="icr-pulse" aria-hidden="true" /> EGP · LIVE
+        </span>
       </div>
 
       <div className="icr-controls">
-        <div className="icr-tabs" role="tablist" aria-label="اختر مجال النشاط">
-          {VERTICALS.map((item) => {
-            const isSelected = item.id === vertical.id;
+        <div className="icr-tabs" role="tablist" aria-label="اختر مجال نشاطك">
+          {VERTICALS.map((v) => {
+            const isActive = v.id === vertical.id;
             return (
               <button
-                key={item.id}
+                key={v.id}
                 type="button"
                 role="tab"
-                aria-selected={isSelected}
-                className={isSelected ? 'icr-tab active' : 'icr-tab'}
-                onClick={() => setActiveVerticalId(item.id)}
+                aria-selected={isActive}
+                className={isActive ? 'icr-tab active' : 'icr-tab'}
+                onClick={() => {
+                  setVerticalId(v.id);
+                  setActiveStage(0);
+                }}
               >
-                {item.label}
+                {v.label}
               </button>
             );
           })}
-        </div>
-
-        <div className="icr-markets" role="group" aria-label="اختر السوق والعملة">
-          <span className="icr-markets-label">
-            <Globe size={13} aria-hidden="true" />
-            السوق:
-          </span>
-          <div className="icr-markets-group">
-            {MARKETS.map((item) => {
-              const isSelected = item.id === market.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  className={isSelected ? 'icr-market-btn active' : 'icr-market-btn'}
-                  onClick={() => setActiveMarketId(item.id)}
-                >
-                  <b>{item.code}</b>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </div>
 
       <div className="icr-metrics">
         <div className="icr-metric">
           <span className="icr-metric-label">
-            <Gauge size={13} aria-hidden="true" />
-            LIGHTHOUSE SPEED
+            <Gauge size={13} aria-hidden="true" /> سرعة الموبايل المستهدفة
           </span>
-          <strong className="icr-metric-value icr-metric-value--lime">
+          <strong className="icr-metric-value icr-metric-value--lime" dir="ltr">
             {vertical.speedScore}
           </strong>
         </div>
-
         <div className="icr-metric">
           <span className="icr-metric-label">
-            <Package size={13} aria-hidden="true" />
-            الباقة الأنسب
+            <Package size={13} aria-hidden="true" /> الباقة الأنسب
           </span>
-          <strong className="icr-metric-value">{vertical.recommendedPackage}</strong>
+          <strong className="icr-metric-value" dir="ltr">
+            {vertical.recommendedPackage}
+          </strong>
         </div>
-
         <div className="icr-metric">
           <span className="icr-metric-label">
-            <Clock size={13} aria-hidden="true" />
-            الإطلاق المتوقع
+            <Clock size={13} aria-hidden="true" /> مدة التنفيذ
           </span>
           <strong className="icr-metric-value">{vertical.estimatedLaunch}</strong>
         </div>
@@ -269,56 +215,61 @@ export function InteractiveHeroControlRoom() {
 
       <div className="icr-stack">
         <span className="icr-stack-label">
-          <Layers size={13} aria-hidden="true" />
-          STACK {market.label} ({market.code})
+          <Layers size={13} aria-hidden="true" /> التكاملات الجاهزة لمصر
         </span>
         <div className="icr-stack-list">
-          {stack.map((tech) => (
-            <span key={tech} className="icr-stack-badge">
-              {tech}
+          {vertical.stack.map((item) => (
+            <span className="icr-stack-badge" key={item}>
+              <bdi dir="ltr">{item}</bdi>
             </span>
           ))}
         </div>
       </div>
 
-      <div className="icr-flow" aria-label="مراحل نظام البيع">
-        {vertical.flow.map((step, index) => {
-          const isActive = index === activeFlowIndex;
+      <div className="icr-flow" role="list">
+        {vertical.flow.map((step, idx) => {
+          const isCurrent = activeStage === idx;
           return (
             <button
               key={step.num}
               type="button"
-              className={isActive ? 'icr-flow-item active' : 'icr-flow-item'}
-              onClick={() => setActiveFlowIndex(index)}
+              role="listitem"
+              className={isCurrent ? 'icr-flow-item active' : 'icr-flow-item'}
+              onClick={() => setActiveStage(idx)}
             >
-              <b className="icr-flow-num">{step.num}</b>
+              <span className="icr-flow-num" dir="ltr">
+                {step.num}
+              </span>
               <div className="icr-flow-copy">
-                <span>{step.title}</span>
+                <span className="icr-flow-tag" dir="ltr">
+                  {step.tag}
+                </span>
+                <strong>{step.title}</strong>
                 <small>{step.detail}</small>
               </div>
-              <em className="icr-flow-tag">{step.tag}</em>
             </button>
           );
         })}
       </div>
 
       <div className="icr-actions">
-        <a href="#packages" className="icr-cta-primary">
-          <Sparkles size={15} aria-hidden="true" />
-          اختار الباقة المناسبة
-          <ArrowLeft size={15} aria-hidden="true" />
+        <a className="icr-cta-primary" href="#packages">
+          اختار الباقة المناسبة <ArrowLeft size={16} aria-hidden="true" />
         </a>
-        <a href="#portfolio" className="icr-cta-secondary">
-          شوف نماذج حية
-          <ChevronLeft size={15} aria-hidden="true" />
+        <a className="icr-cta-secondary" href="#portfolio">
+          شوف أعمالنا <ChevronLeft size={15} aria-hidden="true" />
         </a>
       </div>
 
       <div className="icr-foot">
-        <span>نظام مبني على سرعة الموبايل، وضوح الدفع، وتتبع الأرقام.</span>
-        <span className="icr-foot-code">READY / 2026</span>
+        <span>
+          <Globe size={12} aria-hidden="true" /> جاهز للسوق المصري
+        </span>
+        <span className="icr-foot-code" dir="ltr">
+          WORDPRESS · WOOCOMMERCE
+        </span>
       </div>
-    </div>
+    </aside>
   );
 }
 

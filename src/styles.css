@@ -591,3 +591,37 @@ bdi[dir="ltr"]{unicode-bidi:isolate;display:inline-block}
   .ep-form-wrap,.ep-featured-card,.ep-cta-banner{padding:20px}
   .ep-clause-row{grid-template-columns:1fr;gap:12px;padding:18px}
 }
+
+/* QA & Audit Critical Fixes (P0/P1/P2) */
+html,body{overflow-x:hidden;max-width:100%}
+.eyebrow,.section-kicker,.form-step,.form-time,.summary-label,.icr-title,.icr-live-badge,.icr-metric-value,.icr-stack-badge,.icr-flow-num,.icr-flow-tag,.icr-foot-code,.ep-kicker-mono,.blueprint-kicker,.pb-tab-price,.pb-mini-tab span{font-family:'DM Mono','IBM Plex Sans Arabic',sans-serif}
+
+/* Fix mobile hamburger drawer overflow (360px) */
+@media(max-width:850px){
+  .nav-links.open{position:fixed;inset:76px 0 0 0;width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto;z-index:60;box-sizing:border-box}
+}
+
+/* Fix 1366x768 Hero above-the-fold fit */
+.hero{padding-top:24px;padding-bottom:24px}
+.hero-copy h1{font-size:clamp(32px,3.6vw,52px);line-height:1.15}
+
+/* Fix /projects/:slug blueprint overlap */
+.project-blueprint{margin-top:28px!important;position:relative;z-index:1}
+
+/* Fix /blog filter pills & category badge contrast */
+.ep-filter-pill{min-height:44px;color:var(--ink)!important;background:#fff!important;border:1px solid #cbd5e1!important;opacity:1!important}
+.ep-filter-pill.active{background:var(--ink)!important;color:var(--lime)!important;border-color:var(--ink)!important}
+.ep-cat-badge{background:var(--ink)!important;color:var(--lime)!important}
+
+/* Enforce >= 44px tap targets on mobile */
+.menu-toggle,.icr-tab,.pbar-filter-btn,.pb-mini-tab,.ep-pill,.portfolio-filters button,.slider-buttons button,.nav-cta{min-height:44px}
+.menu-toggle{min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Single compact WhatsApp float with zero CTA overlap */
+.whatsapp-float{bottom:16px;left:16px;right:auto;z-index:45;min-height:46px}
+@media(max-width:850px){
+  .whatsapp-float{left:14px;right:auto;bottom:14px;width:48px;height:48px;padding:0;justify-content:center}
+  .whatsapp-float span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+}
+main{padding-bottom:24px}
+.footer{padding-bottom:88px}

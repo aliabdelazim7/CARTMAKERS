@@ -56,45 +56,27 @@ const GUARANTEES = [
   },
 ];
 
-const MARKETS = [
-  { code: 'EGP', label: 'مصر', flagLabel: 'EGP مصر' },
-  { code: 'SAR', label: 'السعودية', flagLabel: 'SAR السعودية' },
-  { code: 'AED', label: 'الإمارات', flagLabel: 'AED الإمارات' },
-];
-
 const PACKAGES = [
   {
     id: 'wp-5000',
     name: 'Starter Website',
     tagline: 'بداية احترافية لنشاطك',
     featured: false,
-    prices: {
-      EGP: '5,000 EGP',
-      SAR: '650 SAR',
-      AED: '650 AED',
-    },
+    price: '5,000 EGP',
   },
   {
     id: 'wp-7000',
     name: 'Business Website',
     tagline: 'موقع متكامل لنشاطك',
     featured: true,
-    prices: {
-      EGP: '7,000 EGP',
-      SAR: '900 SAR',
-      AED: '900 AED',
-    },
+    price: '7,000 EGP',
   },
   {
     id: 'wp-10000',
     name: 'Premium Website',
     tagline: 'منصة قابلة للتوسع',
     featured: false,
-    prices: {
-      EGP: '10,000 EGP',
-      SAR: '1,300 SAR',
-      AED: '1,300 AED',
-    },
+    price: '10,000 EGP',
   },
 ];
 
@@ -207,7 +189,6 @@ export function LaunchSprintAndGuarantees() {
 }
 
 export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
-  const [currency, setCurrency] = useState('EGP');
   const [mobileTier, setMobileTier] = useState(selectedSite || 'wp-7000');
 
   const handleSelect = (event, packageId) => {
@@ -229,25 +210,8 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
           <div className="section-kicker lime"><bdi dir="ltr">COMPARE PACKAGES</bdi></div>
           <h3>مقارنة سريعة بين الباقات</h3>
           <p className="tc-compare-sub">
-            الأسعار المعروضة <strong>تبدأ من</strong> (<bdi dir="ltr">Starting Prices</bdi>) وتُثبَّت بعد مراجعة النطاق في المكالمة.
+            الأسعار بالجنيه المصري (<bdi dir="ltr">EGP</bdi>) وتُثبَّت بعد مراجعة النطاق في المكالمة — متاحة لمواقع <bdi dir="ltr">WordPress</bdi> ومتاجر <bdi dir="ltr">WooCommerce</bdi>.
           </p>
-        </div>
-
-        <div className="tc-currency-toggle" role="group" aria-label="اختر عملة السوق">
-          {MARKETS.map((market) => {
-            const isActive = currency === market.code;
-            return (
-              <button
-                key={market.code}
-                type="button"
-                className={isActive ? 'tc-currency-btn active' : 'tc-currency-btn'}
-                aria-pressed={isActive}
-                onClick={() => setCurrency(market.code)}
-              >
-                {market.flagLabel}
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -278,7 +242,7 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
                       <small>{pkg.tagline}</small>
                       <div className="tc-compare-price">
                         <span>تبدأ من</span>
-                        <b>{pkg.prices[currency]}</b>
+                        <b dir="ltr">{pkg.price}</b>
                       </div>
                     </div>
                   </th>
@@ -385,7 +349,7 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
             </div>
             <div className="tc-compare-price">
               <span>تبدأ من</span>
-              <b dir="ltr">{activeMobilePkg.prices[currency]}</b>
+              <b dir="ltr">{activeMobilePkg.price}</b>
             </div>
           </div>
 
