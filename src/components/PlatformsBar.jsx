@@ -117,10 +117,10 @@ export function PlatformsBar() {
             <bdi dir="ltr">WORDPRESS &amp; WOOCOMMERCE ECOSYSTEM</bdi>
           </div>
           <h2 className="pbar-title">
-            منظومة متكاملة لموقعك أو متجرك <em>في مصر.</em>
+            منظومة متكاملة لموقعك أو متجرك <em>في مصر والخارج.</em>
           </h2>
           <p className="pbar-sub">
-            نبني على <strong><bdi dir="ltr">WordPress</bdi></strong> و<strong><bdi dir="ltr">WooCommerce</bdi></strong> ونجهّز كل ما تحتاجه من دفع إلكتروني وشحن وقياس أداء.
+            مقرنا في مصر ونبني على <strong><bdi dir="ltr">WordPress</bdi></strong> و<strong><bdi dir="ltr">WooCommerce</bdi></strong> — سواء بتبيع جوه مصر أو بتستهدف السوق السعودي والدولي.
           </p>
         </div>
 

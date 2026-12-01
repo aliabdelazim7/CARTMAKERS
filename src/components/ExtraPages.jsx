@@ -924,7 +924,7 @@ export function AboutUsPage({ SiteHeader }) {
                 بيحتاج وضوح في السعر والشحن والـ <bdi dir="ltr">COD</bdi>، وفريق تشغيل محتاج لوحة تحكم سهلة من غير تعقيد تقني.
               </p>
               <p>
-                تركيزنا الأساسي على <strong><bdi dir="ltr">WordPress</bdi> و<bdi dir="ltr">WooCommerce</bdi></strong> لتجهيز مواقع شركات ومتاجر سريعة ومملوكة بالكامل لك، مربوطة بـ <bdi dir="ltr">Paymob</bdi> و<bdi dir="ltr">InstaPay</bdi> وبوسطة، مع قياس واضح للأداء.
+                تركيزنا الأساسي على <strong><bdi dir="ltr">WordPress</bdi> و<bdi dir="ltr">WooCommerce</bdi></strong> لتجهيز مواقع شركات ومتاجر سريعة ومملوكة بالكامل لك — مربوطة بـ <bdi dir="ltr">Paymob</bdi> و<bdi dir="ltr">InstaPay</bdi> وبوسطة داخل مصر، ومع جاهزية كاملة للعملاء اللي بيستهدفوا السوق السعودي أو الدولي (تعدد اللغات والعملات وبوابات الدفع الدولية).
               </p>
             </div>
           </div>
