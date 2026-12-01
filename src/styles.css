@@ -625,3 +625,36 @@ html,body{overflow-x:hidden;max-width:100%}
 }
 main{padding-bottom:24px}
 .footer{padding-bottom:88px}
+
+/* 2-Tab Pricing Switcher & Card Meta */
+.pkg-tabs{display:inline-flex;flex-wrap:wrap;gap:8px;padding:6px;margin-bottom:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px}
+.pkg-tab{border:0;background:transparent;color:#cbd5e1;padding:11px 18px;border-radius:8px;font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:44px;transition:all .18s ease}
+.pkg-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pkg-tab.active{background:var(--lime);color:var(--ink);font-weight:700}
+.site-card-meta{display:grid;gap:6px;margin:10px 0 14px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;text-align:right}
+.site-card.selected .site-card-meta{background:rgba(16,24,40,.06);border-color:rgba(16,24,40,.14)}
+.site-card-delivery{font:700 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--lime)}
+.site-card.selected .site-card-delivery{color:var(--ink)}
+.site-card-bestfor{font:500 12.5px/1.6 'IBM Plex Sans Arabic',sans-serif;color:#cbd5e1}
+.site-card.selected .site-card-bestfor{color:var(--muted)}
+.pb-panel-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pb-panel-meta span{font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;padding:6px 11px;border-radius:6px;background:rgba(199,243,107,.12);border:1px solid rgba(199,243,107,.28);color:#e2e8f0}
+
+/* Company Identity Block (About & Footer) */
+.ep-identity-section{padding-top:64px;padding-bottom:24px}
+.ep-identity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ep-identity-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:8px;align-content:start}
+.ep-identity-card h3{margin:0;font-size:19px;color:var(--ink)}
+.ep-identity-card p{margin:0;font-size:14px;line-height:1.8;color:var(--muted)}
+.footer-identity{width:100%;display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:14px;margin-top:6px;border-top:1px solid var(--line);font:500 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--slate);direction:rtl}
+
+/* Insight Article Breadcrumb & Meta */
+.insight-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;font:600 13px 'IBM Plex Sans Arabic',sans-serif;color:var(--muted)}
+.insight-breadcrumb a{color:var(--lime-dark);text-decoration:none}
+.insight-breadcrumb a:hover{text-decoration:underline}
+.insight-meta{display:flex;flex-wrap:wrap;gap:10px 20px;margin:-8px 0 24px;font:500 13px 'IBM Plex Sans Arabic',sans-serif;color:var(--slate)}
+
+@media(max-width:850px){
+  .pkg-tabs{display:grid;grid-template-columns:1fr;width:100%}
+  .ep-identity-grid{grid-template-columns:1fr}
+}

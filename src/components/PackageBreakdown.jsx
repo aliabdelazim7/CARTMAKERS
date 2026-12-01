@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import {
   DETAILED_PACKAGES,
+  ECOMMERCE_PACKAGES,
   PACKAGE_IMPORTANT_NOTES,
   SHARED_PACKAGE_FEATURES,
 } from '../data/packages.js';
@@ -21,8 +22,10 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
   const [openSectionIdx, setOpenSectionIdx] = useState(0);
   const [showMeta, setShowMeta] = useState(false);
 
+  const isEcommerce = selectedSite?.startsWith('wc-');
+  const activeList = isEcommerce ? ECOMMERCE_PACKAGES : DETAILED_PACKAGES;
   const activePkg =
-    DETAILED_PACKAGES.find((p) => p.id === selectedSite) || DETAILED_PACKAGES[1];
+    activeList.find((p) => p.id === selectedSite) || activeList[1];
 
   return (
     <div id="package-details" className="pb-wrap pb-unified" dir="rtl">
@@ -52,7 +55,7 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
 
         {viewMode === 'details' && (
           <div className="pb-mini-tabs" role="tablist" aria-label="اختر الباقة">
-            {DETAILED_PACKAGES.map((pkg) => {
+            {activeList.map((pkg) => {
               const isActive = pkg.id === activePkg.id;
               return (
                 <button
@@ -66,7 +69,7 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
                     setOpenSectionIdx(0);
                   }}
                 >
-                  <bdi dir="ltr">{pkg.name.replace(' Website', '')}</bdi>
+                  <bdi dir="ltr">{pkg.name.replace(' Website', '').replace(' Store', '')}</bdi>
                   <span dir="ltr">{pkg.price.toLocaleString('en-US')} EGP</span>
                 </button>
               );
@@ -91,6 +94,10 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
               </span>
               <h4>{activePkg.headline}</h4>
               <p>{activePkg.summary}</p>
+              <div className="pb-panel-meta">
+                {activePkg.deliveryDays && <span>مدة التنفيذ: {activePkg.deliveryDays}</span>}
+                {activePkg.bestFor && <span>{activePkg.bestFor}</span>}
+              </div>
             </div>
 
             <div className="pb-panel-pricebox">
@@ -98,7 +105,7 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
               <strong dir="ltr">{activePkg.price.toLocaleString('en-US')} EGP</strong>
               <span>جنيه مصري · شامل السنة الأولى استضافة ودومين</span>
               <a className="button lime-button" href="#contact">
-                ابدأ بباقة <bdi dir="ltr">{activePkg.name.replace(' Website', '')}</bdi>{' '}
+                ابدأ بباقة <bdi dir="ltr">{activePkg.name.replace(' Website', '').replace(' Store', '')}</bdi>{' '}
                 <ArrowLeft size={16} aria-hidden="true" />
               </a>
             </div>

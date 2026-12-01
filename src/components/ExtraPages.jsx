@@ -19,6 +19,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react';
+import { SITE_CONFIG } from '../data/siteConfig.js';
 
 const CONTACT = {
   email: 'contact@cart-makers.com',
@@ -117,6 +118,10 @@ function ContactFooter() {
         </div>
         <span>Ecommerce Systems &amp; Growth</span>
         <span>© 2026 CartMakers</span>
+        <div className="footer-identity">
+          <span>{SITE_CONFIG.companyIdentity.cityTodo}</span>
+          <span>{SITE_CONFIG.companyIdentity.legalTodo}</span>
+        </div>
       </footer>
     </>
   );
@@ -137,13 +142,18 @@ const PACKAGES = [
   { id: 'wp-5000', label: 'Starter 5,000', name: 'Starter Website', price: 5000 },
   { id: 'wp-7000', label: 'Business 7,000', name: 'Business Website', price: 7000 },
   { id: 'wp-10000', label: 'Premium 10,000', name: 'Premium Website', price: 10000 },
+  { id: 'wc-5000', label: 'Starter Store 5,000', name: 'Starter Store', price: 5000 },
+  { id: 'wc-7000', label: 'Business Store 7,000', name: 'Business Store', price: 7000 },
+  { id: 'wc-10000', label: 'Premium Store 10,000', name: 'Premium Store', price: 10000 },
   { id: 'custom', label: 'Custom', name: 'Custom Scope', price: 0 },
 ];
 
-export function ContactUsPage({ selectedSite, onSelectSite }) {
+export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [platform, setPlatform] = useState('WordPress');
+  const [platform, setPlatform] = useState(
+    selectedSite?.startsWith('wc-') ? 'WooCommerce' : 'WordPress'
+  );
   const [pkgId, setPkgId] = useState(selectedSite || 'wp-7000');
   const [notes, setNotes] = useState('');
   const [website, setWebsite] = useState('');
@@ -241,7 +251,7 @@ export function ContactUsPage({ selectedSite, onSelectSite }) {
 
   return (
     <div dir="rtl" className="ep-page ep-contact-page">
-      <PageHeader ctaHref="#ep-brief-form" ctaLabel="ابعت الـ Brief" />
+      {SiteHeader ? <SiteHeader /> : <PageHeader ctaHref="#ep-brief-form" ctaLabel="ابعت تفاصيل مشروعك" />}
 
       <main>
         <section className="ep-hero shell">
@@ -509,7 +519,7 @@ function inferCategory(slug, article) {
   return 'تجارة إلكترونية';
 }
 
-export function BlogIndexPage({ insightArticles = {} }) {
+export function BlogIndexPage({ insightArticles = {}, SiteHeader }) {
   const [activeCategory, setActiveCategory] = useState('الكل');
 
   const articles = useMemo(() => {
@@ -559,7 +569,7 @@ export function BlogIndexPage({ insightArticles = {} }) {
 
   return (
     <div dir="rtl" className="ep-page ep-blog-page">
-      <PageHeader ctaHref="/contact" ctaLabel="ابدأ بالـ Brief" />
+      {SiteHeader ? <SiteHeader /> : <PageHeader ctaHref="/contact" ctaLabel="ابدأ مشروعك" />}
 
       <main>
         <section className="ep-hero shell">
@@ -688,10 +698,10 @@ const COMMERCIAL_CLAUSES = [
   ['11', 'التواصل وحل الخلافات', 'تُعتمد القرارات من الشخص المسؤول الذي يحدده العميل، وتُعتبر الموافقات المرسلة عبر القناة المتفق عليها جزءًا من سجل المشروع. نبدأ أي خلاف بمحاولة توضيح النطاق والجدول والمستحقات وديًا وبشكل مكتوب قبل اتخاذ أي إجراء آخر.'],
 ];
 
-export function PrivacyAndPoliciesPage() {
+export function PrivacyAndPoliciesPage({ SiteHeader }) {
   return (
     <div dir="rtl" className="ep-page ep-policy-page">
-      <PageHeader ctaHref="/contact" ctaLabel="تواصل قبل البداية" />
+      {SiteHeader ? <SiteHeader /> : <PageHeader ctaHref="/contact" ctaLabel="تواصل قبل البداية" />}
 
       <main>
         <section className="ep-hero shell">
@@ -848,10 +858,10 @@ const CORE_PILLARS = [
   },
 ];
 
-export function AboutUsPage() {
+export function AboutUsPage({ SiteHeader }) {
   return (
     <div dir="rtl" className="ep-page ep-about-page">
-      <PageHeader ctaHref="/contact" ctaLabel="ابدأ مشروعك" />
+      {SiteHeader ? <SiteHeader /> : <PageHeader ctaHref="/contact" ctaLabel="ابدأ مشروعك" />}
 
       <main>
         <section className="ep-hero shell">
@@ -938,10 +948,41 @@ export function AboutUsPage() {
           </div>
         </section>
 
+        <section className="section shell ep-identity-section">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker">COMPANY IDENTITY</div>
+              <h2>
+                هوية الشركة
+                <br />
+                <em>وبيانات التواصل الرسمية.</em>
+              </h2>
+            </div>
+            <p>بيانات تعريفية أساسية لشفافية التعامل التجاري في السوق المصري.</p>
+          </div>
+          <div className="ep-identity-grid">
+            <article className="ep-identity-card">
+              <span className="ep-kicker-mono" dir="ltr">FOUNDER &amp; TEAM</span>
+              <h3>الفريق والإدارة</h3>
+              <p>{SITE_CONFIG.companyIdentity.founderTodo}</p>
+            </article>
+            <article className="ep-identity-card">
+              <span className="ep-kicker-mono" dir="ltr">SERVICE AREA</span>
+              <h3>المقر ونطاق الخدمة</h3>
+              <p>{SITE_CONFIG.companyIdentity.cityTodo}</p>
+            </article>
+            <article className="ep-identity-card">
+              <span className="ep-kicker-mono" dir="ltr">LEGAL &amp; BILLING</span>
+              <h3>البيانات التجارية والفواتير</h3>
+              <p>{SITE_CONFIG.companyIdentity.legalTodo}</p>
+            </article>
+          </div>
+        </section>
+
         <section className="section shell ep-about-bottom-cta">
           <div className="ep-cta-banner">
             <div>
-              <div className="section-kicker lime">READY TO BUILD?</div>
+              <div className="section-kicker lime"><bdi dir="ltr">READY TO BUILD?</bdi></div>
               <h2>
                 جاهز تبني موقع أو متجر
                 <br />
