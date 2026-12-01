@@ -7,7 +7,7 @@ import { InteractiveHeroControlRoom } from './components/InteractiveHero.jsx';
 import { LaunchSprintAndGuarantees, PackageComparisonMatrix } from './components/TrustAndCompare.jsx';
 import { PackageBreakdown } from './components/PackageBreakdown.jsx';
 import { PlatformsBar } from './components/PlatformsBar.jsx';
-import { ContactUsPage, BlogIndexPage, PrivacyAndPoliciesPage, AboutUsPage } from './components/ExtraPages.jsx';
+import { ContactUsPage, BlogIndexPage, PrivacyAndPoliciesPage, AboutUsPage, ContactFooter } from './components/ExtraPages.jsx';
 import { getBlueprintMeta } from './data/blueprints.js';
 import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES } from './data/packages.js';
 import { SITE_CONFIG } from './data/siteConfig.js';
@@ -51,12 +51,6 @@ function getWhatsappHref(packageName){
 	  const close=()=>setMenuOpen(false);
 	  const homePrefix=isHome?'':'/';
 	  return <header className="nav shell"><a className="brand" href={`${homePrefix}#top`} onClick={close}><img className="brand-logo" src="/assets/cartmakers-new-logo.webp" alt="CartMakers — اللوجو الرسمي"/></a><button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="القائمة" aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button><nav className={menuOpen?'nav-links open':'nav-links'}><a href={`${homePrefix}#packages`} onClick={close}>الباقات</a><a href="/portfolio" onClick={close}>أعمالنا</a><a href="/about" onClick={close}>من نحن</a><a href="/blog" onClick={close}>المدونة</a><a href="/contact" onClick={close}>تواصل معنا</a><a className="nav-cta" href={isHome?'#contact':'/contact'} onClick={close}>ابدأ مشروعك <ArrowLeft size={16}/></a></nav></header>;
-	}
-	function FloatingWhatsApp({packageName}){
-	  return <a className="whatsapp-float" href={getWhatsappHref(packageName)} target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا على واتساب" title="تواصل معنا على واتساب" onClick={()=>trackEvent('whatsapp_clicked',{placement:'floating'})}><MessageCircle size={22} strokeWidth={2.4}/><span>كلّمنا على واتساب</span></a>;
-	}
-	function ContactFooter({packageName}){
-	  return <><FloatingWhatsApp packageName={packageName}/><footer className="footer shell"><a className="brand footer-brand" href="/#top"><img className="brand-logo" src="/assets/cartmakers-new-logo.webp" alt="CartMakers — اللوجو الرسمي"/></a><nav className="footer-links" aria-label="روابط الموقع"><a href="/about">من نحن</a><a href="/blog">المدونة</a><a href="/contact">تواصل معنا</a><a className="footer-policy" href="/privacy-policy">السياسة والخصوصية</a></nav><div className="footer-contact"><div className="footer-contact-actions"><a href={CONTACT.emailHref}><Mail size={14}/> {CONTACT.email}</a><a href={getWhatsappHref(packageName)} target="_blank" rel="noreferrer" onClick={()=>trackEvent('whatsapp_clicked')}><MessageCircle size={14}/> WhatsApp</a></div><div className="footer-socials" aria-label="قنوات التواصل الاجتماعي">{SOCIAL_LINKS.map(({label,href,Icon})=><a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}><Icon size={16}/></a>)}</div></div><span>WordPress &amp; WooCommerce · مصر</span><span>© 2026 CartMakers</span><div className="footer-identity"><span>{SITE_CONFIG.location}</span></div></footer></>;
 	}
 
 const projects = [

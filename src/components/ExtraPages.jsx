@@ -68,12 +68,18 @@ function PageHeader({ ctaHref = '/contact', ctaLabel = 'ابدأ مشروعك' }
   );
 }
 
-function ContactFooter() {
+export function ContactFooter({ packageName }) {
+  const whatsappHref = packageName
+    ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
+        `أهلًا، مهتم بباقة ${packageName} لموقعي أو متجري. ممكن تفاصيل الخطوات؟`
+      )}`
+    : CONTACT.whatsappHref;
+
   return (
     <>
       <a
         className="whatsapp-float"
-        href={CONTACT.whatsappHref}
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="تواصل معنا على واتساب"
@@ -83,43 +89,51 @@ function ContactFooter() {
         <MessageCircle size={22} strokeWidth={2.4} />
         <span>كلّمنا على واتساب</span>
       </a>
-      <footer className="footer shell">
-        <a className="brand footer-brand" href="/#top">
-          <img
-            className="brand-logo"
-            src="/assets/cartmakers-new-logo.webp"
-            alt="CartMakers — اللوجو الرسمي وأنظمة التجارة"
-          />
-        </a>
-        <a className="footer-policy" href="/privacy-policy">
-          السياسات والخصوصية
-        </a>
-        <div className="footer-contact">
-          <div className="footer-contact-actions">
-            <a href={CONTACT.emailHref}>
-              <Mail size={14} /> {CONTACT.email}
+      <footer className="footer shell" dir="rtl">
+        <div className="footer-top">
+          <a className="brand footer-brand" href="/#top">
+            <img
+              className="brand-logo"
+              src="/assets/cartmakers-new-logo.webp"
+              alt="CartMakers — اللوجو الرسمي"
+            />
+          </a>
+          <nav className="footer-links" aria-label="روابط الموقع">
+            <a href="/about">من نحن</a>
+            <a href="/portfolio">أعمالنا</a>
+            <a href="/blog">المدونة</a>
+            <a href="/contact">تواصل معنا</a>
+            <a className="footer-policy" href="/privacy-policy">
+              السياسة والخصوصية
             </a>
-            <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent('whatsapp_clicked')}
-            >
-              <MessageCircle size={14} /> WhatsApp
-            </a>
-          </div>
-          <div className="footer-socials" aria-label="قنوات التواصل الاجتماعي">
-            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
-                <Icon size={16} />
+          </nav>
+          <div className="footer-contact">
+            <div className="footer-contact-actions">
+              <a href={CONTACT.emailHref}>
+                <Mail size={14} /> {CONTACT.email}
               </a>
-            ))}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent('whatsapp_clicked')}
+              >
+                <MessageCircle size={14} /> WhatsApp
+              </a>
+            </div>
+            <div className="footer-socials" aria-label="قنوات التواصل الاجتماعي">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-        <span>Ecommerce Systems &amp; Growth</span>
-        <span>© 2026 CartMakers</span>
-        <div className="footer-identity">
+        <div className="footer-bottom">
+          <span>WordPress &amp; WooCommerce · مصر</span>
           <span>{SITE_CONFIG.location}</span>
+          <span>© 2026 CartMakers</span>
         </div>
       </footer>
     </>
