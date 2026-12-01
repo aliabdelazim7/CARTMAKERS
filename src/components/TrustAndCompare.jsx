@@ -13,18 +13,18 @@ import {
 const SPRINT_PHASES = [
   {
     step: '01',
-    title: 'اليوم ١–٢: الهيكل والتصميم',
+    title: 'اليوم 1–2: الهيكل والتصميم',
     desc: 'تحديد الصفحات الأساسية، ترتيب رحلة العميل، وتجهيز واجهة عربية RTL واضحة وسريعة على الموبايل.',
   },
   {
     step: '02',
-    title: 'اليوم ٣–٥: البناء والدفع والشحن',
+    title: 'اليوم 3–5: البناء والدفع والشحن',
     desc: 'تنفيذ الموقع على WordPress، ربط الدومين والاستضافة، وتجهيز نماذج الطلبات أو بوابات الدفع والشحن حسب النطاق.',
   },
   {
     step: '03',
-    title: 'اليوم ٦–٧: الاختبار والإطلاق',
-    desc: 'اختبار سرعة الموبايل، مراجعة التتبع والـSEO الأساسي، تسليم لوحة التحكم بالتدريب، والإطلاق الرسمي.',
+    title: 'اليوم 6–7: الاختبار والإطلاق',
+    desc: 'اختبار سرعة الموبايل، مراجعة التتبع والـ SEO الأساسي، تسليم لوحة التحكم بالتدريب، والإطلاق الرسمي.',
   },
 ];
 
@@ -34,7 +34,11 @@ const GUARANTEES = [
     Icon: Gauge,
     eyebrow: 'MOBILE PERFORMANCE',
     title: 'سرعة موبايل +90',
-    desc: 'تحسين أداء حقيقي على الموبايل (Core Web Vitals).',
+    desc: (
+      <>
+        تحسين أداء حقيقي على الموبايل (<bdi dir="ltr">Core Web Vitals</bdi>).
+      </>
+    ),
   },
   {
     id: 'ownership',
@@ -98,17 +102,17 @@ const COMPARISON_ROWS = [
   {
     label: 'عدد الصفحات',
     values: {
-      'wp-5000': 'حتى ٥ صفحات أساسية',
-      'wp-7000': 'حتى ٨ صفحات احترافية',
-      'wp-10000': 'حتى ١٢ صفحة مخصصة',
+      'wp-5000': 'حتى 5 صفحات أساسية',
+      'wp-7000': 'حتى 8 صفحات احترافية',
+      'wp-10000': 'حتى 12 صفحة مخصصة',
     },
   },
   {
-    label: 'تصميم مخصص وRTL',
+    label: 'تصميم مخصص و RTL',
     values: {
       'wp-5000': 'تصميم Responsive متوافق',
       'wp-7000': 'خدمات + Portfolio + آراء عملاء',
-      'wp-10000': 'Landing Pages وCPTs مخصصة',
+      'wp-10000': 'Landing Pages و CPTs مخصصة',
     },
   },
   {
@@ -152,7 +156,7 @@ export function LaunchSprintAndGuarantees() {
         <div className="tc-sprint-head">
           <div>
             <div className="section-kicker">
-              <Calendar size={13} aria-hidden="true" /> 7-DAY LAUNCH SPRINT
+              <Calendar size={13} aria-hidden="true" /> <bdi dir="ltr">7-DAY LAUNCH SPRINT</bdi>
             </div>
             <h3>خطة إطلاق في 7 أيام</h3>
           </div>
@@ -204,6 +208,7 @@ export function LaunchSprintAndGuarantees() {
 
 export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
   const [currency, setCurrency] = useState('EGP');
+  const [mobileTier, setMobileTier] = useState(selectedSite || 'wp-7000');
 
   const handleSelect = (event, packageId) => {
     onSelectSite?.(packageId);
@@ -214,14 +219,17 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
     }
   };
 
+  const activeMobilePkg = PACKAGES.find((p) => p.id === mobileTier) || PACKAGES[1];
+  const isMobileSelected = selectedSite === activeMobilePkg.id;
+
   return (
     <div className="tc-compare-section" dir="rtl">
       <div className="tc-compare-header">
         <div>
-          <div className="section-kicker lime">COMPARE PACKAGES</div>
+          <div className="section-kicker lime"><bdi dir="ltr">COMPARE PACKAGES</bdi></div>
           <h3>مقارنة سريعة بين الباقات</h3>
           <p className="tc-compare-sub">
-            الأسعار المعروضة <strong>تبدأ من</strong> (Starting Prices) وتُثبَّت بعد مراجعة النطاق في المكالمة.
+            الأسعار المعروضة <strong>تبدأ من</strong> (<bdi dir="ltr">Starting Prices</bdi>) وتُثبَّت بعد مراجعة النطاق في المكالمة.
           </p>
         </div>
 
@@ -347,6 +355,69 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
             </tr>
           </tfoot>
         </table>
+      </div>
+
+      <div className="tc-mobile-tiers">
+        <div className="tc-mobile-tier-tabs" role="tablist" aria-label="اختر الباقة للمقارنة">
+          {PACKAGES.map((pkg) => {
+            const isActive = activeMobilePkg.id === pkg.id;
+            return (
+              <button
+                key={pkg.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={isActive ? 'tc-mobile-tier-tab active' : 'tc-mobile-tier-tab'}
+                onClick={() => setMobileTier(pkg.id)}
+              >
+                <span>{pkg.name.replace(' Website', '')}</span>
+                {pkg.featured && <em>الأكثر طلبًا</em>}
+              </button>
+            );
+          })}
+        </div>
+
+        <article className={activeMobilePkg.featured ? 'tc-mobile-tier-card featured' : 'tc-mobile-tier-card'}>
+          <div className="tc-mobile-tier-head">
+            <div>
+              <strong>{activeMobilePkg.name}</strong>
+              <small>{activeMobilePkg.tagline}</small>
+            </div>
+            <div className="tc-compare-price">
+              <span>تبدأ من</span>
+              <b dir="ltr">{activeMobilePkg.prices[currency]}</b>
+            </div>
+          </div>
+
+          <ul className="tc-mobile-tier-rows">
+            {COMPARISON_ROWS.map((row) => (
+              <li key={row.label}>
+                <span className="tc-mobile-row-key">{row.label}</span>
+                <span className="tc-mobile-row-val">
+                  <Check size={14} aria-hidden="true" />
+                  <span>{row.values[activeMobilePkg.id]}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="/#contact"
+            className={isMobileSelected ? 'tc-compare-cta selected' : 'tc-compare-cta'}
+            onClick={(e) => handleSelect(e, activeMobilePkg.id)}
+          >
+            {isMobileSelected ? (
+              <>
+                <Check size={15} aria-hidden="true" /> الباقة المختارة
+              </>
+            ) : (
+              <>
+                اختر {activeMobilePkg.name.replace(' Website', '')}{' '}
+                <ArrowLeft size={15} aria-hidden="true" />
+              </>
+            )}
+          </a>
+        </article>
       </div>
     </div>
   );
