@@ -119,8 +119,7 @@ function ContactFooter() {
         <span>Ecommerce Systems &amp; Growth</span>
         <span>© 2026 CartMakers</span>
         <div className="footer-identity">
-          <span>{SITE_CONFIG.companyIdentity.cityTodo}</span>
-          <span>{SITE_CONFIG.companyIdentity.legalTodo}</span>
+          <span>{SITE_CONFIG.location}</span>
         </div>
       </footer>
     </>
@@ -302,7 +301,7 @@ export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
               </span>
               <div>
                 <small>ساعات العمل</small>
-                <strong>السبت – الخميس · القاهرة، مصر</strong>
+                <strong>السبت – الخميس · المنصورة، مصر</strong>
               </div>
             </div>
           </div>
@@ -962,19 +961,14 @@ export function AboutUsPage({ SiteHeader }) {
           </div>
           <div className="ep-identity-grid">
             <article className="ep-identity-card">
-              <span className="ep-kicker-mono" dir="ltr">FOUNDER &amp; TEAM</span>
-              <h3>الفريق والإدارة</h3>
-              <p>{SITE_CONFIG.companyIdentity.founderTodo}</p>
-            </article>
-            <article className="ep-identity-card">
-              <span className="ep-kicker-mono" dir="ltr">SERVICE AREA</span>
+              <span className="ep-kicker-mono" dir="ltr">LOCATION &amp; SERVICE AREA</span>
               <h3>المقر ونطاق الخدمة</h3>
-              <p>{SITE_CONFIG.companyIdentity.cityTodo}</p>
+              <p>{SITE_CONFIG.location}</p>
             </article>
             <article className="ep-identity-card">
-              <span className="ep-kicker-mono" dir="ltr">LEGAL &amp; BILLING</span>
-              <h3>البيانات التجارية والفواتير</h3>
-              <p>{SITE_CONFIG.companyIdentity.legalTodo}</p>
+              <span className="ep-kicker-mono" dir="ltr">DIRECT CONTACT</span>
+              <h3>التواصل المباشر</h3>
+              <p>متاحون للرد والاستشارات عبر واتساب والبريد الرسمي من السبت للخميس.</p>
             </article>
           </div>
         </section>
