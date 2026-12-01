@@ -10,6 +10,10 @@
     {
       "source": "/api/contact",
       "destination": "/api/contact.php"
+    },
+    {
+      "source": "/((?!api/|assets/|fonts/|.*\\..*).*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [
