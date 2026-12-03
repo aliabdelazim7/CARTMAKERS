@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowLeft, ArrowUpLeft, Check, ChevronDown, ChevronLeft, CircleCheck, Menu, X, Sparkles, ShoppingBag, Truck, BarChart3, MessageCircle, AtSign, Share2, Music2, Mail } from 'lucide-react';
 import './styles.css';
@@ -7,7 +7,16 @@ import { InteractiveHeroControlRoom } from './components/InteractiveHero.jsx';
 import { LaunchSprintAndGuarantees, PackageComparisonMatrix } from './components/TrustAndCompare.jsx';
 import { PackageBreakdown } from './components/PackageBreakdown.jsx';
 import { PlatformsBar } from './components/PlatformsBar.jsx';
-import { ContactUsPage, BlogIndexPage, PrivacyAndPoliciesPage, AboutUsPage, ContactFooter } from './components/ExtraPages.jsx';
+import { ContactFooter } from './components/Footer.jsx';
+import { NICHES } from './data/niches.js';
+import { organizationNode, websiteNode, nicheSchema } from './data/schema.js';
+const lazyNamed = (loader, name) => lazy(() => loader().then(m => ({ default: m[name] })));
+const loadExtra = () => import('./components/ExtraPages.jsx');
+const ContactUsPage = lazyNamed(loadExtra, 'ContactUsPage');
+const BlogIndexPage = lazyNamed(loadExtra, 'BlogIndexPage');
+const PrivacyAndPoliciesPage = lazyNamed(loadExtra, 'PrivacyAndPoliciesPage');
+const AboutUsPage = lazyNamed(loadExtra, 'AboutUsPage');
+const NichePage = lazyNamed(() => import('./components/NichePages.jsx'), 'NichePage');
 import { getBlueprintMeta } from './data/blueprints.js';
 import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES } from './data/packages.js';
 import { SITE_CONFIG } from './data/siteConfig.js';
@@ -30,9 +39,9 @@ const CONTACT = {
   emailHref: 'mailto:contact@cart-makers.com',
   whatsapp: '201558334626',
   whatsappHref: 'https://wa.me/201558334626?text=أهلًا،%20محتاج%20أعرف%20أنسب%20حل%20لموقعي%20أو%20متجري.%20ممكن%20تفاصيل%20الباقات%20والخطوات؟',
-  facebook: 'https://www.facebook.com/cart.makerss/',
-  instagram: 'https://www.instagram.com/car.tmakers/',
-  tiktok: 'https://www.tiktok.com/@cart.makers'
+  facebook: SITE_CONFIG.social.facebook,
+  instagram: SITE_CONFIG.social.instagram,
+  tiktok: SITE_CONFIG.social.tiktok
 };
 function getWhatsappHref(packageName){
   const msg = packageName
@@ -205,8 +214,9 @@ function updateSeo(projectSlug){
   const pathname=normalizePathname();
   const project=projects.find(p=>p.slug===projectSlug);
   const isPortfolio=pathname==='/portfolio';const isPolicies=pathname==='/policies'||pathname==='/privacy-policy';const isAbout=pathname==='/about';const isInsights=pathname==='/insights'||pathname==='/blog';const isContact=pathname==='/contact';const service=Object.values(servicePages).find(item=>item.path===pathname);const article=Object.values(insightArticles).find(item=>item.path===pathname);const isEcommerce=pathname==='/services/ecommerce';
-  const title=project?`${project.title} | مرجع متجر وموقع — CartMakers`:article?`${article.title} | CartMakers`:service?`${service.label.replace('SERVICE / ','')} | CartMakers`:isContact?'تواصل معنا | CartMakers':isInsights?'المدونة | CartMakers Insights':isAbout?'عن CartMakers | من نحن — كارت ميكرز':isPortfolio?'نماذج CartMakers | أعمال المواقع والمتاجر الإلكترونية':isPolicies?'السياسات والخصوصية | CartMakers':isEcommerce?'تطوير متجر إلكتروني | CartMakers':'CartMakers | تصميم وتطوير مواقع WordPress';
-  const description=project?`${project.summary} مرجع بصري ومعلوماتي من CartMakers.`:article?article.description:service?service.description:isContact?'تواصل مع فريق CartMakers عبر واتساب أو البريد أو نموذج الـ Brief لبدء موقعك أو متجرك الإلكتروني.':isInsights?'مقالات عملية من CartMakers عن المتاجر الإلكترونية، المواقع، الـCheckout، التتبع والنمو.':isAbout?'CartMakers، وتُكتب أحيانًا Cart Makers أو كارت ميكرز، شركة تبني المواقع والمتاجر وأنظمة التجارة في مصر والخليج.':isPolicies?'سياسة الخصوصية وبنود الاتفاق التجاري مع CartMakers: حماية البيانات، الدفع، النطاق، التسليم والملكية.':isPortfolio?'استكشف نماذج CartMakers في المتاجر الإلكترونية والمواقع المؤسسية والتعليمية والتحريرية.':isEcommerce?'نبني ونطوّر متاجر إلكترونية أوضح من الـCatalog حتى الـCheckout والدفع والشحن والقياس.':'CartMakers بتبني وتطوّر مواقع WordPress احترافية قابلة للإدارة والتطوير، من الموقع التعريفي حتى المنصة الديناميكية.';
+  const niche=Object.values(NICHES).find(item=>item.path===pathname);
+  const title=niche?niche.seoTitle:project?`${project.title} | مرجع متجر وموقع — CartMakers`:article?`${article.title} | CartMakers`:service?`${service.label.replace('SERVICE / ','')} | CartMakers`:isContact?'تواصل معنا | CartMakers':isInsights?'المدونة | CartMakers Insights':isAbout?'عن CartMakers | من نحن — كارت ميكرز':isPortfolio?'نماذج CartMakers | أعمال المواقع والمتاجر الإلكترونية':isPolicies?'السياسات والخصوصية | CartMakers':isEcommerce?'تطوير متجر إلكتروني | CartMakers':'CartMakers | تصميم وتطوير مواقع WordPress';
+  const description=niche?niche.description:project?`${project.summary} مرجع بصري ومعلوماتي من CartMakers.`:article?article.description:service?service.description:isContact?'تواصل مع فريق CartMakers عبر واتساب أو البريد أو نموذج الـ Brief لبدء موقعك أو متجرك الإلكتروني.':isInsights?'مقالات عملية من CartMakers عن المتاجر الإلكترونية، المواقع، الـCheckout، التتبع والنمو.':isAbout?'CartMakers، وتُكتب أحيانًا Cart Makers أو كارت ميكرز، شركة تبني المواقع والمتاجر وأنظمة التجارة في مصر والخليج.':isPolicies?'سياسة الخصوصية وبنود الاتفاق التجاري مع CartMakers: حماية البيانات، الدفع، النطاق، التسليم والملكية.':isPortfolio?'استكشف نماذج CartMakers في المتاجر الإلكترونية والمواقع المؤسسية والتعليمية والتحريرية.':isEcommerce?'نبني ونطوّر متاجر إلكترونية أوضح من الـCatalog حتى الـCheckout والدفع والشحن والقياس.':'CartMakers بتبني وتطوّر مواقع WordPress احترافية قابلة للإدارة والتطوير، من الموقع التعريفي حتى المنصة الديناميكية.';
   const pageUrl=`${SITE_URL}${pathname}`;
   const image=project?`${SITE_URL}${project.image}`:SOCIAL_IMAGE;
   document.title=title;
@@ -215,8 +225,8 @@ function updateSeo(projectSlug){
   setMeta('twitter:card','summary_large_image');setMeta('twitter:title',title);setMeta('twitter:description',description);setMeta('twitter:image',image);
   let canonical=document.head.querySelector('link[rel=canonical]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}canonical.href=pageUrl;
   let schema=document.getElementById('cartmakers-schema');if(schema)schema.remove();
-  const organization={'@type':'Organization','@id':`${SITE_URL}/#organization`,'name':'CartMakers','description':'شركة متخصصة في بناء وتطوير المواقع والمتاجر الإلكترونية وأنظمة التجارة للبراندات النامية.','url':SITE_URL,'alternateName':['Cart Makers','كارت ميكرز'],'logo':`${SITE_URL}/assets/cartmakers-new-logo.webp`,'email':CONTACT.email,'sameAs':[CONTACT.facebook,CONTACT.instagram,CONTACT.tiktok]};
-  const data=project?{'@context':'https://schema.org','@type':'CreativeWork','@id':`${pageUrl}#project`,'name':project.title,'description':project.summary,'url':pageUrl,'image':image,'inLanguage':'ar-EG','publisher':{'@id':`${SITE_URL}/#organization`}}:pathname==='/'?[{'@context':'https://schema.org',...organization},{'@context':'https://schema.org','@type':'WebSite','@id':`${SITE_URL}/#website`,'name':'CartMakers','alternateName':['Cart Makers','كارت ميكرز'],'url':SITE_URL,'inLanguage':'ar-EG','publisher':{'@id':`${SITE_URL}/#organization`}}]:{'@context':'https://schema.org','@type':'WebPage','@id':`${pageUrl}#webpage`,'name':title,'description':description,'url':pageUrl,'inLanguage':'ar-EG','publisher':{'@id':`${SITE_URL}/#organization`},'isPartOf':{'@id':`${SITE_URL}/#website`}};
+  const organization=organizationNode();
+  const data=niche?nicheSchema(niche):project?{'@context':'https://schema.org','@type':'CreativeWork','@id':`${pageUrl}#project`,'name':project.title,'description':project.summary,'url':pageUrl,'image':image,'inLanguage':'ar-EG','publisher':{'@id':`${SITE_URL}/#organization`}}:pathname==='/'?[{'@context':'https://schema.org',...organization},{'@context':'https://schema.org','@type':'WebSite','@id':`${SITE_URL}/#website`,'name':'CartMakers','alternateName':['Cart Makers','كارت ميكرز'],'url':SITE_URL,'inLanguage':'ar-EG','publisher':{'@id':`${SITE_URL}/#organization`}}]:{'@context':'https://schema.org','@type':'WebPage','@id':`${pageUrl}#webpage`,'name':title,'description':description,'url':pageUrl,'inLanguage':'ar-EG','publisher':{'@id':`${SITE_URL}/#organization`},'isPartOf':{'@id':`${SITE_URL}/#website`}};
   schema=document.createElement('script');schema.id='cartmakers-schema';schema.type='application/ld+json';schema.textContent=JSON.stringify(data);document.head.appendChild(schema);
 }
 
@@ -243,7 +253,7 @@ function App(){
   const selectedPackage=ALL_PACKAGES.find(x=>x.id===selectedSite) || DETAILED_PACKAGES[1];
   const total=selectedPackage.price+selectedAddons.reduce((sum,id)=>sum+(marketingAddons.find(x=>x.id===id)?.price||0),0);
   const toggleAddon=(id)=>setSelectedAddons(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);
-  async function submit(e){e.preventDefault();trackEvent('brief_started');setBusy(true);setError('');const data=Object.fromEntries(new FormData(e.currentTarget));data.package={platform:selectedPackage.platform,name:selectedPackage.name,price:selectedPackage.price};data.addons=selectedAddons.map(id=>{const a=marketingAddons.find(x=>x.id===id);return {name:a.name,price:a.price,note:a.note}});data.estimated_total=total;data.diagnostic=diagnosticResult;try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.message||'حصلت مشكلة، حاول مرة أخرى.');setSent(true);trackEvent('brief_submitted',{package:selectedPackage.name});e.currentTarget.reset()}catch(err){setError(err.message)}finally{setBusy(false)}}
+  async function submit(e){e.preventDefault();trackEvent('brief_started');setBusy(true);setError('');const data=Object.fromEntries(new FormData(e.currentTarget));data.package_id=selectedPackage.id;data.addon_ids=selectedAddons;data.source=window.location.pathname;data.diagnostic=diagnosticResult;try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.message||'حصلت مشكلة، حاول مرة أخرى.');setSent(true);trackEvent('brief_submitted',{package:selectedPackage.name});e.currentTarget.reset()}catch(err){setError(err.message)}finally{setBusy(false)}}
   const closeMenu=()=>setMenu(false);
   if(projectSlug) return <ProjectPage project={projects.find(p=>p.slug===projectSlug)} />;
   if(normalizedPath==='/portfolio') return <PortfolioPage />;
@@ -251,6 +261,8 @@ function App(){
   if(normalizedPath==='/contact') return <ContactUsPage selectedSite={selectedSite} onSelectSite={handleSelectSite} SiteHeader={SiteHeader} />;
   if(normalizedPath==='/about') return <AboutUsPage SiteHeader={SiteHeader} />;
   if(normalizedPath==='/services/ecommerce') return <EcommerceServicePage />;
+  const nicheSlug=Object.keys(NICHES).find(k=>NICHES[k].path===normalizedPath);
+  if(nicheSlug) return <NichePage slug={nicheSlug} SiteHeader={SiteHeader} />;
   const servicePage=Object.values(servicePages).find(item=>item.path===normalizedPath);
   if(servicePage) return <ServicePage service={servicePage} />;
   if(normalizedPath==='/blog'||normalizedPath==='/insights') return <BlogIndexPage insightArticles={insightArticles} SiteHeader={SiteHeader} />;
@@ -276,4 +288,4 @@ function App(){
     </main><ContactFooter packageName={`${selectedPackage.platform} - ${selectedPackage.name} (${selectedPackage.price.toLocaleString('en-US')} EGP)`}/>
   </div>
 }
-createRoot(document.getElementById('root')).render(<App/>);
+createRoot(document.getElementById('root')).render(<Suspense fallback={<div style={{minHeight:'100vh'}}/>}><App/></Suspense>);

@@ -18,9 +18,35 @@ $budget = trim((string)($body['budget'] ?? ''));
 $timeline = trim((string)($body['timeline'] ?? ''));
 $message = trim((string)($body['message'] ?? ''));
 $website = trim((string)($body['website'] ?? ''));
-$package = is_array($body['package'] ?? null) ? $body['package'] : [];
-$addons = is_array($body['addons'] ?? null) ? array_slice($body['addons'], 0, 20) : [];
-$estimatedTotal = is_numeric($body['estimated_total'] ?? null) ? (float)$body['estimated_total'] : 0;
+// Prices are computed here from ids. Values sent by the browser are never trusted.
+$PACKAGES = [
+  'wp-5000' => ['WordPress', 'Starter Website', 5000],
+  'wp-7000' => ['WordPress', 'Business Website', 7000],
+  'wp-10000' => ['WordPress', 'Premium Website', 10000],
+  'wc-5000' => ['WooCommerce', 'Starter Store', 5000],
+  'wc-7000' => ['WooCommerce', 'Business Store', 7000],
+  'wc-10000' => ['WooCommerce', 'Premium Store', 10000],
+];
+$ADDONS = [
+  'media' => ['Media Buying', 0],
+  'content' => ['Social & Content', 0],
+  'creative' => ['Creative & Design', 0],
+  'tracking' => ['Tracking & Analytics', 2500],
+  'cro' => ['CRO & Checkout Fixes', 3500],
+  'photo' => ['Product Photography', 0],
+];
+$packageId = (string)($body['package_id'] ?? '');
+$package = isset($PACKAGES[$packageId]) ? ['platform' => $PACKAGES[$packageId][0], 'name' => $PACKAGES[$packageId][1]] : [];
+$addons = [];
+$estimatedTotal = isset($PACKAGES[$packageId]) ? (float)$PACKAGES[$packageId][2] : 0;
+foreach (array_slice(is_array($body['addon_ids'] ?? null) ? $body['addon_ids'] : [], 0, 10) as $addonId) {
+  if (is_string($addonId) && isset($ADDONS[$addonId])) {
+    $addons[] = ['name' => $ADDONS[$addonId][0], 'price' => $ADDONS[$addonId][1]];
+    $estimatedTotal += $ADDONS[$addonId][1];
+  }
+}
+$source = preg_replace('/[^a-z0-9\-_\/]/i', '', (string)($body['source'] ?? '')); // e.g. page path of the form
+$source = mb_substr($source, 0, 60);
 $diagnostic = is_array($body['diagnostic'] ?? null) ? $body['diagnostic'] : [];
 
 if ($website !== '') {
@@ -33,6 +59,24 @@ if (mb_strlen($name) > 100 || mb_strlen($email) > 160 || mb_strlen($company) > 1
   echo json_encode(['ok' => false, 'message' => 'Please provide your name and a valid phone number.']);
   exit;
 }
+
+// Best-effort rate limit (per IP: 5 requests / 10 min). Serverless instances do not share /tmp,
+// so also add a Vercel WAF rate-limit rule for a hard guarantee.
+$ip = (string)($_SERVER['HTTP_X_REAL_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$rateFile = sys_get_temp_dir() . '/cm_rl_' . hash('sha256', $ip);
+$now = time();
+$hits = [];
+if (is_file($rateFile)) {
+  $hits = array_filter(array_map('intval', (array)explode(',', (string)@file_get_contents($rateFile))), static fn($t) => $t > $now - 600);
+}
+if (count($hits) >= 5) {
+  http_response_code(429);
+  header('Retry-After: 600');
+  echo json_encode(['ok' => false, 'message' => 'Too many requests. Please try again later.']);
+  exit;
+}
+$hits[] = $now;
+@file_put_contents($rateFile, implode(',', $hits), LOCK_EX);
 
 $botToken = (string)(getenv('TELEGRAM_BOT_TOKEN') ?: '');
 $chatId = (string)(getenv('TELEGRAM_CHAT_ID') ?: '');
@@ -69,7 +113,8 @@ $text = implode("\n", [
   '<b>الميزانية:</b> ' . $escape($budget !== '' ? $budget : 'غير محددة'),
   '<b>التوقيت:</b> ' . $escape($timeline !== '' ? $timeline : 'غير محدد'),
   ...$selectionLines,
-  '<b>التفاصيل:</b> سيتم استكمالها في المكالمة',
+  $message !== '' ? '<b>الرسالة:</b> ' . $escape(mb_substr($message, 0, 1000)) : '<b>التفاصيل:</b> سيتم استكمالها في المكالمة',
+  ...($source !== '' ? ['<b>من صفحة:</b> ' . $escape($source)] : []),
 ]);
 
 $telegramUrl = 'https://api.telegram.org/bot' . rawurlencode($botToken) . '/sendMessage';
@@ -107,5 +152,4 @@ http_response_code(200);
 echo json_encode([
   'ok' => true,
   'message' => 'Thanks — your brief was sent to the CartMakers team.',
-  'received' => ['name' => $name, 'email' => $email, 'phone' => $phone, 'company' => $company],
 ]);
