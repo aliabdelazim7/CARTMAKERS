@@ -1,10 +1,10 @@
 # Changelog (branch chore/pin-deps-and-repo-cleanup)
 
-## v3 - Honesty pass and template shortlists (commit e787cbe)
+## v3.1 - Honesty pass and proposed design directions
 
 ### Added
 - /services/courses and /services/tourism niche pages: Arabic-first, WhatsApp-first CTA, "نموذج مقترح" mockups labeled as illustrative (not client work), FAQ, prerendered, in sitemap, linked from footer and nav.
-- Per-niche "قوالب جاهزة قابلة للتخصيص" section (src/data/templates.js + src/components/NicheTemplates.jsx) on all 5 niche pages: 3 third-party Envato templates each, clearly labeled as NOT CartMakers work, linking only to the original item and live-preview URLs, no copied or hotlinked assets. RTL support is stated only where the source item page states it; partially-stated items (Reland, Learna, Educrat, Barokah) are marked for testing before use.
+- Per-niche "أمثلة لشكل الموقع اللي نقدر ننفذه لنشاطك" section (src/data/templates.js + src/components/NicheTemplates.jsx) on all 5 niche pages: 3 proposed design directions each, written in our own words (page structures, booking, listings, course catalog). Each card is labeled "نموذج مقترح" and states these are proposals, not completed client work. "شوف المعاينة" opens an on-site viewer: lazy sandboxed iframe of the public live-preview URL, desktop/mobile device toggle, a persistent header stating it is a proposed example (not a completed project), and an open-in-new-tab fallback link. Previews whose servers send X-Frame-Options/CSP frame restrictions show the fallback link only (checked December 2026: 4 of 15 blocked; 2 more previews are down and show no link). No third-party names, no item-page links, no copied or hotlinked assets, no RTL claims.
 - src/data/projects.js as the single source of truth for the 16 portfolio entries, imported by main.jsx and scripts/prerender.mjs.
 - "قيّم تجربتك" review-collection block on the home page linking to WhatsApp; renders nothing until a real client sends a review.
 - Founder/About structure in ExtraPages that renders only when SITE_CONFIG.founder.name is filled in (empty by default, so nothing fake shows).
@@ -24,7 +24,6 @@
 ### Needs the owner
 - Confirm the محمد صبحي / LocalBrand Startup testimonial is real, or remove it.
 - Fill in SITE_CONFIG.founder (name, title, photo, bio) if an About/founder section is wanted.
-- Test RTL on Reland, Learna, Educrat, and Barokah before using them in a client project.
 - Re-measure real Lighthouse after deploy before publishing any speed number.
 
 ## v2
