@@ -5,8 +5,7 @@ export const SITE_CONFIG = {
   whatsapp: '201558334626',
   social: {
     facebook: 'https://www.facebook.com/cart.makerss/',
-    // NOTE: confirm this handle. It is the one visitors click today (car.tmakers).
-    // The old prerender schema used cart.makers; both now read from here.
+    // Confirmed by the owner (3 Dec 2026): car.tmakers is correct. App, footer and schema all read this value.
     instagram: 'https://www.instagram.com/car.tmakers/',
     tiktok: 'https://www.tiktok.com/@cart.makers',
   },
