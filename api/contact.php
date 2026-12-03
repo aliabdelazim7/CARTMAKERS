@@ -1,10 +1,7 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+// Same-origin only: the site calls /api/contact from its own domain, so no CORS headers are needed.
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   http_response_code(405);
   echo json_encode(['ok' => false, 'message' => 'Method not allowed']);
@@ -22,7 +19,7 @@ $timeline = trim((string)($body['timeline'] ?? ''));
 $message = trim((string)($body['message'] ?? ''));
 $website = trim((string)($body['website'] ?? ''));
 $package = is_array($body['package'] ?? null) ? $body['package'] : [];
-$addons = is_array($body['addons'] ?? null) ? $body['addons'] : [];
+$addons = is_array($body['addons'] ?? null) ? array_slice($body['addons'], 0, 20) : [];
 $estimatedTotal = is_numeric($body['estimated_total'] ?? null) ? (float)$body['estimated_total'] : 0;
 $diagnostic = is_array($body['diagnostic'] ?? null) ? $body['diagnostic'] : [];
 
@@ -31,7 +28,7 @@ if ($website !== '') {
   echo json_encode(['ok' => false, 'message' => 'Invalid submission.']);
   exit;
 }
-if (mb_strlen($name) > 100 || mb_strlen($email) > 160 || mb_strlen($company) > 160 || mb_strlen($phone) > 40 || mb_strlen($projectType) > 100 || mb_strlen($budget) > 100 || mb_strlen($timeline) > 100 || mb_strlen($message) > 3000 || $name === '' || !preg_match('/^[0-9٠-٩+\s().-]{7,40}$/u', $phone)) {
+if (mb_strlen($name) > 100 || mb_strlen($email) > 160 || mb_strlen($company) > 160 || mb_strlen($phone) > 40 || mb_strlen($projectType) > 100 || mb_strlen($budget) > 100 || mb_strlen($timeline) > 100 || mb_strlen($message) > 3000 || $name === '' || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) || !preg_match('/^[0-9٠-٩+\s().-]{7,40}$/u', $phone)) {
   http_response_code(422);
   echo json_encode(['ok' => false, 'message' => 'Please provide your name and a valid phone number.']);
   exit;
