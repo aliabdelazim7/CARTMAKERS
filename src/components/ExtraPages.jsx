@@ -36,8 +36,8 @@ function PageHeader({ ctaHref = '/contact', ctaLabel = 'ابدأ مشروعك' }
       <nav className="ep-nav-links" aria-label="روابط سريعة">
         <a href="/about">من نحن</a>
         <a href="/portfolio">النماذج</a>
-        <a href="/blog">المدونة</a>
-        <a href="/privacy-policy">السياسات والخصوصية</a>
+        <a href="/insights">المدونة</a>
+        <a href="/policies">السياسات والخصوصية</a>
       </nav>
       <a className="nav-cta" href={ctaHref}>
         {ctaLabel} <ArrowLeft size={16} />

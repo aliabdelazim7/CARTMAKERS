@@ -1,5 +1,17 @@
 # Changelog (branch chore/pin-deps-and-repo-cleanup)
 
+## v3.2 - SEO on-site pass + QA fixes (2026-12-04)
+
+### SEO on-site (per the approved plan: on-site first, Google Business Profile later)
+- Homepage repositioned as a general web design company in Egypt (not ecommerce-only): title `شركة تصميم مواقع في مصر | متاجر إلكترونية وعيادات | CartMakers`, new H1, lede, meta description, og tags, Organization schema description. Updated in both the app (updateSeo) and the prerender template (index.html + scripts/prerender.mjs homeBody) so Google and users see the same H1.
+- Niche pages strengthened for buying-intent queries: H1s now read as customer search phrases with مصر (عيادة / عقاري / كورسات / سياحة), matching seoTitles, and niche pricing line now states the full announced range (5,000-10,000 EGP). Clinic page already carries FAQ + FAQPage schema from v2/v3.
+- Ecommerce service page: H1 and title now `تصميم متجر إلكتروني في مصر`, hero shows the announced price range.
+- Canonical consistency: all nav/footer/breadcrumb links now use /insights and /policies (sitemap + prerender canonical); permanent redirects /blog -> /insights and /privacy-policy -> /policies added in vercel.json.
+
+### QA fixes (full pass on 33 routes, mobile + desktop)
+- Fixed two wa.me links that embedded raw unencoded Arabic and returned HTTP 400 from wa.me (Footer + home hero CTA); text is now URL-encoded.
+- 33/33 routes load with zero console/page errors; no horizontal overflow at 1366px or 390px; forms validate; claims grep clean (no speed scores, no third-party names).
+
 ## v3.1 - Honesty pass and proposed design directions
 
 ### Added

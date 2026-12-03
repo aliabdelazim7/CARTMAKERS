@@ -4,16 +4,16 @@ import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES } from './packages.js';
 
 // Lowest listed package price, read from the site's own package data (confirmed correct by the owner).
 export const MIN_PACKAGE_PRICE = Math.min(...[...DETAILED_PACKAGES, ...ECOMMERCE_PACKAGES].map(p => p.price));
-const FROM = `تبدأ باقاتنا المعلنة من ${MIN_PACKAGE_PRICE.toLocaleString('en-US')} جنيه`;
+const FROM = `باقاتنا المعلنة من ${MIN_PACKAGE_PRICE.toLocaleString('en-US')} لـ 10,000 جنيه حسب الباقة`;
 
 export const NICHES = {
   clinics: {
     slug: 'clinics',
     path: '/services/clinics',
     label: 'SERVICE / CLINIC WEBSITES',
-    title: 'موقع عيادة بيحوّل البحث لحجز على واتساب',
-    titleLines: ['موقع عيادة', 'بيحوّل البحث', 'لحجز.'],
-    seoTitle: 'موقع عيادة ونظام حجز واتساب | CartMakers',
+    title: 'تصميم موقع لعيادتك في مصر، بيحوّل البحث لحجز على واتساب',
+    titleLines: ['تصميم موقع لعيادتك في مصر،', 'بيحوّل البحث', 'لحجز على واتساب.'],
+    seoTitle: 'تصميم موقع عيادة في مصر | حجز على واتساب | CartMakers',
     description: 'نبني موقع عيادة أو مركز طبي بصفحات دكاترة وخدمات وحجز عبر واتساب وSEO محلي، جاهز للعرض على الموبايل. مصر.',
     serviceName: 'تصميم مواقع العيادات والمراكز الطبية',
     serviceType: 'Clinic website design and development',
@@ -60,9 +60,9 @@ export const NICHES = {
     slug: 'real-estate',
     path: '/services/real-estate',
     label: 'SERVICE / REAL ESTATE WEBSITES',
-    title: 'موقع عقارات بيجمع العملاء الجادين',
-    titleLines: ['موقع عقارات', 'بيجمع العملاء', 'الجادين.'],
-    seoTitle: 'موقع شركة عقارات وعرض وحدات | CartMakers',
+    title: 'تصميم موقع عقاري في مصر بيجمع العملاء الجادين',
+    titleLines: ['تصميم موقع عقاري في مصر', 'بيجمع', 'العملاء الجادين.'],
+    seoTitle: 'تصميم موقع عقاري في مصر | عرض وحدات ومشاريع | CartMakers',
     description: 'نبني موقع لشركة عقارات أو سمسار بعرض مشروعات ووحدات بفلاتر وطلب جدول سداد وزر واتساب مباشر، جاهز للموبايل. مصر.',
     serviceName: 'تصميم مواقع الشركات العقارية',
     serviceType: 'Real estate website design and development',
@@ -109,9 +109,9 @@ export const NICHES = {
     slug: 'courses',
     path: '/services/courses',
     label: 'SERVICE / ONLINE COURSES & LMS',
-    title: 'منصة كورسات بتبيع وتنظم الطلبة',
-    titleLines: ['منصة كورسات', 'بتبيع وتنظم', 'الطلبة.'],
-    seoTitle: 'منصة كورسات أونلاين LMS | CartMakers',
+    title: 'تصميم منصة كورسات أونلاين في مصر بتبيع وتنظم الطلبة',
+    titleLines: ['تصميم منصة كورسات أونلاين', 'في مصر بتبيع', 'وتنظم الطلبة.'],
+    seoTitle: 'تصميم منصة كورسات أونلاين في مصر | LMS | CartMakers',
     description: 'نبني منصة كورسات أونلاين على WordPress بـTutor LMS أو LearnPress: نشر الكورسات، بيع بالجنيه، وإدارة طلبة. مصر.',
     serviceName: 'تصميم منصات الكورسات أونلاين',
     serviceType: 'Online courses (LMS) website design and development',
@@ -158,9 +158,9 @@ export const NICHES = {
     slug: 'tourism',
     path: '/services/tourism',
     label: 'SERVICE / TOURISM & TRAVEL WEBSITES',
-    title: 'موقع سياحة بيحوّل الاستفسار لحجز',
-    titleLines: ['موقع سياحة', 'بيحوّل الاستفسار', 'لحجز.'],
-    seoTitle: 'موقع شركة سياحة ورحلات | CartMakers',
+    title: 'تصميم موقع سياحة ورحلات في مصر بيحوّل الاستفسار لحجز',
+    titleLines: ['تصميم موقع سياحة ورحلات', 'في مصر بيحوّل', 'الاستفسار لحجز.'],
+    seoTitle: 'تصميم موقع سياحة ورحلات في مصر | حجز برامج | CartMakers',
     description: 'نبني موقع لشركة سياحة أو رحلات: عرض برامج وباقات بتفاصيل واضحة، نموذج حجز، وواتساب مباشر، جاهز للموبايل. مصر.',
     serviceName: 'تصميم مواقع شركات السياحة والرحلات',
     serviceType: 'Tourism and travel website design and development',

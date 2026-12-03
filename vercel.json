@@ -85,6 +85,16 @@
   ],
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/policies",
+      "permanent": true
+    },
+    {
       "source": "/portfolio/",
       "destination": "/portfolio",
       "permanent": true

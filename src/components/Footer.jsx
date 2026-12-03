@@ -8,7 +8,7 @@ export const CONTACT = {
   whatsapp: '201558334626',
   whatsappDisplay: '+201558334626',
   whatsappHref:
-    'https://wa.me/201558334626?text=أهلًا،%20محتاج%20أعرف%20أنسب%20حل%20لموقعي%20أو%20متجري.%20ممكن%20تفاصيل%20الباقات%20والخطوات؟',
+    'https://wa.me/201558334626?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20محتاج%20أعرف%20أنسب%20حل%20لموقعي%20أو%20متجري.%20ممكن%20تفاصيل%20الباقات%20والخطوات؟',
   facebook: 'https://www.facebook.com/cart.makerss/',
   instagram: SITE_CONFIG.social.instagram,
   tiktok: 'https://www.tiktok.com/@cart.makers',
@@ -59,13 +59,13 @@ export function ContactFooter({ packageName }) {
           <nav className="footer-links" aria-label="روابط الموقع">
             <a href="/about">من نحن</a>
             <a href="/portfolio">النماذج</a>
-            <a href="/blog">المدونة</a>
+            <a href="/insights">المدونة</a>
             <a href="/services/clinics">مواقع عيادات</a>
             <a href="/services/real-estate">مواقع عقارات</a>
             <a href="/services/courses">منصات كورسات</a>
             <a href="/services/tourism">مواقع سياحة</a>
             <a href="/contact">تواصل معنا</a>
-            <a className="footer-policy" href="/privacy-policy">
+            <a className="footer-policy" href="/policies">
               السياسة والخصوصية
             </a>
           </nav>

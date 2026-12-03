@@ -9,7 +9,7 @@ export function organizationNode() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${ORIGIN}/#organization`,
     name: 'CartMakers',
-    description: 'شركة متخصصة في بناء وتطوير المواقع والمتاجر الإلكترونية وأنظمة التجارة للبراندات النامية.',
+    description: 'شركة تصميم مواقع في مصر: بناء وتطوير المواقع والمتاجر الإلكترونية وأنظمة التجارة للبراندات النامية.',
     url: ORIGIN,
     alternateName: ['Cart Makers', 'كارت ميكرز'],
     logo: `${ORIGIN}/assets/cartmakers-new-logo.webp`,
