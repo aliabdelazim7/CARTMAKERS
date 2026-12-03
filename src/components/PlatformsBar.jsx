@@ -28,7 +28,7 @@ const PLATFORMS = [
     icon: Globe,
     detail:
       'نبني مواقع شركات سريعة ومتوافقة مع جوجل بلوحة تحكم عربية سهلة، وملكية كاملة للدومين والاستضافة باسمك.',
-    specs: ['سرعة موبايل +90', 'تهيئة SEO أساسية', 'ملكية كاملة 100%'],
+    specs: ['تجربة موبايل أولًا', 'تهيئة SEO أساسية', 'ملكية كاملة 100%'],
   },
   {
     id: 'woocommerce',
@@ -199,7 +199,7 @@ export function PlatformsBar() {
           <a className="button primary pbar-cta" href="#packages">
             شوف الباقات والأسعار <ArrowLeft size={16} aria-hidden="true" />
           </a>
-          <span className="pbar-detail-note">ملكية كاملة + تسليم في 7 أيام</span>
+          <span className="pbar-detail-note">ملكية كاملة + تسليم من 5 لـ 10 أيام حسب الباقة</span>
         </div>
       </div>
     </section>

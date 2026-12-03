@@ -58,10 +58,12 @@ export function ContactFooter({ packageName }) {
           </a>
           <nav className="footer-links" aria-label="روابط الموقع">
             <a href="/about">من نحن</a>
-            <a href="/portfolio">أعمالنا</a>
+            <a href="/portfolio">النماذج</a>
             <a href="/blog">المدونة</a>
             <a href="/services/clinics">مواقع عيادات</a>
             <a href="/services/real-estate">مواقع عقارات</a>
+            <a href="/services/courses">منصات كورسات</a>
+            <a href="/services/tourism">مواقع سياحة</a>
             <a href="/contact">تواصل معنا</a>
             <a className="footer-policy" href="/privacy-policy">
               السياسة والخصوصية

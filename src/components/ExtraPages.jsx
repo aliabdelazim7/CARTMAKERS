@@ -35,7 +35,7 @@ function PageHeader({ ctaHref = '/contact', ctaLabel = 'ابدأ مشروعك' }
       </a>
       <nav className="ep-nav-links" aria-label="روابط سريعة">
         <a href="/about">من نحن</a>
-        <a href="/portfolio">أعمالنا</a>
+        <a href="/portfolio">النماذج</a>
         <a href="/blog">المدونة</a>
         <a href="/privacy-policy">السياسات والخصوصية</a>
       </nav>
@@ -246,7 +246,7 @@ export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
                 </li>
                 <li>
                   <CircleCheck size={17} />
-                  <span>خطة تنفيذ واضحة في 7 أيام بدون التزام مسبق</span>
+                  <span>خطة تنفيذ واضحة من 5 لـ 10 أيام حسب الباقة</span>
                 </li>
               </ul>
             </aside>
@@ -585,7 +585,7 @@ const PRIVACY_SECTIONS = [
   {
     num: 'P2',
     title: 'ملفات تعريف الارتباط وأدوات القياس (Cookies & GA4)',
-    body: 'قد نستخدم أدوات قياس مثل Google Analytics (GA4) وMeta Pixel لفهم أداء الصفحات ومصادر الزيارات وتحسين تجربة المستخدم، دون تتبع بيانات دفع حساسة.',
+    body: 'نستخدم أدوات قياس مثل Google Analytics (GA4) وMeta Pixel لفهم أداء الصفحات ومصادر الزيارات وتحسين تجربة المستخدم، دون تتبع بيانات دفع حساسة. يُحمَّل Meta Pixel بعد تحميل الصفحة حتى لا يؤثر على تجربتك.',
   },
   {
     num: 'P3',
@@ -596,6 +596,11 @@ const PRIVACY_SECTIONS = [
     num: 'P4',
     title: 'ملكية العميل الكاملة للبيانات',
     body: 'بيانات نشاطك، قاعدة عملائك، الدومين، حسابات الاستضافة، والمحتوى الخاص بك تظل ملكًا خالصًا لك في جميع الأوقات، ولا نحتفظ بأي حق حصري عليها بعد التسليم.',
+  },
+  {
+    num: 'P5',
+    title: 'إشعارات نماذج التواصل عبر Telegram',
+    body: 'عند إرسال نموذج التواصل أو الـ Brief، تصل البيانات التي كتبتها (الاسم، رقم الهاتف، المنصة، والباقة المختارة) كإشعار إلى قناة Telegram خاصة بفريق CartMakers ليتمكن الفريق من الرد عليك بسرعة. لا نرسل أي بيانات أخرى إلى Telegram.',
   },
 ];
 
@@ -749,9 +754,9 @@ export function PrivacyAndPoliciesPage({ SiteHeader }) {
 const CORE_PILLARS = [
   {
     Icon: Zap,
-    title: 'السرعة والأداء',
-    subtitle: 'Mobile-First Speed',
-    body: 'مواقع ومتاجر خفيفة تفتح بسرعة على باقات الموبايل في مصر والخليج، لأن كل ثانية تأخير تعني خسارة عميل.',
+    title: 'تجربة موبايل مريحة',
+    subtitle: 'Mobile-First Design',
+    body: 'نرتب الصفحات والصور والأزرار عشان التصفح من الموبايل يبقى مريح وواضح، لأن أغلب عملائك بييجي من تليفونه.',
   },
   {
     Icon: TrendingUp,
@@ -804,7 +809,7 @@ export function AboutUsPage({ SiteHeader }) {
                 ابدأ مشروعك معانا <ArrowLeft size={18} />
               </a>
               <a className="button secondary" href="/portfolio">
-                استكشف أعمالنا <ArrowLeft size={17} />
+                استكشف النماذج المرجعية <ArrowLeft size={17} />
               </a>
             </div>
           </div>
@@ -889,6 +894,30 @@ export function AboutUsPage({ SiteHeader }) {
           </div>
         </section>
 
+        {SITE_CONFIG.founder?.name ? (
+          <section className="section shell ep-founder-section">
+            <div className="section-head">
+              <div>
+                <div className="section-kicker">FOUNDER</div>
+                <h2>
+                  المؤسس والمسؤول
+                  <br />
+                  <em>عن التنفيذ.</em>
+                </h2>
+              </div>
+              <p>بيانات المؤسس تظهر هنا فقط عند إضافة الاسم الحقيقي والصورة في إعدادات الموقع.</p>
+            </div>
+            <article className="ep-identity-card">
+              {SITE_CONFIG.founder.photo ? (
+                <img src={SITE_CONFIG.founder.photo} alt={SITE_CONFIG.founder.name} width="160" height="160" loading="lazy" />
+              ) : null}
+              <h3>{SITE_CONFIG.founder.name}</h3>
+              {SITE_CONFIG.founder.title ? <span className="ep-kicker-mono">{SITE_CONFIG.founder.title}</span> : null}
+              {SITE_CONFIG.founder.bio ? <p>{SITE_CONFIG.founder.bio}</p> : null}
+            </article>
+          </section>
+        ) : null}
+
         <section className="section shell ep-about-bottom-cta">
           <div className="ep-cta-banner">
             <div>
@@ -898,14 +927,14 @@ export function AboutUsPage({ SiteHeader }) {
                 <br />
                 <em>يشتغل معاك من أول يوم؟</em>
               </h2>
-              <p>شوف نماذج شغلنا الفعلية أو ابعتلنا الـ Brief ونرتب معاك الخطوة الجاية.</p>
+              <p>شوف النماذج المرجعية أو ابعتلنا الـ Brief ونرتب معاك الخطوة الجاية.</p>
             </div>
             <div className="ep-about-ctas">
               <a className="button primary" href="/contact">
                 تواصل معانا الآن <ArrowLeft size={18} />
               </a>
               <a className="button secondary" href="/portfolio">
-                شوف البورتفوليو <ArrowLeft size={17} />
+                شوف النماذج <ArrowLeft size={17} />
               </a>
             </div>
           </div>

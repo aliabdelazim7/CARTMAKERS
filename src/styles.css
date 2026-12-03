@@ -228,7 +228,7 @@ img,svg,video{max-width:100%}
 /* Blueprint Badges & Project Engineering Details */
 .portfolio-image .blueprint-speed-badge{right:auto;left:15px;background:var(--ink);color:var(--lime);border:1px solid rgba(199,243,107,.4)}
 .project-blueprint{background:var(--ink);color:#fff;padding:32px 0;border-top:1px solid #263147}
-.project-blueprint-grid{display:grid;grid-template-columns:220px 1fr 1fr;gap:20px;align-items:stretch;direction:rtl}
+.project-blueprint-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;direction:rtl}
 .blueprint-metric-box,.blueprint-focus-box,.blueprint-stack-box{background:#192235;border:1px solid #344054;padding:20px;display:grid;gap:10px;align-content:start}
 .blueprint-kicker{font:500 10px 'DM Mono';letter-spacing:1.1px;color:var(--lime)}
 .blueprint-metric-box strong{font:700 32px 'DM Mono';color:#fff;direction:ltr;text-align:right}
@@ -716,3 +716,26 @@ main{padding-bottom:24px}
 .niche-note{margin-top:28px;font-size:14px;color:var(--slate)}.niche-note a{font-weight:700}
 .niche-final{text-align:center;padding-top:80px;padding-bottom:100px}.niche-final h2{font-size:clamp(34px,5vw,56px);margin-bottom:12px}.niche-final p{color:var(--slate);font-size:18px;margin-bottom:26px}
 @media(max-width:760px){.niche-grid,.niche-features{grid-template-columns:1fr}.niche-mock{box-shadow:7px 7px 0 var(--lime)}}
+
+/* v3: keep the hero control room compact on mobile so the first screen stays on the offer */
+.reference-note{display:inline-flex;align-items:center;color:#cbd5e1;font:500 13px 'IBM Plex Sans Arabic',sans-serif;border:1px dashed #475467;padding:10px 14px}
+@media (max-width:900px){
+  .icr-flow{display:none}
+  .icr-metrics{gap:8px}
+  .icr-card{padding:14px}
+  .project-blueprint-grid{grid-template-columns:1fr}
+}
+
+/* v3: ready-made template cards (Envato shortlist, third-party, not CartMakers work) */
+.niche-templates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.niche-template-card{border:1px solid var(--line);background:#fff;padding:18px;display:grid;gap:10px;align-content:start}
+.niche-template-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.niche-template-head strong{font:700 17px 'Manrope','IBM Plex Sans Arabic',sans-serif}
+.niche-template-head span{font:500 10.5px 'DM Mono';color:var(--slate)}
+.niche-template-card p{margin:0;font-size:14px;line-height:1.75;color:#344054}
+.niche-template-fit{font-weight:700;color:var(--ink)!important}
+.niche-template-rtl{font-size:12.5px!important;color:var(--slate)!important;border-top:1px dashed var(--line);padding-top:8px}
+.niche-template-links{display:flex;flex-wrap:wrap;gap:14px}
+.niche-template-links .under-link{margin-top:0}
+.niche-templates-note{margin-top:18px;font-size:13px;line-height:1.9;color:var(--slate);max-width:72ch}
+@media (max-width:900px){.niche-templates-grid{grid-template-columns:1fr}}

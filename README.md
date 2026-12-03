@@ -1,8 +1,9 @@
 
 ## Portfolio
 
-The Arabic-first site includes sixteen selected public portfolio references with local presentation snapshots and individual project pages:
+The Arabic-first site includes sixteen public reference samples (نماذج مرجعية) with local presentation snapshots and individual project pages:
 
+- `/projects/her-majesty-world`
 - `/projects/black-horses`
 - `/projects/sandy-collection`
 - `/projects/la-maison-francaise`
@@ -19,7 +20,7 @@ The Arabic-first site includes sixteen selected public portfolio references with
 - `/projects/vervac`
 - `/projects/shopping-online-store`
 
-The portfolio language is intentionally careful: each project is presented as a visual/information-architecture reference. Client results, implementation technologies, and outcomes are not claimed unless separately documented.
+The portfolio language is intentionally careful: these are third-party sites used as visual and information-architecture references for inspiration. CartMakers did not build all of them, and no client results, speed scores, or implementation technologies are claimed unless separately documented. The canonical list lives in `src/data/projects.js`, which both the app (`src/main.jsx`) and the prerender script (`scripts/prerender.mjs`) read, so counts and routes cannot drift apart.
 
 
 ## Brand assets

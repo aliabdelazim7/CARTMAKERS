@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Check, ChevronDown, MessageCircle } from 'lucide-react';
 import { ContactFooter, CONTACT, trackEvent } from './Footer.jsx';
 import { NICHES } from '../data/niches.js';
+import { NicheTemplates } from './NicheTemplates.jsx';
 
 function waHref(msg) {
   return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -94,6 +95,8 @@ export function NichePage({ slug, SiteHeader }) {
             </ul>
           </div>
         </section>
+
+        <NicheTemplates nicheKey={n.slug} />
 
         <section className="section shell">
           <div className="section-head">

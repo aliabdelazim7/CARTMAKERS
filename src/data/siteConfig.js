@@ -14,4 +14,7 @@ export const SITE_CONFIG = {
   cityEn: 'Mansoura',
   region: 'الدقهلية',
   country: 'EG',
+  // Founder block: the About page renders this section ONLY when `name` is set.
+  // Fill with real data only (name, title, photo path, bio). Leave empty until then.
+  founder: { name: '', title: '', photo: '', bio: '' },
 };
