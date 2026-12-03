@@ -62,7 +62,7 @@ export const TEMPLATES = {
       },
       {
         title: 'موقع مطور أو كومباوند',
-        previewUrl: null,
+        previewUrl: 'https://demoapus2.com/landing-page/houzing/',
         desc: 'صفحة لكل مشروع بالماستر بلان والوحدات المتاحة وخطط السداد، ونموذج حجز معاينة أو مكالمة مع فريق المبيعات.',
         fit: 'يناسب مطور عقاري بيبيع شقق وفلل، النموذج الشائع في مصر.',
       },
@@ -102,7 +102,7 @@ export const TEMPLATES = {
     items: [
       {
         title: 'موقع شركة حج وعمرة',
-        previewUrl: null,
+        previewUrl: 'https://demo.afkaristudio.com/qahira/',
         desc: 'عرض الباقات بالأسعار وتواريخ السفر، صفحة تفاصيل لكل باقة بالبرنامج والإقامة، ونموذج حجز بالبيانات الأساسية.',
         fit: 'يناسب شركات الحج والعمرة، وهو سوق كبير في مصر.',
       },

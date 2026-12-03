@@ -1,5 +1,12 @@
 # Changelog (branch chore/pin-deps-and-repo-cleanup)
 
+## v3.3 - Replace two dead template previews (2026-12-04)
+
+- Real-estate example 2 (موقع مطور أو كومباوند): preview URL was dead (404); now points to a live, embeddable demo (HTTP 200, no X-Frame-Options/CSP frame blocking, verified rendering styled inside the on-site viewer in a real browser). Replacement source template states RTL support.
+- Tourism example 1 (موقع شركة حج وعمرة): preview domain no longer resolved; now points to a live, embeddable Hajj/Umrah kit demo (same verification). RTL not stated for this one.
+- All 15 niche examples now have live previews: 11 embeddable in the on-site viewer, 4 open-in-new-tab (frame-blocked at the source).
+- No third-party names or item links on the site; private source mapping note updated.
+
 ## v3.2 - SEO on-site pass + QA fixes (2026-12-04)
 
 ### SEO on-site (per the approved plan: on-site first, Google Business Profile later)
