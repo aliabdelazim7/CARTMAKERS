@@ -807,3 +807,6 @@ h1{text-wrap:balance}
 .ep-partner-card p{font-size:17px;line-height:1.95;color:var(--muted);margin:0 0 14px;max-width:660px}
 .ep-partner-card .ep-partner-note{font-size:12.5px;line-height:1.8;color:var(--slate);margin:0 0 16px}
 @media(max-width:850px){.ep-partner-card{grid-template-columns:1fr;gap:22px;padding:24px}.ep-partner-logo img{width:118px}.qumra-strip-brand img{width:78px}}
+
+.qumra-chip{display:block;width:fit-content;margin:8px 0 0;border:1px solid var(--lime-dark);color:var(--lime-dark);font:600 10.5px 'IBM Plex Sans Arabic';padding:2px 8px;border-radius:2px}
+.qumra-stores{background:#fff}
