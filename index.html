@@ -6,8 +6,7 @@
     <meta name="theme-color" content="#101828" />
     <meta name="google-site-verification" content="numI3mJ990GYjj5Pj2YUkmehjy1X0hsIfVqxfyZ7f_k" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="description" content="CartMakers بتبني وتصلّح وتكبّر أنظمة التجارة: المتجر، الـCheckout، الدفع، التوصيل، التتبع والنمو." />
-    <meta name="keywords" content="تصميم مواقع مصر, تصميم متاجر إلكترونية, ecommerce Egypt, WooCommerce, Shopify" />
+    <meta name="description" content="CartMakers شركة تصميم مواقع في مصر: مواقع عيادات وشركات ومتاجر إلكترونية — واتساب أولًا، أسعار معلنة من 5,000 جنيه، وتسليم من 5 لـ 10 أيام." />
     <meta property="og:locale" content="ar_EG" />
     <link rel="icon" href="/assets/cartmakers-favicon-clean.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -15,8 +14,8 @@
     <link rel="canonical" href="https://www.cart-makers.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CartMakers" />
-    <meta property="og:title" content="CartMakers — أنظمة تجارة تشتغل وتكبر" />
-    <meta property="og:description" content="CartMakers بتبني وتصلّح وتكبّر أنظمة التجارة." />
+    <meta property="og:title" content="شركة تصميم مواقع في مصر | متاجر إلكترونية وعيادات | CartMakers" />
+    <meta property="og:description" content="CartMakers شركة تصميم مواقع في مصر: مواقع عيادات وشركات ومتاجر إلكترونية — واتساب أولًا، وأسعار معلنة." />
     <meta property="og:url" content="https://www.cart-makers.com/" />
     <meta property="og:image" content="https://www.cart-makers.com/assets/cartmakers-social-cover.png" />
     <meta property="og:image:secure_url" content="https://www.cart-makers.com/assets/cartmakers-social-cover.png" />
@@ -29,20 +28,25 @@
     <meta name="twitter:description" content="CartMakers بتبني وتصلّح وتكبّر أنظمة التجارة." />
     <meta name="twitter:image" content="https://www.cart-makers.com/assets/cartmakers-social-cover.png" />
     <meta name="twitter:image:alt" content="CartMakers — أنظمة تجارة تشتغل وتكبر" />
-    <!-- Meta Pixel Code -->
+    <link rel="preload" href="/fonts/font-2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/font-5.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Meta Pixel Code (loaded after page load or first interaction, not in the critical path) -->
     <script>
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
       if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
+      n.queue=[];
+      var load=function(){if(load.done)return;load.done=1;t=b.createElement(e);t.async=!0;
       t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      s.parentNode.insertBefore(t,s)};
+      f.addEventListener('load',function(){setTimeout(load,2500)});
+      ['pointerdown','keydown','scroll'].forEach(function(ev){f.addEventListener(ev,load,{once:true,passive:true})})}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1837452137251661');
     </script>
     <!-- End Meta Pixel Code -->
-    <title>CartMakers | أنظمة التجارة والنمو</title>
+    <title>شركة تصميم مواقع في مصر | متاجر إلكترونية وعيادات | CartMakers</title>
     <style id="critical-shell">
       #root .prerender-shell{min-height:100vh;background:#f7f8f3;color:#101828;font-family:Arial,system-ui,sans-serif;direction:rtl}
       #root .prerender-shell *{box-sizing:border-box}

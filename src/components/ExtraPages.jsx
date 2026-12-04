@@ -21,29 +21,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 
-const CONTACT = {
-  email: 'contact@cart-makers.com',
-  emailHref: 'mailto:contact@cart-makers.com',
-  whatsapp: '201558334626',
-  whatsappDisplay: '+201558334626',
-  whatsappHref:
-    'https://wa.me/201558334626?text=أهلًا،%20محتاج%20أعرف%20أنسب%20حل%20لموقعي%20أو%20متجري.%20ممكن%20تفاصيل%20الباقات%20والخطوات؟',
-  facebook: 'https://www.facebook.com/cart.makerss/',
-  instagram: 'https://www.instagram.com/car.tmakers/',
-  tiktok: 'https://www.tiktok.com/@cart.makers',
-};
-
-const SOCIAL_LINKS = [
-  { label: 'Facebook', href: CONTACT.facebook, Icon: Share2 },
-  { label: 'Instagram', href: CONTACT.instagram, Icon: AtSign },
-  { label: 'TikTok', href: CONTACT.tiktok, Icon: Music2 },
-];
-
-function trackEvent(name, params = {}) {
-  if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-    window.fbq('trackCustom', name, params);
-  }
-}
+import { CONTACT, trackEvent, ContactFooter } from './Footer.jsx';
 
 function PageHeader({ ctaHref = '/contact', ctaLabel = 'ابدأ مشروعك' }) {
   return (
@@ -57,9 +35,9 @@ function PageHeader({ ctaHref = '/contact', ctaLabel = 'ابدأ مشروعك' }
       </a>
       <nav className="ep-nav-links" aria-label="روابط سريعة">
         <a href="/about">من نحن</a>
-        <a href="/portfolio">أعمالنا</a>
-        <a href="/blog">المدونة</a>
-        <a href="/privacy-policy">السياسات والخصوصية</a>
+        <a href="/portfolio">النماذج</a>
+        <a href="/insights">المدونة</a>
+        <a href="/policies">السياسات والخصوصية</a>
       </nav>
       <a className="nav-cta" href={ctaHref}>
         {ctaLabel} <ArrowLeft size={16} />
@@ -67,82 +45,6 @@ function PageHeader({ ctaHref = '/contact', ctaLabel = 'ابدأ مشروعك' }
     </header>
   );
 }
-
-export function ContactFooter({ packageName }) {
-  const whatsappHref = packageName
-    ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-        `أهلًا، مهتم بباقة ${packageName} لموقعي أو متجري. ممكن تفاصيل الخطوات؟`
-      )}`
-    : CONTACT.whatsappHref;
-
-  return (
-    <>
-      <a
-        className="whatsapp-float"
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="تواصل معنا على واتساب"
-        title="تواصل معنا على واتساب"
-        onClick={() => trackEvent('whatsapp_clicked', { placement: 'floating' })}
-      >
-        <MessageCircle size={22} strokeWidth={2.4} />
-        <span>كلّمنا على واتساب</span>
-      </a>
-      <footer className="footer shell" dir="rtl">
-        <div className="footer-top">
-          <a className="brand footer-brand" href="/#top">
-            <img
-              className="brand-logo"
-              src="/assets/cartmakers-new-logo.webp"
-              alt="CartMakers — اللوجو الرسمي"
-            />
-          </a>
-          <nav className="footer-links" aria-label="روابط الموقع">
-            <a href="/about">من نحن</a>
-            <a href="/portfolio">أعمالنا</a>
-            <a href="/blog">المدونة</a>
-            <a href="/contact">تواصل معنا</a>
-            <a className="footer-policy" href="/privacy-policy">
-              السياسة والخصوصية
-            </a>
-          </nav>
-          <div className="footer-contact">
-            <div className="footer-contact-actions">
-              <a href={CONTACT.emailHref}>
-                <Mail size={14} /> {CONTACT.email}
-              </a>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent('whatsapp_clicked')}
-              >
-                <MessageCircle size={14} /> WhatsApp
-              </a>
-            </div>
-            <div className="footer-socials" aria-label="قنوات التواصل الاجتماعي">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <span>WordPress &amp; WooCommerce · مصر</span>
-          <span>{SITE_CONFIG.location}</span>
-          <span>© 2026 CartMakers</span>
-        </div>
-      </footer>
-    </>
-  );
-}
-
-/* ============================================================================
-   1. ContactUsPage (/contact)
-   ============================================================================ */
 
 const PLATFORMS = [
   { id: 'WordPress', label: 'WordPress', note: 'موقع شركة أو خدمات احترافي' },
@@ -344,7 +246,7 @@ export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
                 </li>
                 <li>
                   <CircleCheck size={17} />
-                  <span>خطة تنفيذ واضحة في 7 أيام بدون التزام مسبق</span>
+                  <span>خطة تنفيذ واضحة من 5 لـ 10 أيام حسب الباقة</span>
                 </li>
               </ul>
             </aside>
@@ -683,7 +585,7 @@ const PRIVACY_SECTIONS = [
   {
     num: 'P2',
     title: 'ملفات تعريف الارتباط وأدوات القياس (Cookies & GA4)',
-    body: 'قد نستخدم أدوات قياس مثل Google Analytics (GA4) وMeta Pixel لفهم أداء الصفحات ومصادر الزيارات وتحسين تجربة المستخدم، دون تتبع بيانات دفع حساسة.',
+    body: 'نستخدم أدوات قياس مثل Google Analytics (GA4) وMeta Pixel لفهم أداء الصفحات ومصادر الزيارات وتحسين تجربة المستخدم، دون تتبع بيانات دفع حساسة. يُحمَّل Meta Pixel بعد تحميل الصفحة حتى لا يؤثر على تجربتك.',
   },
   {
     num: 'P3',
@@ -694,6 +596,11 @@ const PRIVACY_SECTIONS = [
     num: 'P4',
     title: 'ملكية العميل الكاملة للبيانات',
     body: 'بيانات نشاطك، قاعدة عملائك، الدومين، حسابات الاستضافة، والمحتوى الخاص بك تظل ملكًا خالصًا لك في جميع الأوقات، ولا نحتفظ بأي حق حصري عليها بعد التسليم.',
+  },
+  {
+    num: 'P5',
+    title: 'إشعارات نماذج التواصل عبر Telegram',
+    body: 'عند إرسال نموذج التواصل أو الـ Brief، تصل البيانات التي كتبتها (الاسم، رقم الهاتف، المنصة، والباقة المختارة) كإشعار إلى قناة Telegram خاصة بفريق CartMakers ليتمكن الفريق من الرد عليك بسرعة. لا نرسل أي بيانات أخرى إلى Telegram.',
   },
 ];
 
@@ -847,9 +754,9 @@ export function PrivacyAndPoliciesPage({ SiteHeader }) {
 const CORE_PILLARS = [
   {
     Icon: Zap,
-    title: 'السرعة والأداء',
-    subtitle: 'Mobile-First Speed',
-    body: 'مواقع ومتاجر خفيفة تفتح بسرعة على باقات الموبايل في مصر والخليج، لأن كل ثانية تأخير تعني خسارة عميل.',
+    title: 'تجربة موبايل مريحة',
+    subtitle: 'Mobile-First Design',
+    body: 'نرتب الصفحات والصور والأزرار عشان التصفح من الموبايل يبقى مريح وواضح، لأن أغلب عملائك بييجي من تليفونه.',
   },
   {
     Icon: TrendingUp,
@@ -902,7 +809,7 @@ export function AboutUsPage({ SiteHeader }) {
                 ابدأ مشروعك معانا <ArrowLeft size={18} />
               </a>
               <a className="button secondary" href="/portfolio">
-                استكشف أعمالنا <ArrowLeft size={17} />
+                استكشف النماذج المرجعية <ArrowLeft size={17} />
               </a>
             </div>
           </div>
@@ -987,6 +894,30 @@ export function AboutUsPage({ SiteHeader }) {
           </div>
         </section>
 
+        {SITE_CONFIG.founder?.name ? (
+          <section className="section shell ep-founder-section">
+            <div className="section-head">
+              <div>
+                <div className="section-kicker">FOUNDER</div>
+                <h2>
+                  المؤسس والمسؤول
+                  <br />
+                  <em>عن التنفيذ.</em>
+                </h2>
+              </div>
+              <p>بيانات المؤسس تظهر هنا فقط عند إضافة الاسم الحقيقي والصورة في إعدادات الموقع.</p>
+            </div>
+            <article className="ep-identity-card">
+              {SITE_CONFIG.founder.photo ? (
+                <img src={SITE_CONFIG.founder.photo} alt={SITE_CONFIG.founder.name} width="160" height="160" loading="lazy" />
+              ) : null}
+              <h3>{SITE_CONFIG.founder.name}</h3>
+              {SITE_CONFIG.founder.title ? <span className="ep-kicker-mono">{SITE_CONFIG.founder.title}</span> : null}
+              {SITE_CONFIG.founder.bio ? <p>{SITE_CONFIG.founder.bio}</p> : null}
+            </article>
+          </section>
+        ) : null}
+
         <section className="section shell ep-about-bottom-cta">
           <div className="ep-cta-banner">
             <div>
@@ -996,14 +927,14 @@ export function AboutUsPage({ SiteHeader }) {
                 <br />
                 <em>يشتغل معاك من أول يوم؟</em>
               </h2>
-              <p>شوف نماذج شغلنا الفعلية أو ابعتلنا الـ Brief ونرتب معاك الخطوة الجاية.</p>
+              <p>شوف النماذج المرجعية أو ابعتلنا الـ Brief ونرتب معاك الخطوة الجاية.</p>
             </div>
             <div className="ep-about-ctas">
               <a className="button primary" href="/contact">
                 تواصل معانا الآن <ArrowLeft size={18} />
               </a>
               <a className="button secondary" href="/portfolio">
-                شوف البورتفوليو <ArrowLeft size={17} />
+                شوف النماذج <ArrowLeft size={17} />
               </a>
             </div>
           </div>

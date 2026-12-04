@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Large generated archives (keep locally or in Releases / cloud storage, not git)
+*.zip

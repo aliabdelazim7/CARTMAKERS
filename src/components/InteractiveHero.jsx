@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ChevronLeft,
   Clock,
-  Gauge,
   Globe,
   Layers,
   Package,
@@ -13,7 +12,6 @@ const VERTICALS = [
   {
     id: 'fashion',
     label: 'ملابس وبراندات',
-    speedScore: '96/100',
     recommendedPackage: 'Business · 7,000 EGP',
     estimatedLaunch: '7 أيام عمل',
     stack: ['WooCommerce', 'Paymob', 'InstaPay', 'Bosta COD'],
@@ -47,7 +45,6 @@ const VERTICALS = [
   {
     id: 'electronics',
     label: 'إلكترونيات',
-    speedScore: '95/100',
     recommendedPackage: 'Premium · 10,000 EGP',
     estimatedLaunch: '7–10 أيام عمل',
     stack: ['WooCommerce', 'Paymob', 'ValU / تقسيط', 'Bosta'],
@@ -81,7 +78,6 @@ const VERTICALS = [
   {
     id: 'services',
     label: 'عيادات وخدمات',
-    speedScore: '98/100',
     recommendedPackage: 'Business · 7,000 EGP',
     estimatedLaunch: '7 أيام عمل',
     stack: ['WordPress', 'حجز واتساب', 'SEO محلي', 'GA4'],
@@ -115,7 +111,6 @@ const VERTICALS = [
   {
     id: 'fb',
     label: 'مطاعم ومنتجات غذائية',
-    speedScore: '97/100',
     recommendedPackage: 'Starter · 5,000 EGP',
     estimatedLaunch: '5–7 أيام عمل',
     stack: ['WordPress / WooCommerce', 'منيو سريع', 'InstaPay', 'واتساب'],
@@ -191,14 +186,6 @@ export function InteractiveHeroControlRoom() {
       <div className="icr-metrics">
         <div className="icr-metric">
           <span className="icr-metric-label">
-            <Gauge size={13} aria-hidden="true" /> سرعة الموبايل المستهدفة
-          </span>
-          <strong className="icr-metric-value icr-metric-value--lime" dir="ltr">
-            {vertical.speedScore}
-          </strong>
-        </div>
-        <div className="icr-metric">
-          <span className="icr-metric-label">
             <Package size={13} aria-hidden="true" /> الباقة الأنسب
           </span>
           <strong className="icr-metric-value" dir="ltr">
@@ -257,7 +244,7 @@ export function InteractiveHeroControlRoom() {
           اختار الباقة المناسبة <ArrowLeft size={16} aria-hidden="true" />
         </a>
         <a className="icr-cta-secondary" href="#portfolio">
-          شوف أعمالنا <ChevronLeft size={15} aria-hidden="true" />
+          شوف النماذج <ChevronLeft size={15} aria-hidden="true" />
         </a>
       </div>
 
