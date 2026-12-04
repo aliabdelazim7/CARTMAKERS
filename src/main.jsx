@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowLeft, ArrowUpLeft, Check, ChevronDown, ChevronLeft, CircleCheck, Menu, X, Sparkles, ShoppingBag, Truck, BarChart3, MessageCircle, AtSign, Share2, Music2, Mail } from 'lucide-react';
 import './styles.css';
@@ -72,6 +72,9 @@ function getWhatsappHref(packageName){
 	];
 	function ServicesMenu({close}){
 	  const [open,setOpen]=useState(false);
+	  const timer=useRef(null);
+	  const enter=()=>{ clearTimeout(timer.current); setOpen(true); };
+	  const leave=()=>{ clearTimeout(timer.current); timer.current=setTimeout(()=>setOpen(false),350); };
 	  useEffect(()=>{
 	    const onDocClick=(e)=>{ const t=e.target; if(!(t instanceof Element)||!t.closest('.nav-services')) setOpen(false); };
 	    const onKey=(e)=>{ if(e.key==='Escape'){ setOpen(false); const b=document.querySelector('.nav-services-toggle'); if(b) b.focus(); } };
@@ -79,7 +82,7 @@ function getWhatsappHref(packageName){
 	    document.addEventListener('keydown',onKey);
 	    return ()=>{ document.removeEventListener('click',onDocClick); document.removeEventListener('keydown',onKey); };
 	  },[]);
-	  return <div className="nav-services" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)}>
+	  return <div className="nav-services" onMouseEnter={enter} onMouseLeave={leave}>
 	    <button type="button" className="nav-services-toggle" aria-expanded={open} aria-haspopup="true" aria-controls="services-menu" onClick={(e)=>{e.stopPropagation();setOpen(o=>!o);}}>
 	      خدماتنا <ChevronDown size={14} aria-hidden="true"/>
 	    </button>
