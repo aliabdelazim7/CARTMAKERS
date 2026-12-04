@@ -244,6 +244,18 @@ function updateSeo(projectSlug){
   schema=document.createElement('script');schema.id='cartmakers-schema';schema.type='application/ld+json';schema.textContent=JSON.stringify(data);document.head.appendChild(schema);
 }
 
+function NotFoundPage({SiteHeader}){
+  useEffect(()=>{
+    const t=setTimeout(()=>{document.title='الصفحة مش موجودة | CartMakers';},0);
+    let meta=document.querySelector('meta[name="robots"]');
+    const previous=meta?meta.getAttribute('content'):null;
+    if(!meta){meta=document.createElement('meta');meta.setAttribute('name','robots');document.head.appendChild(meta);}
+    meta.setAttribute('content','noindex,follow');
+    return ()=>{clearTimeout(t);if(meta)meta.setAttribute('content',previous||'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');};
+  },[]);
+  return <div dir="rtl"><SiteHeader/><main className="notfound-page shell"><div className="section-kicker">404</div><h1>الصفحة مش موجودة.</h1><p>الرابط ده مش موجود على الموقع. اختار من هنا:</p><div className="notfound-actions"><a className="button primary" href="/">الرئيسية <ArrowLeft size={17}/></a><a className="button secondary" href="/portfolio">النماذج</a><a className="button secondary" href="/services/ecommerce">الخدمات</a><a className="button secondary" href="/contact">تواصل معنا</a></div></main><ContactFooter/></div>;
+}
+
 function App(){
   const [diagnosticResult,setDiagnosticResult]=useState(null);
   const normalizedPath=normalizePathname();
@@ -283,6 +295,7 @@ function App(){
   const insightPage=Object.values(insightArticles).find(item=>item.path===normalizedPath);
   if(insightPage) return <InsightArticlePage article={insightPage} />;
   if(normalizedPath==='/privacy-policy'||normalizedPath==='/policies') return <PrivacyAndPoliciesPage SiteHeader={SiteHeader} />;
+  if(normalizedPath!=='/') return <NotFoundPage SiteHeader={SiteHeader}/>;
   return <div dir="rtl">
     <SiteHeader isHome/>
     <main id="top">
