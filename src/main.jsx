@@ -90,7 +90,7 @@ function getWhatsappHref(packageName){
 	  const [menuOpen,setMenuOpen]=useState(false);
 	  const close=()=>setMenuOpen(false);
 	  const homePrefix=isHome?'':'/';
-	  return <header className="nav shell"><a className="brand" href={`${homePrefix}#top`} onClick={close}><img className="brand-logo" src="/assets/cartmakers-new-logo.webp" alt="CartMakers — اللوجو الرسمي"/></a><button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="القائمة" aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button><nav className={menuOpen?'nav-links open':'nav-links'}><ServicesMenu close={close}/><a href={`${homePrefix}#packages`} onClick={close}>الباقات</a><a href="/portfolio" onClick={close}>النماذج</a><a href="/about" onClick={close}>من نحن</a><a href="/insights" onClick={close}>المدونة</a><a href="/contact" onClick={close}>تواصل معنا</a><a className="nav-cta" href={isHome?'#contact':'/contact'} onClick={close}>ابدأ مشروعك <ArrowLeft size={16}/></a></nav></header>;
+	  return <header className="nav shell"><a className="skip-link" href="#main-content">تخطَّ إلى المحتوى</a><a className="brand" href={`${homePrefix}#top`} onClick={close}><img className="brand-logo" src="/assets/cartmakers-new-logo.webp" alt="CartMakers — اللوجو الرسمي"/></a><button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="القائمة" aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button><nav className={menuOpen?'nav-links open':'nav-links'}><ServicesMenu close={close}/><a href={`${homePrefix}#packages`} onClick={close}>الباقات</a><a href="/portfolio" onClick={close}>النماذج</a><a href="/about" onClick={close}>من نحن</a><a href="/insights" onClick={close}>المدونة</a><a href="/contact" onClick={close}>تواصل معنا</a><a className="nav-cta" href={isHome?'#contact':'/contact'} onClick={close}>ابدأ مشروعك <ArrowLeft size={16}/></a></nav></header>;
 	}
 
 
@@ -260,7 +260,7 @@ function App(){
   const [diagnosticResult,setDiagnosticResult]=useState(null);
   const normalizedPath=normalizePathname();
   const projectSlug=normalizedPath.match(/^\/projects\/([^/]+)/)?.[1];
-  useEffect(()=>{updateSeo(projectSlug);if(typeof window.fbq==='function')window.fbq('track','PageView');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[projectSlug]);
+  useEffect(()=>{updateSeo(projectSlug);const main=document.querySelector('main');if(main){if(!main.id)main.id='main-content';if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');}if(typeof window.fbq==='function')window.fbq('track','PageView');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[projectSlug]);
   const [menu,setMenu]=useState(false),[openFaq,setOpenFaq]=useState(0),[sent,setSent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [packageTab,setPackageTab]=useState('wordpress');
   const [selectedSite,setSelectedSite]=useState('wp-7000');

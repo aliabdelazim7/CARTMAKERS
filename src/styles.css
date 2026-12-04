@@ -776,3 +776,5 @@ h1{text-wrap:balance}
 .notfound-page{padding:96px 0 110px;min-height:58vh}.notfound-page h1{font-size:clamp(38px,6vw,64px);margin:14px 0 16px}.notfound-page p{font-size:18px;color:var(--slate);margin:0 0 26px}.notfound-actions{display:flex;flex-wrap:wrap;gap:12px}
 
 @media(min-width:601px) and (max-width:850px){.portfolio-grid{grid-template-columns:repeat(2,1fr);gap:18px}.portfolio-image{height:210px}}
+
+.skip-link{position:absolute;right:16px;top:-70px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;font:700 14px 'IBM Plex Sans Arabic';text-decoration:none;border-radius:6px;transition:top .18s ease}.skip-link:focus-visible{top:12px;outline:3px solid var(--lime);outline-offset:3px}main:focus{outline:none}
