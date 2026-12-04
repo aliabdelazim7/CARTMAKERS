@@ -19,7 +19,7 @@ import { PackageComparisonMatrix } from './TrustAndCompare.jsx';
 
 export function PackageBreakdown({ selectedSite, onSelectSite }) {
   const [viewMode, setViewMode] = useState('details'); // 'details' | 'compare'
-  const [openSectionIdx, setOpenSectionIdx] = useState(0);
+  const [openSectionIdx, setOpenSectionIdx] = useState(-1);
   const [showMeta, setShowMeta] = useState(false);
 
   const isEcommerce = selectedSite?.startsWith('wc-');
@@ -66,7 +66,7 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
                   className={isActive ? 'pb-mini-tab active' : 'pb-mini-tab'}
                   onClick={() => {
                     onSelectSite?.(pkg.id);
-                    setOpenSectionIdx(0);
+                    setOpenSectionIdx(-1);
                   }}
                 >
                   <bdi dir="ltr">{pkg.name.replace(' Website', '').replace(' Store', '')}</bdi>
