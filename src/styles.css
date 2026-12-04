@@ -778,3 +778,22 @@ h1{text-wrap:balance}
 @media(min-width:601px) and (max-width:850px){.portfolio-grid{grid-template-columns:repeat(2,1fr);gap:18px}.portfolio-image{height:210px}}
 
 .skip-link{position:absolute;right:16px;top:-70px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;font:700 14px 'IBM Plex Sans Arabic';text-decoration:none;border-radius:6px;transition:top .18s ease}.skip-link:focus-visible{top:12px;outline:3px solid var(--lime);outline-offset:3px}main:focus{outline:none}
+
+/* Qumra partner */
+.qumra-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.qumra-strip .shell{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px;direction:rtl}
+.qumra-strip-badge{font:500 10px 'DM Mono';letter-spacing:1.4px;background:var(--lime);color:var(--ink);padding:6px 9px;border-radius:2px;direction:ltr;flex:0 0 auto}
+.qumra-strip p{margin:0;font-size:15px;line-height:1.75;color:var(--muted)}
+.qumra-strip-link{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
+.qumra-band{border-top:1px solid var(--line)}
+.qumra-grid{display:grid;grid-template-columns:1.05fr .8fr;gap:70px;align-items:start;direction:rtl}
+.qumra-lede{font-size:19px;line-height:1.95;color:var(--muted);max-width:640px}
+.qumra-actions{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.qumra-card{background:var(--ink);color:#fff;padding:26px;direction:rtl}
+.qumra-card-kicker{font:500 11px 'DM Mono';letter-spacing:1.5px;color:var(--lime);display:block;margin-bottom:20px;direction:ltr}
+.qumra-card ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.qumra-card li{display:flex;gap:9px;font-size:14.5px;line-height:1.8;color:#cbd5e1}
+.qumra-card li svg{color:var(--lime);flex:0 0 auto;margin-top:5px}
+.qumra-note{font-size:11.5px;line-height:1.8;color:#98a2b3;margin:22px 0 0;border-top:1px solid #344054;padding-top:16px}
+.qumra-strip-link:focus-visible,.qumra-actions a:focus-visible{outline:3px solid var(--lime-dark);outline-offset:3px}
+@media(max-width:850px){.qumra-grid{grid-template-columns:1fr;gap:28px}.qumra-strip .shell{flex-direction:column;align-items:flex-start;gap:12px}}
