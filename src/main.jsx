@@ -57,11 +57,40 @@ function getWhatsappHref(packageName){
 	  { label: 'TikTok', href: CONTACT.tiktok, Icon: Music2 }
 	];
 	function trackEvent(name, params={}){ if(typeof window!=='undefined' && typeof window.fbq==='function') window.fbq('trackCustom',name,params); }
+	const SERVICE_MENU=[
+	  ['/services/ecommerce','المتاجر الإلكترونية'],
+	  ['/services/website','مواقع الشركات'],
+	  ['/services/wordpress','تطوير WordPress'],
+	  ['/services/clinics','مواقع العيادات'],
+	  ['/services/real-estate','مواقع العقارات'],
+	  ['/services/courses','منصات الكورسات و LMS'],
+	  ['/services/tourism','مواقع السياحة والرحلات'],
+	  ['/services/checkout','تحسين الـCheckout والـCRO'],
+	  ['/services/tracking','التتبع والتحليلات']
+	];
+	function ServicesMenu({close}){
+	  const [open,setOpen]=useState(false);
+	  useEffect(()=>{
+	    const onDocClick=(e)=>{ const t=e.target; if(!(t instanceof Element)||!t.closest('.nav-services')) setOpen(false); };
+	    const onKey=(e)=>{ if(e.key==='Escape'){ setOpen(false); const b=document.querySelector('.nav-services-toggle'); if(b) b.focus(); } };
+	    document.addEventListener('click',onDocClick);
+	    document.addEventListener('keydown',onKey);
+	    return ()=>{ document.removeEventListener('click',onDocClick); document.removeEventListener('keydown',onKey); };
+	  },[]);
+	  return <div className="nav-services" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)}>
+	    <button type="button" className="nav-services-toggle" aria-expanded={open} aria-haspopup="true" aria-controls="services-menu" onClick={(e)=>{e.stopPropagation();setOpen(o=>!o);}}>
+	      خدماتنا <ChevronDown size={14} aria-hidden="true"/>
+	    </button>
+	    <ul id="services-menu" className={open?'nav-services-menu open':'nav-services-menu'}>
+	      {SERVICE_MENU.map(([path,label])=><li key={path}><a href={path} onClick={()=>{setOpen(false);close();}}>{label}</a></li>)}
+	    </ul>
+	  </div>;
+	}
 	function SiteHeader({isHome=false}){
 	  const [menuOpen,setMenuOpen]=useState(false);
 	  const close=()=>setMenuOpen(false);
 	  const homePrefix=isHome?'':'/';
-	  return <header className="nav shell"><a className="brand" href={`${homePrefix}#top`} onClick={close}><img className="brand-logo" src="/assets/cartmakers-new-logo.webp" alt="CartMakers — اللوجو الرسمي"/></a><button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="القائمة" aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button><nav className={menuOpen?'nav-links open':'nav-links'}><a href={`${homePrefix}#packages`} onClick={close}>الباقات</a><a href="/portfolio" onClick={close}>النماذج</a><a href="/about" onClick={close}>من نحن</a><a href="/insights" onClick={close}>المدونة</a><a href="/contact" onClick={close}>تواصل معنا</a><a className="nav-cta" href={isHome?'#contact':'/contact'} onClick={close}>ابدأ مشروعك <ArrowLeft size={16}/></a></nav></header>;
+	  return <header className="nav shell"><a className="brand" href={`${homePrefix}#top`} onClick={close}><img className="brand-logo" src="/assets/cartmakers-new-logo.webp" alt="CartMakers — اللوجو الرسمي"/></a><button type="button" className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="القائمة" aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button><nav className={menuOpen?'nav-links open':'nav-links'}><ServicesMenu close={close}/><a href={`${homePrefix}#packages`} onClick={close}>الباقات</a><a href="/portfolio" onClick={close}>النماذج</a><a href="/about" onClick={close}>من نحن</a><a href="/insights" onClick={close}>المدونة</a><a href="/contact" onClick={close}>تواصل معنا</a><a className="nav-cta" href={isHome?'#contact':'/contact'} onClick={close}>ابدأ مشروعك <ArrowLeft size={16}/></a></nav></header>;
 	}
 
 
