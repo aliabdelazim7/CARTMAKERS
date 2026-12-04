@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { TEMPLATES } from '../data/templates.js';
 
@@ -10,6 +10,8 @@ import { TEMPLATES } from '../data/templates.js';
 export function NicheTemplates({ nicheKey }) {
   const data = TEMPLATES[nicheKey];
   const [open, setOpen] = useState(null); // { item, index, device }
+  const dialogRef = useRef(null);
+  const triggerRef = useRef(null);
   useEffect(() => {
     const match = window.location.hash.match(/^#preview-([a-z-]+)-(\d)(-mobile)?$/);
     if (match && match[1] === nicheKey && data && data.items[+match[2]]) {
@@ -22,12 +24,31 @@ export function NicheTemplates({ nicheKey }) {
   }, [nicheKey]);
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setOpen(null);
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setOpen(null); return; }
+      if (e.key !== 'Tab') return;
+      const node = dialogRef.current;
+      if (!node) return;
+      const focusables = [...node.querySelectorAll('a[href],button:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])')]
+        .filter((el) => el.tagName === 'IFRAME' || el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === node)) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
+    const closeBtn = dialogRef.current && dialogRef.current.querySelector('.preview-close');
+    if (closeBtn) closeBtn.focus();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      const trigger = triggerRef.current;
+      if (trigger && document.contains(trigger)) trigger.focus();
     };
   }, [open]);
   if (!data) return null;
@@ -61,7 +82,7 @@ export function NicheTemplates({ nicheKey }) {
               <button
                 type="button"
                 className="under-link niche-template-preview-btn"
-                onClick={() => setOpen({ item: t, index: i, device: 'desktop' })}
+                onClick={(e) => { triggerRef.current = e.currentTarget; setOpen({ item: t, index: i, device: 'desktop' }); }}
               >
                 شوف المعاينة <ExternalLink size={14} />
               </button>
@@ -85,11 +106,11 @@ export function NicheTemplates({ nicheKey }) {
         تنفيذ بنتفق عليها مكتوبة قبل البداية.
       </p>
       {open && (
-        <div className="preview-overlay" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
-          <div className="preview-dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="preview-overlay" role="dialog" aria-modal="true" aria-labelledby="preview-dialog-title" onClick={() => setOpen(null)}>
+          <div className="preview-dialog" ref={dialogRef} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
             <div className="preview-header">
               <div className="preview-header-text">
-                <strong>{open.item.title}</strong>
+                <strong id="preview-dialog-title">{open.item.title}</strong>
                 <span>نموذج مقترح لشكل ممكن ننفذه لنشاطك، مش مشروع منفذ ولا شغل عميل سابق.</span>
               </div>
               <div className="preview-header-actions">
