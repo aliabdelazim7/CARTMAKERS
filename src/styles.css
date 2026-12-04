@@ -851,3 +851,15 @@ h1{text-wrap:balance}
 #packages .order-summary{padding:20px}
 #packages .pkg-tabs{margin-bottom:16px}
 @media(max-width:850px){#packages .site-package-grid{gap:8px}#packages .site-card .site-card-bestfor{display:none}}
+
+/* Insight articles: lists, FAQ, related links */
+.insight-points{margin:14px 0 0;padding:0 20px 0 0;display:grid;gap:8px;color:var(--muted);font-size:16px;line-height:1.8}
+.insight-faq{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);direction:rtl;max-width:820px}
+.insight-faq h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 20px}
+.insight-faq h3{font-size:18px;margin:22px 0 6px}
+.insight-faq p{margin:0;font-size:16px;line-height:1.9;color:var(--muted)}
+.insight-related{margin-top:40px;direction:rtl}
+.insight-related h2{font-size:20px;margin:0 0 12px}
+.insight-related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.insight-related a{display:inline-block;padding:10px 16px;border:1px solid var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.insight-related a:hover{background:var(--ink);color:#fff}
