@@ -30,7 +30,7 @@
     <meta name="twitter:image:alt" content="CartMakers — أنظمة تجارة تشتغل وتكبر" />
     <link rel="preload" href="/fonts/font-2.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/font-5.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Meta Pixel Code (loaded after page load or first interaction, not in the critical path) -->
+    <!-- Meta Pixel Code (loaded on first user interaction, not in the critical path) -->
     <script>
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -40,8 +40,7 @@
       var load=function(){if(load.done)return;load.done=1;t=b.createElement(e);t.async=!0;
       t.src=v;s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)};
-      f.addEventListener('load',function(){setTimeout(load,2500)});
-      ['pointerdown','keydown','scroll'].forEach(function(ev){f.addEventListener(ev,load,{once:true,passive:true})})}(window, document,'script',
+      ['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(function(ev){f.addEventListener(ev,load,{once:true,passive:true})})}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1837452137251661');
     </script>
