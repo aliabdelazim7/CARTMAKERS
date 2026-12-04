@@ -8,6 +8,9 @@ export function QumraStrip() {
     <section className="qumra-strip" aria-label="شراكة قُمرة">
       <div className="shell">
         <span className="qumra-strip-badge">PARTNER</span>
+        <a className="qumra-strip-brand" href={QUMRA_URL} target="_blank" rel="noreferrer">
+          <img src="/assets/qumra-logo-color.webp" alt="قُمرة" width="246" height="100" loading="lazy" decoding="async" />
+        </a>
         <p>
           شريك <bdi dir="ltr">قُمرة</bdi> — منصة مصرية لبناء المتاجر الإلكترونية باشتراك شهري بالجنيه ومن غير عمولة على المبيعات.
         </p>
@@ -44,7 +47,15 @@ export function QumraBand() {
           </div>
         </div>
         <aside className="qumra-card">
-          <span className="qumra-card-kicker">QUMRA / قُمرة</span>
+          <img
+            className="qumra-card-logo"
+            src="/assets/qumra-logo-light.webp"
+            alt="قُمرة"
+            width="274"
+            height="112"
+            loading="lazy"
+            decoding="async"
+          />
           <ul>
             <li>
               <Check size={16} /> متجر يشتغل من أول يوم: منتجات، طلبات، مخزون، وتقارير.

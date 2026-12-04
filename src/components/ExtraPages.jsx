@@ -894,6 +894,28 @@ export function AboutUsPage({ SiteHeader }) {
           </div>
         </section>
 
+        <section className="section shell ep-partner-section">
+          <div className="ep-partner-card">
+            <div className="ep-partner-logo">
+              <img src="/assets/qumra-logo-color.webp" alt="قُمرة" width="246" height="100" loading="lazy" decoding="async" />
+            </div>
+            <div>
+              <div className="section-kicker">PARTNER</div>
+              <h2>
+                شريك <em>قُمرة</em>.
+              </h2>
+              <p>
+                إحنا شريك <bdi dir="ltr">قُمرة</bdi> — منصة مصرية لبناء المتاجر الإلكترونية باشتراك شهري بالجنيه المصري ومن غير
+                عمولة على المبيعات. بنصمم المتجر ونطوره ونشغله معاك: الشكل والمحتوى، ربط الدفع والشحن، والمتابعة بعد الإطلاق.
+              </p>
+              <p className="ep-partner-note">قُمرة منصة مستقلة والاشتراك بيتدفع لها مباشرة.</p>
+              <a className="under-link" href="https://qumra.cloud/" target="_blank" rel="noreferrer">
+                اعرف قُمرة <ArrowLeft size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {SITE_CONFIG.founder?.name ? (
           <section className="section shell ep-founder-section">
             <div className="section-head">
