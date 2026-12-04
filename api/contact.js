@@ -34,7 +34,7 @@ function rateLimited(ip) {
 }
 
 function str(value, max) {
-  const out = typeof value === 'string' ? value.trim() : '';
+  const out = typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim() : '';
   return max ? out.slice(0, max) : out;
 }
 
@@ -57,8 +57,24 @@ function parseBody(req) {
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (req.method !== 'POST') {
     res.status(405).json({ ok: false, message: 'Method not allowed' });
+    return;
+  }
+
+  const origin = String(req.headers.origin || '');
+  if (origin && !/^https:\/\/(www\.)?cart-makers\.com$/.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin)) {
+    res.status(403).json({ ok: false, message: 'Forbidden' });
+    return;
+  }
+  if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    res.status(415).json({ ok: false, message: 'Unsupported content type' });
+    return;
+  }
+  if (Number(req.headers['content-length'] || 0) > 20000) {
+    res.status(413).json({ ok: false, message: 'Request too large' });
     return;
   }
 
