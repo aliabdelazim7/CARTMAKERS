@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101828">
 <title>شركة رحلات — نموذج تجريبي من CartMakers</title>
-<meta name="description" content="نموذج صفحة لشركة رحلات: باقات، فنادق، مواصلات، وحجز على واتساب. صفحة تجريبية من CartMakers.">
+<meta name="description" content="نموذج صفحة رحلات: وجهات، رحلات وأنشطة، فنادق، مواصلات، وحجز على واتساب. صفحة تجريبية من CartMakers.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="شركة رحلات — نموذج تجريبي من CartMakers">
-<meta property="og:description" content="باقات، فنادق، مواصلات، وحجز على واتساب. صفحة تجريبية من CartMakers.">
+<meta property="og:description" content="وجهات، رحلات وأنشطة، فنادق، مواصلات، وحجز على واتساب.">
 <meta property="og:image" content="/demos/travel/img/hero.webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preload" href="/demos/travel/img/hero.webp" as="image">
+<link rel="preload" href="/demos/travel/img/t-dahab.webp" as="image">
 <style>
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/font-2.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/font-3.woff2') format('woff2')}
@@ -20,11 +20,10 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/font-5.woff2') format('woff2')}
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/font-0.woff2') format('woff2')}
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/font-1.woff2') format('woff2')}
-
 :root{
   --ink:#101828; --ink2:#192235; --lime:#c7f36b; --lime-dk:#5b7300;
   --cloud:#f7f8f5; --sand:#f1ebdf; --slate:#667085; --muted:#475467;
-  --line:#e2e0d6; --white:#fff; --r:5px;
+  --line:#e3e1d8; --white:#fff; --r:6px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -32,21 +31,30 @@ body{margin:0;background:var(--cloud);color:var(--ink);font-family:'IBM Plex San
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 p{margin:0}
-h1,h2,h3{margin:0;font-weight:700;line-height:1.32}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.3}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 18px}
 @media(min-width:900px){.wrap{padding:0 32px}}
+.mono{font-family:'DM Mono',monospace}
 
-/* demo bar */
-.demo-bar{background:var(--ink);color:#c9d2dd;font:400 10.5px 'DM Mono',monospace;letter-spacing:.4px;padding:7px 12px;text-align:center;line-height:1.5}
+/* top bars */
+.demo-bar{background:var(--ink);color:#c9d2dd;font:400 10.5px 'DM Mono',monospace;letter-spacing:.3px;padding:7px 12px;text-align:center;line-height:1.5}
 .demo-bar b{color:var(--lime);font-weight:500}
+.util{background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.util .wrap{display:flex;align-items:center;justify-content:space-between;height:38px;gap:12px;white-space:nowrap}
+.util a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.util svg{width:14px;height:14px;color:var(--lime-dk)}
+.util .u-right{display:flex;align-items:center;gap:14px;overflow:hidden;white-space:nowrap}
+.util .u-hide{display:none}
+@media(min-width:700px){.util .u-hide{display:inline-flex}}
+@media(min-width:700px){.util .u-hide{display:block}}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:40;background:rgba(247,248,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:40;background:rgba(247,248,245,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand svg{width:34px;height:34px;flex:0 0 auto}
-.brand b{display:block;font-size:16px;line-height:1.15;font-weight:700}
-.brand small{display:block;font:400 9.5px 'DM Mono',monospace;letter-spacing:1.2px;color:var(--slate);margin-top:2px}
+.brand b{display:block;font-size:16px;line-height:1.15}
+.brand small{display:block;font:400 9.5px 'DM Mono',monospace;letter-spacing:1.1px;color:var(--slate);margin-top:2px}
 .nav{display:none}
 .head-cta.btn{display:none}
 .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:var(--r);color:var(--ink);cursor:pointer}
@@ -57,7 +65,7 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.32}
 .mobile-nav a span{font:400 11px 'DM Mono',monospace;color:var(--slate)}
 .mobile-nav .mn-cta{margin:12px 18px 16px;border-bottom:0;padding:0}
 @media(min-width:900px){
-  .nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600}
+  .nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
   .nav a:hover{color:var(--lime-dk)}
   .head-cta.btn{display:inline-flex}
   .menu-btn{display:none}
@@ -66,7 +74,7 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.32}
 }
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:var(--r);font:700 14px 'IBM Plex Sans Arabic',sans-serif;border:1px solid transparent;cursor:pointer;transition:background .18s,transform .18s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:var(--r);font:700 14px 'IBM Plex Sans Arabic',sans-serif;border:1px solid transparent;cursor:pointer;transition:background .18s,transform .18s}
 .btn svg{width:18px;height:18px;flex:0 0 auto}
 .btn-lime{background:var(--lime);color:var(--ink)}
 .btn-lime:hover{background:#b7ea4d}
@@ -74,137 +82,210 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.32}
 .btn-ink:hover{background:#1d2939}
 .btn-ghost{background:transparent;border-color:#cfd4cf;color:var(--ink)}
 .btn-ghost:hover{background:#fff}
+.btn-sm{padding:9px 13px;font-size:13px}
 .btn-block{width:100%}
 
 /* hero */
-.hero{padding-top:26px;padding-bottom:34px}
-.kicker{display:inline-flex;align-items:center;gap:8px;font:500 10.5px 'DM Mono',monospace;letter-spacing:1.6px;color:var(--slate);direction:ltr;text-transform:uppercase}
-.kicker i{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block}
-h1{font-size:clamp(30px,8.4vw,58px);line-height:1.3;margin:12px 0 14px}
-h1 em{font-style:normal;background:linear-gradient(180deg,transparent 60%,var(--lime) 60%);padding:0 2px}
-.lede{font-size:16.5px;line-height:1.85;color:var(--muted);max-width:560px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.hero-note{font-size:12.5px;color:var(--slate);margin-top:13px;display:flex;gap:7px;align-items:flex-start}
-.hero-note svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;color:var(--lime-dk)}
-.hero-media{position:relative;margin-top:24px}
-.hero-media img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:6px}
-.hero-card{position:absolute;inset-inline-start:10px;bottom:-22px;max-width:calc(100% - 20px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:11px 14px;box-shadow:0 14px 34px rgba(16,24,40,.14)}
-.hero-card small{display:block;font:500 9.5px 'DM Mono',monospace;letter-spacing:1.2px;color:var(--slate);margin-bottom:4px}
-.hero-card b{font-size:13.5px;font-weight:600;line-height:1.6}
+.hero{padding-top:18px;padding-bottom:26px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12px;color:var(--slate);margin-bottom:12px}
+.crumbs a:hover{color:var(--lime-dk)}
+.crumbs i{opacity:.5}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hero-media{position:relative;border-radius:8px;overflow:hidden;order:-1}
+.hero-media img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.hero-media .hm-badge{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(16,24,40,.82);color:#fff;border-radius:4px;padding:6px 10px;font:500 11px 'DM Mono',monospace;letter-spacing:.6px;backdrop-filter:blur(4px)}
+.hero-copy{min-width:0}
+h1{font-size:clamp(27px,7.6vw,46px);line-height:1.28;margin:6px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,var(--lime) 62%);padding:0 2px}
+.hero-copy p.lede{font-size:15.5px;line-height:1.85;color:var(--muted);max-width:560px}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 12px;margin:16px 0 18px;font-size:12.5px;color:var(--muted)}
+.trust div{display:flex;align-items:flex-start;gap:6px;line-height:1.55}
+.trust svg{width:14px;height:14px;flex:0 0 auto;margin-top:4px;color:var(--lime-dk)}
+.searchbar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px;box-shadow:0 6px 18px rgba(16,24,40,.05)}
+.searchbar svg{width:18px;height:18px;color:var(--slate);flex:0 0 auto}
+.searchbar input{flex:1;border:0;outline:0;font:400 14px 'IBM Plex Sans Arabic',sans-serif;background:transparent;color:var(--ink);min-width:0}
+.searchbar input::placeholder{color:#98a2b3}
+.searchbar .btn{padding:10px 16px}
 @media(min-width:900px){
-  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding-top:56px;padding-bottom:64px}
-  .hero-media{margin-top:0}
-  .hero-media img{aspect-ratio:4/3.4}
-  .hero-card{bottom:18px;inset-inline-start:18px;padding:13px 16px}
-  .hero-card b{font-size:15px}
+  .hero{padding-top:26px;padding-bottom:34px}
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center}
+  .hero-media{order:0}
+  .hero-media img{aspect-ratio:4/3.6}
+  .trust{margin:18px 0 20px}
 }
 
+/* filter bar */
+.filterbar{position:sticky;top:62px;z-index:30;background:rgba(247,248,245,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.filterbar{top:70px}}
+.fb-in{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.fb-in::-webkit-scrollbar{display:none}
+@media(max-width:899px){.fb-in{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}}
+.chips{display:flex;gap:7px;flex:1;min-width:0}
+.chip-btn{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 13px;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;transition:.16s;white-space:nowrap}
+.chip-btn:hover{border-color:#b9c0b4}
+.chip-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fb-selects{display:none;gap:8px;flex:0 0 auto}
+@media(min-width:900px){.fb-selects{display:flex}}
+.sel{appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>") no-repeat left 10px center;border:1px solid var(--line);border-radius:999px;padding:8px 13px 8px 30px;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--muted);cursor:pointer;max-width:170px}
+.results-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 0;font-size:13px;color:var(--slate)}
+.results-line b{color:var(--ink);font-weight:700}
+.rl-note{display:none}
+@media(min-width:900px){.rl-note{display:block}}
+
+/* tour cards */
+.tours{padding-bottom:46px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tour{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.tour:hover{box-shadow:0 16px 36px rgba(16,24,40,.1);transform:translateY(-2px)}
+.tour-media{position:relative}
+.tour-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tag{position:absolute;inset-inline-start:10px;top:10px;background:#fff;color:var(--ink);border-radius:4px;padding:4px 8px;font:500 10.5px 'DM Mono',monospace;letter-spacing:.4px}
+.tag.dark{background:rgba(16,24,40,.85);color:#fff}
+.tour-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.tour h3{font-size:16.5px;line-height:1.45}
+.tour .desc{font-size:13px;color:var(--slate);line-height:1.7}
+.meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:13px;height:13px;color:var(--lime-dk);flex:0 0 auto}
+.tour-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tour-foot .price{font:500 11px 'DM Mono',monospace;color:var(--slate)}
+.tour-foot a{font-size:12.5px;font-weight:700;color:var(--lime-dk);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tour-foot a svg{width:14px;height:14px}
+.empty{display:none;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:26px 18px;text-align:center;color:var(--slate);font-size:14px;margin-top:14px}
+.empty.show{display:block}
+
 /* sections */
-.section{padding:52px 0;border-top:1px solid var(--line)}
-section[id]{scroll-margin-top:76px}
-.sec-head{display:grid;gap:9px;margin-bottom:26px}
-h2{font-size:clamp(24px,5.6vw,40px);line-height:1.32}
-.sec-head p{color:var(--slate);font-size:15.5px;line-height:1.85;max-width:660px}
-.sec-kicker{font:500 10.5px 'DM Mono',monospace;letter-spacing:1.6px;color:var(--slate);direction:ltr;text-transform:uppercase}
-@media(min-width:900px){.section{padding:88px 0}.sec-head{margin-bottom:38px;grid-template-columns:1.1fr .9fr;align-items:end;gap:40px}.sec-head>div{display:grid;gap:10px}}
+.section{padding:48px 0;border-top:1px solid var(--line)}
+section[id]{scroll-margin-top:120px}
+.sec-head{display:grid;gap:8px;margin-bottom:22px}
+.sec-kicker{font:500 10.5px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--slate);direction:ltr;text-transform:uppercase}
+h2{font-size:clamp(22px,5.2vw,34px);line-height:1.32}
+.sec-head p{color:var(--slate);font-size:14.5px;line-height:1.85;max-width:640px}
+@media(min-width:900px){
+  .section{padding:74px 0}
+  .sec-head{grid-template-columns:1.05fr .95fr;align-items:end;gap:36px;margin-bottom:30px}
+  .sec-head>div{display:grid;gap:9px}
+}
 
-.grid{display:grid;gap:13px}
-@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1080px){.grid.g4{grid-template-columns:repeat(4,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}}
+/* help card */
+.help{background:var(--sand);border-top:1px solid var(--line)}
+.help-card{background:#fff;border:1px solid #ddd6c6;border-radius:10px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.help-card .kicker-pill{display:inline-flex;align-items:center;gap:6px;background:var(--cloud);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:500 10.5px 'DM Mono',monospace;color:var(--muted);letter-spacing:.5px;justify-self:start}
+.help-card h2{font-size:clamp(21px,4.8vw,28px)}
+.help-card p{font-size:14px;color:var(--slate);line-height:1.85;max-width:640px}
+.help-actions{display:flex;flex-wrap:wrap;gap:9px}
+@media(min-width:900px){.help-card{padding:30px 34px;gap:16px}}
 
-/* cards */
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 16px 36px rgba(16,24,40,.1);transform:translateY(-2px)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.card-body{padding:15px 15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:18.5px;line-height:1.4}
-.card p{font-size:13.8px;color:var(--slate);line-height:1.8}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:400 10.5px 'DM Mono',monospace;background:var(--cloud);border:1px solid var(--line);border-radius:3px;padding:3px 7px;color:var(--muted)}
-.card-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-foot .price{font:500 11px 'DM Mono',monospace;color:var(--slate)}
-.card-foot a{font-size:13px;font-weight:700;color:var(--lime-dk);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.card-foot a svg{width:14px;height:14px}
-.grid-note{font-size:12.5px;color:var(--slate);margin-top:18px;display:flex;gap:7px;align-items:flex-start;line-height:1.8}
-.grid-note svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;color:var(--lime-dk)}
+/* destinations */
+.dest-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:640px){.dest-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.dest-grid{grid-template-columns:repeat(4,1fr)}}
+.dest{position:relative;border-radius:8px;overflow:hidden;display:block;min-height:190px}
+.dest img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .35s}
+.dest:hover img{transform:scale(1.04)}
+.dest:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,40,0) 35%,rgba(16,24,40,.82) 100%)}
+.dest-body{position:relative;z-index:2;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:190px;color:#fff}
+.dest-body b{font-size:16.5px}
+.dest-body span{font-size:11.5px;color:#d5dbe4;font-family:'DM Mono',monospace;letter-spacing:.3px}
 
-/* hotels */
-.alt{background:var(--sand)}
-.alt .card{border-color:#ddd6c6}
-
-/* transport (dark) */
+/* stay + transport */
+.stay-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:820px){.stay-grid{grid-template-columns:repeat(3,1fr)}}
+.stay{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.stay img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.stay-body{padding:13px 14px 14px;display:grid;gap:6px}
+.stay h3{font-size:16px}
+.stay p{font-size:13px;color:var(--slate);line-height:1.7}
 .dark{background:var(--ink);color:#fff;border-top:0}
 .dark .sec-kicker{color:#8f9bab}
 .dark .sec-head p{color:#c3ccd8}
-.tgrid{display:grid;gap:10px}
-.t-item{display:flex;gap:13px;align-items:flex-start;background:var(--ink2);border:1px solid #2b3648;border-radius:6px;padding:16px}
-.t-item .ico{width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center}
-.t-item .ico svg{width:19px;height:19px}
-.t-item h3{font-size:16px;margin-bottom:3px}
-.t-item p{font-size:13.5px;color:#aab6c6;line-height:1.75}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media(min-width:680px){.tgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:1080px){.tgrid{grid-template-columns:repeat(4,1fr)}}
+.t-item{display:flex;gap:12px;align-items:flex-start;background:var(--ink2);border:1px solid #2b3648;border-radius:8px;padding:15px}
+.t-item .ico{width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center}
+.t-item .ico svg{width:18px;height:18px}
+.t-item h3{font-size:15.5px;margin-bottom:3px}
+.t-item p{font-size:13px;color:#aab6c6;line-height:1.7}
 
-/* why */
-.why-grid{display:grid;gap:13px}
-.w-item{border-top:2px solid var(--ink);padding-top:14px}
-.w-item span{font:500 11px 'DM Mono',monospace;color:var(--lime-dk)}
-.w-item h3{font-size:17px;margin:7px 0 5px}
-.w-item p{font-size:13.8px;color:var(--slate);line-height:1.8}
-@media(min-width:680px){.why-grid{grid-template-columns:1fr 1fr;gap:22px 30px}}
+/* why + steps */
+.why-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:680px){.why-grid{grid-template-columns:1fr 1fr;gap:20px 28px}}
 @media(min-width:1080px){.why-grid{grid-template-columns:repeat(4,1fr)}}
-
-.steps{display:grid;gap:11px;margin-top:30px}
-.step{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;gap:12px;align-items:flex-start}
-.step b{font:500 12px 'DM Mono',monospace;color:#fff;background:var(--ink);border-radius:3px;padding:3px 7px;flex:0 0 auto}
-.step h3{font-size:15.5px;margin-bottom:3px}
-.step p{font-size:13.5px;color:var(--slate);line-height:1.75}
+.w-item{border-top:2px solid var(--ink);padding-top:13px}
+.w-item span{font:500 11px 'DM Mono',monospace;color:var(--lime-dk)}
+.w-item h3{font-size:16.5px;margin:6px 0 4px}
+.w-item p{font-size:13.5px;color:var(--slate);line-height:1.75}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:26px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px;display:flex;gap:11px;align-items:flex-start}
+.step b{font:500 11.5px 'DM Mono',monospace;color:#fff;background:var(--ink);border-radius:4px;padding:3px 7px;flex:0 0 auto}
+.step h3{font-size:15px;margin-bottom:2px}
+.step p{font-size:13px;color:var(--slate);line-height:1.7}
+
+/* faq */
+.faq{max-width:820px}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:right;font:600 15px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);cursor:pointer}
+.faq-q svg{width:18px;height:18px;flex:0 0 auto;color:var(--slate);transition:transform .2s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{display:none;font-size:13.5px;color:var(--slate);line-height:1.9;padding:0 0 16px;max-width:760px}
+.faq-item.open .faq-a{display:block}
 
 /* cta band */
 .cta{position:relative;overflow:hidden;color:#fff;background:var(--ink)}
 .cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .cta:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,24,40,.9) 0%,rgba(16,24,40,.66) 62%,rgba(16,24,40,.45) 100%)}
-.cta-in{position:relative;z-index:2;padding-top:54px;padding-bottom:54px;display:grid;gap:16px}
-.cta h2{font-size:clamp(24px,5.6vw,40px);max-width:520px}
-.cta p{font-size:15px;color:#d3dbe5;max-width:470px;line-height:1.85}
+.cta-in{position:relative;z-index:2;padding-top:50px;padding-bottom:50px;display:grid;gap:14px}
+.cta h2{font-size:clamp(22px,5.2vw,34px);max-width:520px}
+.cta p{font-size:14.5px;color:#d3dbe5;max-width:470px;line-height:1.85}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cta .tel{font:500 12px 'DM Mono',monospace;color:#c9d2dd;direction:ltr;border-bottom:1px solid #55607a;padding-bottom:2px}
-@media(min-width:900px){.cta-in{padding-top:84px;padding-bottom:84px}}
+@media(min-width:900px){.cta-in{padding-top:74px;padding-bottom:74px}}
 
 /* footer */
-.footer{padding:38px 0 30px;border-top:1px solid var(--line);background:var(--cloud)}
-.foot-top{display:grid;gap:22px}
+.footer{padding:36px 0 28px;border-top:1px solid var(--line);background:var(--cloud)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .foot-brand b{font-size:16px}
-.foot-brand p{font-size:13px;color:var(--slate);margin-top:6px;max-width:320px;line-height:1.8}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;font-weight:600}
-.foot-contact{font-size:13.5px;color:var(--muted);display:grid;gap:0}
-.foot-contact .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.foot-contact .row:last-child{border-bottom:0}
-.foot-contact span{font:400 10.5px 'DM Mono',monospace;color:var(--slate);letter-spacing:.3px}
-.demo-note{margin-top:26px;background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--lime);border-radius:5px;padding:13px 15px;font-size:12.5px;color:var(--muted);line-height:1.85}
+.foot-brand p{font-size:13px;color:var(--slate);margin-top:6px;max-width:300px;line-height:1.8}
+.foot-col h3{font:600 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);margin-bottom:9px}
+.foot-col a,.foot-col div{display:block;font-size:13px;color:var(--slate);padding:3px 0}
+.foot-col a:hover{color:var(--lime-dk)}
+.foot-contact .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.foot-contact .row span{font:400 10.5px 'DM Mono',monospace;color:var(--slate)}
+.demo-note{margin-top:24px;background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--lime);border-radius:5px;padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.85}
 .demo-note b{font-weight:700}
-.credits{margin-top:14px;font:400 10.5px 'DM Mono',monospace;color:#8a93a0;letter-spacing:.3px;line-height:1.7}
-@media(min-width:760px){.foot-top{grid-template-columns:1.3fr .8fr 1fr;gap:32px}}
+.credits{margin-top:12px;font:400 10.5px 'DM Mono',monospace;color:#8a93a0;letter-spacing:.3px;line-height:1.7}
+@media(min-width:760px){.foot-top{grid-template-columns:1.4fr .7fr .7fr 1fr;gap:28px}}
 
-/* mobile sticky cta */
+/* mobile sticky */
 .mcta{position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:9px 14px;display:flex;gap:9px;box-shadow:0 -8px 24px rgba(16,24,40,.08)}
 .mcta .btn{flex:1}
 .mcta .btn-ghost{flex:0 0 auto;padding-inline:14px}
 @media(min-width:900px){.mcta{display:none}}
-@media(max-width:899px){body{padding-bottom:72px}}
+@media(max-width:899px){body{padding-bottom:70px}}
 
-/* reveal */
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-html.js .reveal.in{animation:fadeUp .5s ease both}
-@media(prefers-reduced-motion:reduce){html.js .reveal.in{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--lime-dk);outline-offset:2px}
 </style>
 </head>
 <body>
 <script>document.documentElement.className='js';</script>
 
-<div class="demo-bar">نموذج تجريبي من <b>CartMakers</b> · للعرض فقط</div>
+<div class="demo-bar">نموذج تجريبي من <b>CartMakers</b></div>
+
+<div class="util">
+  <div class="wrap">
+    <div class="u-right">
+      <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span dir="ltr">+20 120 166 0055</span></a>
+      <a class="u-hide" href="#tours">الرحلات المتاحة</a>
+    </div>
+    <div class="u-hide" style="display:none"><span class="mono" style="color:var(--slate)">مصر · البحر الأحمر والصعيد</span></div>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap header-in">
@@ -213,12 +294,13 @@ html.js .reveal.in{animation:fadeUp .5s ease both}
       <span><b>اسم شركتك</b><small>للرحلات والسياحة</small></span>
     </a>
     <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#trips">الرحلات</a>
-      <a href="#hotels">الفنادق</a>
+      <a href="#dest">الوجهات</a>
+      <a href="#tours">الرحلات</a>
+      <a href="#stay">الفنادق</a>
       <a href="#transport">المواصلات</a>
-      <a href="#why">ليه إحنا</a>
+      <a href="#faq">الأسئلة</a>
     </nav>
-    <a class="btn btn-ink head-cta" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">
+    <a class="btn btn-ink head-cta" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       احجز على واتساب
     </a>
@@ -227,247 +309,307 @@ html.js .reveal.in{animation:fadeUp .5s ease both}
     </button>
   </div>
   <div class="mobile-nav" id="mobileNav">
-    <a href="#trips">الرحلات <span>01</span></a>
-    <a href="#hotels">الفنادق <span>02</span></a>
-    <a href="#transport">المواصلات <span>03</span></a>
-    <a href="#why">ليه إحنا <span>04</span></a>
-    <div class="mn-cta"><a class="btn btn-lime btn-block" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">احجز على واتساب</a></div>
+    <a href="#dest">الوجهات <span>01</span></a>
+    <a href="#tours">الرحلات <span>02</span></a>
+    <a href="#stay">الفنادق <span>03</span></a>
+    <a href="#transport">المواصلات <span>04</span></a>
+    <a href="#faq">الأسئلة الشائعة <span>05</span></a>
+    <div class="mn-cta"><a class="btn btn-lime btn-block" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">احجز على واتساب</a></div>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="hero wrap">
+<section class="hero wrap">
+  <div class="crumbs">
+    <a href="#top">الرئيسية</a><i>/</i><a href="#dest">الوجهات</a><i>/</i><span>الغردقة والبحر الأحمر</span>
+  </div>
+  <div class="hero-grid">
     <div class="hero-copy">
-      <div class="kicker"><i></i>EGYPT · SEA · DESERT · HISTORY</div>
-      <h1>سفرة <em>مرتّبة</em> من أول مكالمة لآخر يوم</h1>
-      <p class="lede">بنجهّز لك الرحلة كاملة: فندق، مواصلات، تنقلات، وبرامج. انت تحدد الوجهة والميزانية، وإحنا نرتّب الباقي ونتابع معاك لحد ما ترجع.</p>
-      <div class="hero-actions">
-        <a class="btn btn-lime" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          احجز على واتساب
-        </a>
-        <a class="btn btn-ghost" href="#trips">شوف الباقات</a>
+      <h1>رحلات <em>الغردقة</em> والبحر الأحمر</h1>
+      <p class="lede">رحلات يوم كامل، سنوركلينج وغوص، وسفاري صحراء — بتنظيم كامل من باب الفندق لباب الفندق، وبدون ما تدور على أكتر من جهة.</p>
+      <div class="trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>استلام من الفندق</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>مرشد بيتكلم عربي</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>البرنامج والسعر قبل الحجز</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>متابعة على واتساب</div>
       </div>
-      <p class="hero-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        الأسعار بتتحدد حسب الموسم وعدد الأفراد، وبنبعت لك العرض قبل الحجز.
-      </p>
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="heroSearch" type="search" placeholder="دور على رحلة: غوص، سفاري، بالون..." aria-label="ابحث في الرحلات">
+        <a class="btn btn-lime" href="#tours">شوف الرحلات</a>
+      </div>
     </div>
     <div class="hero-media">
-      <img src="/demos/travel/img/hero.webp" alt="شاطئ بفندق ونخيل على البحر الأحمر" width="1600" height="1000">
-      <div class="hero-card">
-        <small>وجهات بنشتغل عليها</small>
-        <b>الغردقة · شرم الشيخ · مرسى علم · الأقصر · أسوان</b>
-      </div>
+      <img src="/demos/travel/img/t-dahab.webp" alt="مياه فيروزية وجبال على ساحل البحر الأحمر" width="1400" height="875">
+      <span class="hm-badge">البحر الأحمر · الصعيد · سيناء</span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="trips">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">01 — Trips</div>
-          <h2>باقات على قد كل مزاج</h2>
-        </div>
-        <p>باقة بحر، باقة آثار، وباقة مغامرة. كل باقة بنفصّلها على عدد الأفراد وعدد الليالي اللي تحبها.</p>
-      </div>
-
-      <div class="grid g4">
-        <article class="card reveal">
-          <img src="/demos/travel/img/pkg-hurghada.webp" alt="أسماك وشعاب مرجانية في البحر الأحمر" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>الغردقة</h3>
-            <p>أيام على البحر، وشعاب مرجانية قريبة من الشاطئ، ورحلة بحرية بالنهار.</p>
-            <div class="chips"><span class="chip">بحر وشعاب</span><span class="chip">مناسب للعائلات</span></div>
-            <div class="card-foot">
-              <span class="price">السعر عند الطلب</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اعرف التفاصيل
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <img src="/demos/travel/img/pkg-luxor.webp" alt="بالون طائر فوق معبد في الأقصر وقت الشروق" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>الأقصر وأسوان</h3>
-            <p>المعابد والجبانة بالنهار، ورحلة نيل هادية بين المدينتين.</p>
-            <div class="chips"><span class="chip">بالون طائر</span><span class="chip">رحلة نيل</span></div>
-            <div class="card-foot">
-              <span class="price">السعر عند الطلب</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اعرف التفاصيل
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <img src="/demos/travel/img/pkg-safari.webp" alt="قافلة جمال على كثبان رملية في الصحراء" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>سفاري الصحرا</h3>
-            <p>كثبان وبحيرات رملية، ورحلة مسائية على الرمال لغروب الشمس.</p>
-            <div class="chips"><span class="chip">دفع رباعي</span><span class="chip">غروب في الرمال</span></div>
-            <div class="card-foot">
-              <span class="price">السعر عند الطلب</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اعرف التفاصيل
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <img src="/demos/travel/img/pkg-sharm.webp" alt="خليج بمياه فيروزية ومراكب صغيرة" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>شرم الشيخ</h3>
-            <p>خليج محمي بمياه هادية، وشعاب على بعد أمتار من الشاطئ.</p>
-            <div class="chips"><span class="chip">غوص</span><span class="chip">خليج هادي</span></div>
-            <div class="card-foot">
-              <span class="price">السعر عند الطلب</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اعرف التفاصيل
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <p class="grid-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        المحتوى اللي فوق نموذج للعرض — البرنامج والسعر بيتظبطوا معاك حسب الموسم وعدد الأفراد.
-      </p>
+<div class="filterbar">
+  <div class="wrap fb-in">
+    <div class="chips" id="chips">
+      <button class="chip-btn on" data-cat="all">الكل</button>
+      <button class="chip-btn" data-cat="sea">بحرية</button>
+      <button class="chip-btn" data-cat="dive">غوص</button>
+      <button class="chip-btn" data-cat="desert">صحراوية</button>
+      <button class="chip-btn" data-cat="culture">ثقافية</button>
+      <button class="chip-btn" data-cat="family">عائلية</button>
     </div>
-  </section>
-
-  <section class="section alt" id="hotels">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">02 — Hotels</div>
-          <h2>فنادق بنختارها معاك</h2>
-        </div>
-        <p>بنقارن الفنادق بالسعر والموقع والتقييم، ونبعت لك الخيارات وصورها قبل ما تحجز.</p>
-      </div>
-
-      <div class="grid g3">
-        <article class="card reveal">
-          <img src="/demos/travel/img/hotel-pool.webp" alt="حمام سباحة في منتجع بين النخيل" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>منتجعات شاملة</h3>
-            <p>إقامة شاملة الأكل والشرب، حمام سباحة، وشاطئ قريب من الغرف.</p>
-            <div class="card-foot">
-              <span class="price">اسأل على المتاح</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">شوف الخيارات
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <img src="/demos/travel/img/hotel-resort.webp" alt="مسبح وكراسي استرخاء داخل فندق" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>فنادق عائلية</h3>
-            <p>غرف عائلية، مساحات للأطفال، وقرب من المطاعم والخدمات.</p>
-            <div class="card-foot">
-              <span class="price">اسأل على المتاح</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">شوف الخيارات
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <img src="/demos/travel/img/hotel-room.webp" alt="غرفة فندق بسرير مزدوج وإضاءة دافئة" loading="lazy" width="800" height="600">
-          <div class="card-body">
-            <h3>إقامة اقتصادية</h3>
-            <p>غرف نظيفة بموقع قريب من البحر، وبسعر أقل من المنتجعات.</p>
-            <div class="card-foot">
-              <span class="price">اسأل على المتاح</span>
-              <a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">شوف الخيارات
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
+    <div class="fb-selects">
+      <select class="sel" id="destSel" aria-label="الوجهة">
+        <option value="all">كل الوجهات</option>
+        <option value="hurghada">الغردقة</option>
+        <option value="dahab">دهب</option>
+        <option value="sharm">شرم الشيخ</option>
+        <option value="marsa">مرسى علم</option>
+        <option value="luxor">الأقصر</option>
+      </select>
+      <select class="sel" id="sortSel" aria-label="الترتيب">
+        <option value="rec">ترتيب: مقترح</option>
+        <option value="az">ترتيب: أبجدي</option>
+      </select>
     </div>
-  </section>
+  </div>
+</div>
 
-  <section class="section dark" id="transport">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">03 — Transport</div>
-          <h2>من باب المطار لباب الفندق</h2>
-        </div>
-        <p>بنرتّب التنقلات كلها قبل ما تسافر، والسواق بيستناك في الميعاد.</p>
+<section class="tours wrap" id="tours">
+  <div class="results-line">
+    <div><b id="count">9</b> رحلات متاحة</div>
+    <div class="mono rl-note" style="font-size:11px">الأسعار بتتحدد معاك حسب الموسم وعدد الأفراد</div>
+  </div>
+
+  <div class="grid" id="grid">
+    <article class="tour reveal" data-cat="sea family" data-dest="hurghada" data-name="الغردقة: رحلة بحرية بين الشعاب والجزر">
+      <div class="tour-media"><img src="/demos/travel/img/t-yacht.webp" alt="مركب أبيض على مياه زرقاء" loading="lazy" width="800" height="600"><span class="tag dark">يوم كامل</span></div>
+      <div class="tour-body">
+        <h3>الغردقة: رحلة بحرية بين الشعاب والجزر</h3>
+        <p class="desc">مركب ليوم كامل، وقفات سنوركلينج على شعاب مختلفة، ووقت استرخاء على جزيرة.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>يوم كامل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>استلام من الفندق</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
+    </article>
 
-      <div class="tgrid">
-        <div class="t-item reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M10 20v1M14 20v1"/></svg></div>
-          <div><h3>استقبال في المطار</h3><p>سواق مستنيك بلوحة باسمك، ومتابعة معاك لحد الفندق.</p></div>
-        </div>
-        <div class="t-item reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17V11l2-4h8l2 4v6M8 17v2M16 17v2"/><circle cx="8.5" cy="13.5" r="1"/><circle cx="15.5" cy="13.5" r="1"/></svg></div>
-          <div><h3>سيارة خاصة</h3><p>عربية ليك لوحدك، للعائلة أو للمجموعة، بمواعيد مرنة.</p></div>
-        </div>
-        <div class="t-item reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M3 11h18M7 19h.01M17 19h.01M7 16v3M17 16v3"/></svg></div>
-          <div><h3>باصات للمجموعات</h3><p>تنقل بين المدن والرحلات اليومية للمجموعات الكبيرة.</p></div>
-        </div>
-        <div class="t-item reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l9-4 9 4-9 4-9-4z"/><path d="M12 11V4M9 7h6"/></svg></div>
-          <div><h3>رحلات بحرية</h3><p>لانش أو يخت ليوم كامل على البحر، مع الغدا والسنوركلينج.</p></div>
-        </div>
+    <article class="tour reveal" data-cat="dive" data-dest="hurghada" data-name="الغردقة: سنوركلينج من الشاطئ">
+      <div class="tour-media"><img src="/demos/travel/img/t-diving.webp" alt="غطاس تحت الماء بين الشعاب" loading="lazy" width="800" height="600"><span class="tag">نصف يوم</span></div>
+      <div class="tour-body">
+        <h3>الغردقة: سنوركلينج من الشاطئ</h3>
+        <p class="desc">شعاب على بعد أمتار من الشاطئ، ومعدات ومرشد معاك خطوة بخطوة.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>نصف يوم</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>معدات مشمولة</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="section" id="why">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">04 — Why us</div>
-          <h2>بنشتغل على التفاصيل اللي بتوجع في الرحلات</h2>
-        </div>
-        <p>الرحلات بتتعب من الحاجات الصغيرة: تنقل مش جاي في وقته، فندق مش زي الصور، أو برنامج مش على قد الميزانية. إحنا بنمسك الجزء ده كله.</p>
+    <article class="tour reveal" data-cat="dive" data-dest="dahab" data-name="دهب: البلو هول والوادي">
+      <div class="tour-media"><img src="/demos/travel/img/t-bluehole.webp" alt="البلو هول في دهب من فوق" loading="lazy" width="800" height="600"><span class="tag dark">غوص</span></div>
+      <div class="tour-body">
+        <h3>دهب: البلو هول والوادي</h3>
+        <p class="desc">أشهر نقطة غوص في دهب، مع وقفة في الوادي وباقي اليوم على البحر.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>يوم كامل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>مرشد غوص</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
+    </article>
 
-      <div class="why-grid">
-        <div class="w-item reveal"><span>01</span><h3>ترتيب من الأول للآخر</h3><p>تذاكر، فندق، تنقلات، وبرامج — كلها بتترتب في مكان واحد.</p></div>
-        <div class="w-item reveal"><span>02</span><h3>سعر واضح قبل الحجز</h3><p>بتعرف التكلفة النهائية قبل ما تدفع، من غير مفاجآت في الآخر.</p></div>
-        <div class="w-item reveal"><span>03</span><h3>متابعة على واتساب</h3><p>شخص واحد مسؤول عن رحلتك، من أول يوم لآخر يوم.</p></div>
-        <div class="w-item reveal"><span>04</span><h3>برامج مرنة</h3><p>تغيّر الأيام والوجهة والبرنامج على قد ميزانيتك.</p></div>
+    <article class="tour reveal" data-cat="desert" data-dest="dahab" data-name="دهب: جولة جيب في الصحراء">
+      <div class="tour-media"><img src="/demos/travel/img/t-quad.webp" alt="دراجات رباعية على الرمال" loading="lazy" width="800" height="600"><span class="tag">مغامرة</span></div>
+      <div class="tour-body">
+        <h3>دهب: جولة جيب في الصحراء</h3>
+        <p class="desc">جيب أو دباب على الرمال، مع وقفات في الوادي ومكان للغروب.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>نصف يوم</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>استلام من الفندق</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
+    </article>
 
-      <div class="steps">
-        <div class="step reveal"><b>01</b><div><h3>تحكي لنا الوجهة</h3><p>الوجهة، عدد الأفراد، والميزانية اللي في دماغك.</p></div></div>
-        <div class="step reveal"><b>02</b><div><h3>نبعت لك العرض</h3><p>برنامج مقترح وسعر واضح، وتعدّل فيه براحتك.</p></div></div>
-        <div class="step reveal"><b>03</b><div><h3>تحجز وإحنا نتابع</h3><p>الحجز والتأكيد والمتابعة طول الرحلة.</p></div></div>
+    <article class="tour reveal" data-cat="sea family" data-dest="sharm" data-name="شرم الشيخ: يوم على الخليج">
+      <div class="tour-media"><img src="/demos/travel/img/pkg-sharm.webp" alt="خليج بمياه فيروزية ومراكب صغيرة" loading="lazy" width="800" height="600"><span class="tag">عائلي</span></div>
+      <div class="tour-body">
+        <h3>شرم الشيخ: يوم على الخليج</h3>
+        <p class="desc">مياه هادية وخليج محمي، مناسب للعائلات والأطفال الصغار.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>يوم كامل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>مناسب للعائلات</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="cta" id="book">
-    <img src="/demos/travel/img/cta-sea.webp" alt="" aria-hidden="true" loading="lazy">
-    <div class="wrap cta-in">
-      <h2>جاهز تحدد رحلتك؟</h2>
-      <p>ابعت لنا الوجهة وعدد الأفراد على واتساب، وهنرد عليك بالخيارات المتاحة والأسعار.</p>
-      <div class="cta-actions">
-        <a class="btn btn-lime" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          احجز على واتساب
+    <article class="tour reveal" data-cat="desert" data-dest="hurghada" data-name="سفاري الكثبان والغروب">
+      <div class="tour-media"><img src="/demos/travel/img/pkg-safari.webp" alt="قافلة جمال على كثبان رملية" loading="lazy" width="800" height="600"><span class="tag">غروب</span></div>
+      <div class="tour-body">
+        <h3>سفاري الكثبان والغروب</h3>
+        <p class="desc">كثبان وبحيرات رملية، ورحلة مسائية على الرمال لغروب الشمس.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>مسائية</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>غدا خفيف</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="tour reveal" data-cat="culture" data-dest="luxor" data-name="الأقصر من الجو بالبالون">
+      <div class="tour-media"><img src="/demos/travel/img/pkg-luxor.webp" alt="بالون طائر فوق معبد في الأقصر" loading="lazy" width="800" height="600"><span class="tag dark">بالون</span></div>
+      <div class="tour-body">
+        <h3>الأقصر من الجو بالبالون</h3>
+        <p class="desc">طلعة بالون وقت الشروق فوق المعابد والجبانة، مع مرشد معاك.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>شروق</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>استلام من الفندق</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="tour reveal" data-cat="culture" data-dest="luxor" data-name="الأقصر: الكرنك والمعابد">
+      <div class="tour-media"><img src="/demos/travel/img/t-karnak.webp" alt="أعمدة معبد الكرنك" loading="lazy" width="800" height="600"><span class="tag">ثقافية</span></div>
+      <div class="tour-body">
+        <h3>الأقصر: الكرنك والمعابد</h3>
+        <p class="desc">جولة في الكرنك ومعبد الأقصر بمرشد بيحكي القصة مش بس التواريخ.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>نصف يوم</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>مرشد عربي</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="tour reveal" data-cat="sea dive" data-dest="marsa" data-name="مرسى علم: شعاب وشاطئ">
+      <div class="tour-media"><img src="/demos/travel/img/pkg-hurghada.webp" alt="أسماك وشعاب مرجانية" loading="lazy" width="800" height="600"><span class="tag">سنوركلينج</span></div>
+      <div class="tour-body">
+        <h3>مرسى علم: شعاب وشاطئ</h3>
+        <p class="desc">من أهدى شعاب البحر الأحمر، ويوم كامل بين الشاطئ والمركب.</p>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>يوم كامل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>استلام من الفندق</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" id="empty">مفيش رحلة مطابقة للفلتر ده. جرّب فلتر تاني أو ابعت لنا على واتساب وإحنا نجهزهالك.</div>
+</section>
+
+<section class="section help">
+  <div class="wrap">
+    <div class="help-card">
+      <span class="kicker-pill">محتاج مساعدة؟</span>
+      <h2>مش لاقي الرحلة اللي بتدور عليها؟</h2>
+      <p>قول لنا الوجهة وعدد الأفراد والميزانية اللي في دماغك، وإحنا نجهّز لك برنامج كامل: رحلات، فندق، وتنقلات — وتراجعه قبل أي حجز.</p>
+      <div class="help-actions">
+        <a class="btn btn-lime" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          كلّمنا على واتساب
         </a>
-        <a class="tel" href="tel:+201201660055" dir="ltr">+20 120 166 0055</a>
+        <a class="btn btn-ghost" href="#stay">شوف الإقامة والتنقلات</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="section" id="dest">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 — Destinations</div>
+        <h2>وجهات بنشتغل عليها</h2>
+      </div>
+      <p>بحر وشعاب في الغردقة ودهب ومرسى علم، وخليج هادي في شرم، وآثار في الأقصر وأسوان. اختار وجهتك وإحنا نبني عليها البرنامج.</p>
+    </div>
+    <div class="dest-grid">
+      <a class="dest reveal" href="#tours"><img src="/demos/travel/img/t-dahab.webp" alt="دهب: جبال ومياه فيروزية" loading="lazy"><span class="dest-body"><b>دهب</b><span>BLUE HOLE · WADI · SAFARI</span></span></a>
+      <a class="dest reveal" href="#tours"><img src="/demos/travel/img/t-rockybeach.webp" alt="شاطئ صخري بمياه زرقاء" loading="lazy"><span class="dest-body"><b>الغردقة</b><span>REEFS · ISLANDS · DIVING</span></span></a>
+      <a class="dest reveal" href="#tours"><img src="/demos/travel/img/pkg-sharm.webp" alt="خليج شرم الشيخ" loading="lazy"><span class="dest-body"><b>شرم الشيخ</b><span>BAY · FAMILY · SNORKELING</span></span></a>
+      <a class="dest reveal" href="#tours"><img src="/demos/travel/img/t-karnak.webp" alt="معبد الكرنك في الأقصر" loading="lazy"><span class="dest-body"><b>الأقصر وأسوان</b><span>TEMPLES · NILE · BALLOON</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stay">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 — Stay</div>
+        <h2>الإقامة بنختارها معاك</h2>
+      </div>
+      <p>بنقارن الفنادق بالسعر والموقع والتقييم، ونبعت لك الخيارات وصورها قبل الحجز. مفيش حجز من غير ما تشوف اللي بتدفع فيه.</p>
+    </div>
+    <div class="stay-grid">
+      <article class="stay reveal">
+        <img src="/demos/travel/img/hotel-pool.webp" alt="حمام سباحة في منتجع بين النخيل" loading="lazy" width="800" height="500">
+        <div class="stay-body"><h3>منتجعات شاملة</h3><p>إقامة شاملة الأكل والشرب، حمام سباحة، وشاطئ قريب من الغرف.</p></div>
+      </article>
+      <article class="stay reveal">
+        <img src="/demos/travel/img/hotel-resort.webp" alt="مسبح وكراسي استرخاء داخل فندق" loading="lazy" width="800" height="500">
+        <div class="stay-body"><h3>فنادق عائلية</h3><p>غرف عائلية، مساحات للأطفال، وقرب من المطاعم والخدمات.</p></div>
+      </article>
+      <article class="stay reveal">
+        <img src="/demos/travel/img/hotel-room.webp" alt="غرفة فندق بسرير مزدوج" loading="lazy" width="800" height="500">
+        <div class="stay-body"><h3>إقامة اقتصادية</h3><p>غرف نظيفة بموقع قريب من البحر، وبسعر أقل من المنتجعات.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="transport">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 — Transport</div>
+        <h2>من باب المطار لباب الفندق</h2>
+      </div>
+      <p>بنرتّب التنقلات كلها قبل ما تسافر: استقبال في المطار، تنقلات الرحلات، وسيارة ليك لوحدك لو تحب.</p>
+    </div>
+    <div class="tgrid">
+      <div class="t-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M10 20v1M14 20v1"/></svg></div><div><h3>استقبال في المطار</h3><p>سواق مستنيك بلوحة باسمك، ومتابعة معاك لحد الفندق.</p></div></div>
+      <div class="t-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17V11l2-4h8l2 4v6M8 17v2M16 17v2"/><circle cx="8.5" cy="13.5" r="1"/><circle cx="15.5" cy="13.5" r="1"/></svg></div><div><h3>سيارة خاصة</h3><p>عربية ليك لوحدك، للعائلة أو للمجموعة، بمواعيد مرنة.</p></div></div>
+      <div class="t-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M3 11h18M7 19h.01M17 19h.01M7 16v3M17 16v3"/></svg></div><div><h3>تنقلات الرحلات</h3><p>باصات صغيرة للمجموعات بين الفندق ونقطة انطلاق الرحلة.</p></div></div>
+      <div class="t-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l9-4 9 4-9 4-9-4z"/><path d="M12 11V4M9 7h6"/></svg></div><div><h3>رحلات بحرية</h3><p>لانش أو يخت ليوم كامل على البحر، مع الغدا والسنوركلينج.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 — Why us</div>
+        <h2>بنشتغل على التفاصيل اللي بتوجع في الرحلات</h2>
+      </div>
+      <p>الرحلات بتتعب من الحاجات الصغيرة: تنقل مش جاي في وقته، فندق مش زي الصور، أو برنامج مش على قد الميزانية. إحنا بنمسك الجزء ده كله.</p>
+    </div>
+    <div class="why-grid">
+      <div class="w-item reveal"><span>01</span><h3>ترتيب من الأول للآخر</h3><p>تذاكر، فندق، تنقلات، ورحلات — كلها بتترتب في مكان واحد.</p></div>
+      <div class="w-item reveal"><span>02</span><h3>سعر واضح قبل الحجز</h3><p>بتعرف التكلفة النهائية قبل ما تدفع، من غير مفاجآت في الآخر.</p></div>
+      <div class="w-item reveal"><span>03</span><h3>متابعة على واتساب</h3><p>شخص واحد مسؤول عن رحلتك، من أول يوم لآخر يوم.</p></div>
+      <div class="w-item reveal"><span>04</span><h3>برامج مرنة</h3><p>تغيّر الأيام والوجهة والرحلات على قد ميزانيتك.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><div><h3>تحكي لنا الوجهة</h3><p>الوجهة، عدد الأفراد، والميزانية اللي في دماغك.</p></div></div>
+      <div class="step reveal"><b>02</b><div><h3>نبعت لك العرض</h3><p>برنامج مقترح وسعر واضح، وتعدّل فيه براحتك.</p></div></div>
+      <div class="step reveal"><b>03</b><div><h3>تحجز وإحنا نتابع</h3><p>الحجز والتأكيد والمتابعة طول الرحلة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">05 — FAQ</div>
+        <h2>أسئلة بتتكرر</h2>
+      </div>
+      <p>لو سؤالك مش هنا، ابعت لنا على واتساب وهنرد عليك بنفس اليوم.</p>
+    </div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q">إزاي أحجز رحلة؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">تبعت لنا على واتساب الوجهة وعدد الأفراد والتاريخ اللي يناسبك، وإحنا نبعت لك البرنامج والسعر بالتفصيل. بعد موافقتك بنأكد الحجز ونتابع معاك.</div></div>
+      <div class="faq-item"><button class="faq-q">الأسعار بتتحدد إزاي؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">السعر بيعتمد على الموسم وعدد الأفراد ونوع الإقامة والرحلات اللي تختارها. بنبعت لك عرض واضح بالتفاصيل قبل أي حجز، ومفيش مبالغ مخفية.</div></div>
+      <div class="faq-item"><button class="faq-q">الاستلام من الفندق مشمول؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">في معظم الرحلات أيوه، وبنكتبها بوضوح في البرنامج قبل الحجز: مين بيستلمك، الساعة كام، ومن فين.</div></div>
+      <div class="faq-item"><button class="faq-q">ينفع أعدّل البرنامج؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">أيوه. بنعدّل الأيام والوجهة والرحلات على قد ميزانيتك، ونقولك تأثير أي تعديل على السعر قبل ما تنفذه.</div></div>
+      <div class="faq-item"><button class="faq-q">أنا مسافر مع عيال صغيرين، ينفع؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">أيوه، وفيه رحلات مناسبة للعائلات بمياه هادية ومواعيد مرنة. قول لنا أعمار الأطفال وإحنا نرشّح اللي يناسبهم.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="book">
+  <img src="/demos/travel/img/cta-sea.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap cta-in">
+    <h2>جاهز تحدد رحلتك؟</h2>
+    <p>ابعت لنا الوجهة وعدد الأفراد على واتساب، وهنرد عليك بالبرنامج والخيارات المتاحة.</p>
+    <div class="cta-actions">
+      <a class="btn btn-lime" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        احجز على واتساب
+      </a>
+      <a class="tel" href="tel:+201201660055" dir="ltr">+20 120 166 0055</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -478,44 +620,90 @@ html.js .reveal.in{animation:fadeUp .5s ease both}
         <b>اسم شركتك</b>
         <p>رحلات داخل مصر وخارجها: بحر، آثار، سفاري، ورحلات عائلية.</p>
       </div>
-      <div class="foot-links">
-        <a href="#trips">الرحلات</a>
-        <a href="#hotels">الفنادق</a>
-        <a href="#transport">المواصلات</a>
-        <a href="#why">ليه إحنا</a>
+      <div class="foot-col">
+        <h3>الرحلات</h3>
+        <a href="#tours">رحلات بحرية</a>
+        <a href="#tours">غوص وسنوركلينج</a>
+        <a href="#tours">سفاري صحراء</a>
+        <a href="#tours">رحلات ثقافية</a>
       </div>
-      <div class="foot-contact">
+      <div class="foot-col">
+        <h3>الوجهات</h3>
+        <a href="#dest">الغردقة</a>
+        <a href="#dest">دهب</a>
+        <a href="#dest">شرم الشيخ</a>
+        <a href="#dest">الأقصر وأسوان</a>
+      </div>
+      <div class="foot-col foot-contact">
+        <h3>تواصل</h3>
         <div class="row"><span>واتساب</span><a href="https://wa.me/201201660055" target="_blank" rel="noopener" dir="ltr">+20 120 166 0055</a></div>
         <div class="row"><span>الإيميل</span><bdi>[إيميل الشركة]</bdi></div>
         <div class="row"><span>العنوان</span><bdi>[عنوان المكتب]</bdi></div>
       </div>
     </div>
-
-    <div class="demo-note">
-      <b>الصفحة دي نموذج تجريبي من CartMakers</b> · الاسم وبيانات التواصل والصور بيتغيّروا ببيانات الشركة الحقيقية قبل النشر. الأسعار مش معلنة على الصفحة، وبتتحدد مع كل عميل حسب الموسم وعدد الأفراد.
-    </div>
+    <div class="demo-note"><b>الصفحة دي نموذج تجريبي من CartMakers</b> · الاسم وبيانات التواصل والصور بتتغيّر ببيانات الشركة الحقيقية قبل النشر. الأسعار مش معلنة على الصفحة، وبتتحدد مع كل عميل حسب الموسم وعدد الأفراد.</div>
     <div class="credits">الصور من Unsplash (مجانية الاستخدام) · تصميم وتنفيذ CartMakers</div>
   </div>
 </footer>
 
 <div class="mcta">
-  <a class="btn btn-lime" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  <a class="btn btn-lime" href="https://wa.me/201201660055?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     احجز على واتساب
   </a>
-  <a class="btn btn-ghost" href="#trips" aria-label="شوف الباقات">الباقات</a>
+  <a class="btn btn-ghost" href="#tours" aria-label="شوف الرحلات">الرحلات</a>
 </div>
 
 <script>
 (function(){
-  var btn=document.getElementById('menuBtn'),nav=document.getElementById('mobileNav');
-  if(btn&&nav){btn.addEventListener('click',function(){var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});}
-  document.querySelectorAll('#mobileNav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
-  var items=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    items.forEach(function(el){io.observe(el);});
-  }else{items.forEach(function(el){el.classList.add('in');});}
+  var menuBtn=document.getElementById('menuBtn'),mnav=document.getElementById('mobileNav');
+  if(menuBtn&&mnav){
+    menuBtn.addEventListener('click',function(){var o=mnav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false');});
+    mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');});});
+  }
+  var grid=document.getElementById('grid');
+  var cards=grid?Array.prototype.slice.call(grid.querySelectorAll('.tour')):[];
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#chips .chip-btn'));
+  var destSel=document.getElementById('destSel'),sortSel=document.getElementById('sortSel');
+  var countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
+  var searchEl=document.getElementById('heroSearch');
+  var state={cat:'all',dest:'all',q:'',sort:'rec'};
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var cats=(c.getAttribute('data-cat')||'').split(' ');
+      var okCat=state.cat==='all'||cats.indexOf(state.cat)>-1;
+      var okDest=state.dest==='all'||c.getAttribute('data-dest')===state.dest;
+      var name=(c.getAttribute('data-name')||'')+' '+(c.textContent||'');
+      var okQ=!state.q||name.indexOf(state.q)>-1;
+      var show=okCat&&okDest&&okQ;
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    if(countEl)countEl.textContent=shown;
+    if(emptyEl)emptyEl.classList.toggle('show',shown===0);
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');});b.classList.add('on');state.cat=b.getAttribute('data-cat');apply();});});
+  if(destSel)destSel.addEventListener('change',function(){state.dest=destSel.value;apply();});
+  if(sortSel)sortSel.addEventListener('change',function(){
+    state.sort=sortSel.value;
+    if(!grid)return;
+    var sorted=cards.slice().sort(function(a,b){
+      if(state.sort==='az')return (a.getAttribute('data-name')||'').localeCompare(b.getAttribute('data-name')||'','ar');
+      return cards.indexOf(a)-cards.indexOf(b);
+    });
+    sorted.forEach(function(c){grid.appendChild(c);});
+  });
+  if(searchEl)searchEl.addEventListener('input',function(){state.q=searchEl.value.trim();apply();});
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!open)item.classList.add('open');
+    });
+  });
+  apply();
 })();
 </script>
 </body>
