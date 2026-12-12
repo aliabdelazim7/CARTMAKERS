@@ -321,6 +321,8 @@ select.bk-in:focus,input.bk-in:focus{outline:2px solid var(--lime);outline-offse
 .slot{background:var(--cloud);border:1px solid var(--line);border-radius:9px;padding:11px 4px;font:600 13px 'DM Mono',monospace;color:var(--ink);cursor:pointer;text-align:center}
 .slot.on{background:var(--lime);border-color:var(--ink)}
 .slotempty{font-size:13px;color:var(--slate);background:var(--cloud);border:1px dashed var(--line);border-radius:9px;padding:14px;text-align:center;line-height:1.8}
+.bk-warn{background:#fff5d6;border:1px solid #f2d99b;color:#7a5200;border-radius:9px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-top:18px;line-height:1.8}
+.adm-warn{background:#fff5d6;border:1px solid #f2d99b;color:#7a5200;border-radius:10px;padding:11px 13px;font-size:12.5px;font-weight:600;line-height:1.8;margin:16px 0 0}
 .bk-2{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.bk-2{grid-template-columns:1fr 1fr}}
 .bk-note{font-size:11.5px;color:var(--slate);line-height:1.8;margin-top:12px}
@@ -580,10 +582,11 @@ select.bk-in:focus,input.bk-in:focus{outline:2px solid var(--lime);outline-offse
         <div class="days" id="bkDays"></div>
         <span class="bk-lbl">المواعيد الفاضية <small>المواعيد المحجوزة مش بتظهر</small></span>
         <div class="slots" id="bkSlots"></div>
+        <div class="bk-warn">نموذج تجريبي — متكتبش بيانات مريض حقيقي. الحقول مليانة ببيانات وهمية للعرض بس، والحجز بيتحفظ على متصفحك ومش بيوصل لأي عيادة.</div>
         <span class="bk-lbl">بياناتك</span>
         <div class="bk-2">
-          <input class="bk-in" id="bkName" type="text" placeholder="الاسم بالكامل" autocomplete="name">
-          <input class="bk-in" id="bkPhone" type="tel" inputmode="tel" placeholder="رقم الموبايل" autocomplete="tel" dir="ltr">
+          <input class="bk-in" id="bkName" type="text" value="أحمد تجريبي" placeholder="الاسم بالكامل" autocomplete="off">
+          <input class="bk-in" id="bkPhone" type="tel" inputmode="tel" value="01000000000" placeholder="رقم الموبايل" autocomplete="off" dir="ltr">
         </div>
         <div class="bk-err" id="bkErr"></div>
         <div class="hero-actions">
@@ -594,6 +597,7 @@ select.bk-in:focus,input.bk-in:focus{outline:2px solid var(--lime);outline-offse
       <div class="bk-done" id="bkDone">
         <h3 style="font-size:18px;margin-bottom:4px">تم تسجيل الحجز</h3>
         <p style="font-size:13px;color:var(--slate)">احتفظ برقم الحجز ده:</p>
+        <div class="bk-warn">حجز تجريبي — البيانات دي وهمية ومحفوظة على متصفحك بس، ومش بيانات مريض حقيقي ومش بتوصل للعيادة.</div>
         <div class="bk-ref" id="bkRef">—</div>
         <div class="bk-sum" id="bkSum"></div>
         <div class="hero-actions">
@@ -759,7 +763,7 @@ document.getElementById('bkSubmit').addEventListener('click',function(){
   try{elDone.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
 });
 document.getElementById('bkAgain').addEventListener('click',function(){
-  state.time='';elName.value='';elPhone.value='';elErr.classList.remove('show');
+  state.time='';elName.value='أحمد تجريبي';elPhone.value='01000000000';elErr.classList.remove('show');
   elDone.classList.remove('show');elForm.style.display='';renderDays();renderSlots();
 });
 [].forEach.call(document.querySelectorAll('[data-service]'),function(a){

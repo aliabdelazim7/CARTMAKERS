@@ -315,6 +315,8 @@ select.bk-in:focus,input.bk-in:focus{outline:2px solid var(--lime);outline-offse
 .slot{background:var(--cloud);border:1px solid var(--line);border-radius:9px;padding:11px 4px;font:600 13px 'DM Mono',monospace;color:var(--ink);cursor:pointer;text-align:center}
 .slot.on{background:var(--lime);border-color:var(--ink)}
 .slotempty{font-size:13px;color:var(--slate);background:var(--cloud);border:1px dashed var(--line);border-radius:9px;padding:14px;text-align:center;line-height:1.8}
+.bk-warn{background:#fff5d6;border:1px solid #f2d99b;color:#7a5200;border-radius:9px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-top:18px;line-height:1.8}
+.adm-warn{background:#fff5d6;border:1px solid #f2d99b;color:#7a5200;border-radius:10px;padding:11px 13px;font-size:12.5px;font-weight:600;line-height:1.8;margin:16px 0 0}
 .bk-2{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.bk-2{grid-template-columns:1fr 1fr}}
 .bk-note{font-size:11.5px;color:var(--slate);line-height:1.8;margin-top:12px}
@@ -371,6 +373,7 @@ select.bk-in:focus,input.bk-in:focus{outline:2px solid var(--lime);outline-offse
 </div>
 
 <main class="wrap" style="padding-top:18px;padding-bottom:40px">
+  <div class="adm-warn">بيانات محلية على نفس الجهاز (localStorage) — مش قاعدة بيانات، ومش بتوصل للعيادة. النموذج تجريبي والحجوزات دي وهمية.</div>
   <div class="sums">
     <div class="sum"><b id="sToday">0</b><span>حجوزات النهارده</span></div>
     <div class="sum"><b id="sPend">0</b><span>قيد التأكيد</span></div>
