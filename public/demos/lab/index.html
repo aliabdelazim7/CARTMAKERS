@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101828">
 <title>معمل تحاليل — نموذج تجريبي من CartMakers</title>
-<meta name="description" content="نموذج صفحة معمل تحاليل: تحاليل، سحب من البيت، فريق، مواعيد، وحجز على واتساب. صفحة تجريبية من CartMakers.">
+<meta name="description" content="نموذج صفحة معمل تحاليل: تحاليل، سحب من البيت، فريق، وحجز ميعاد سحب أونلاين. صفحة تجريبية من CartMakers.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="معمل تحاليل — نموذج تجريبي من CartMakers">
-<meta property="og:description" content="نموذج صفحة معمل تحاليل: تحاليل، سحب من البيت، فريق، مواعيد، وحجز على واتساب. صفحة تجريبية من CartMakers.">
+<meta property="og:description" content="نموذج صفحة معمل تحاليل: تحاليل، سحب من البيت، فريق، وحجز ميعاد سحب أونلاين. صفحة تجريبية من CartMakers.">
 <meta property="og:image" content="/demos/lab/img/l-hero.webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/demos/lab/img/l-hero.webp" as="image">
@@ -306,6 +306,61 @@ a[data-wa]{cursor:pointer}
 .day:hover{border-color:#b9c0b4}
 .day.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .daynote{font-size:12.5px;color:var(--slate);line-height:1.7;margin-top:6px}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:24px;scroll-margin-top:90px}
+.bk-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.bk-steps i{font:500 11px 'DM Mono',monospace;color:var(--slate);background:var(--cloud);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-style:normal}
+.bk-steps i.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bk-lbl{display:block;font-size:13px;font-weight:600;margin:18px 0 8px}
+.bk-lbl small{font-weight:400;color:var(--slate);font-size:11.5px}
+select.bk-in,input.bk-in{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:500 14px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);box-sizing:border-box}
+select.bk-in:focus,input.bk-in:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{background:var(--cloud);border:1px solid var(--line);border-radius:9px;padding:11px 4px;font:600 13px 'DM Mono',monospace;color:var(--ink);cursor:pointer;text-align:center}
+.slot.on{background:var(--lime);border-color:var(--ink)}
+.slotempty{font-size:13px;color:var(--slate);background:var(--cloud);border:1px dashed var(--line);border-radius:9px;padding:14px;text-align:center;line-height:1.8}
+.bk-2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.bk-2{grid-template-columns:1fr 1fr}}
+.bk-note{font-size:11.5px;color:var(--slate);line-height:1.8;margin-top:12px}
+.bk-err{color:#b42318;font-size:12.5px;margin-top:10px;display:none}
+.bk-err.show{display:block}
+.bk-done{display:none}
+.bk-done.show{display:block}
+.bk-ref{font:600 16px 'DM Mono',monospace;background:var(--ink);color:var(--lime);border-radius:9px;padding:12px 16px;display:inline-block;margin:4px 0 14px;letter-spacing:1.5px;direction:ltr}
+.bk-sum{display:grid;gap:0;margin:6px 0 16px}
+.bk-sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:9px 0;font-size:13.5px}
+.bk-sum span{color:var(--slate)}
+.bk-sum b{font-weight:600}
+.adm-bar{background:#101828;color:#fff;padding:20px 0}
+.adm-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.adm-bar h1{font-size:18px;color:#fff;margin:0}
+.adm-bar p{font-size:12px;color:#b9c2d0;margin:3px 0 0}
+.adm-bar a{color:var(--lime);font-size:12.5px;text-decoration:none}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.sum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.sum b{display:block;font:600 23px 'IBM Plex Sans Arabic',sans-serif}
+.sum span{font-size:11px;color:var(--slate);line-height:1.5;display:block;margin-top:2px}
+.tabs{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap}
+.tab{background:var(--cloud);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.brow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.brow .bt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
+.brow .nm{font-size:14.5px;font-weight:600}
+.brow .ph{font:500 12.5px 'DM Mono',monospace;color:var(--slate)}
+.brow .meta2{font-size:12.5px;color:var(--slate);line-height:1.9}
+.badge{font:600 11px 'IBM Plex Sans Arabic',sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.badge.pending{background:#fff5d6;color:#8a6100}
+.badge.confirmed{background:#e3f7d0;color:#3d6b00}
+.badge.cancelled{background:#f1f2f4;color:#5b6472}
+.brow .acts{display:flex;gap:8px;margin-top:11px}
+.brow .acts button{flex:1;border-radius:9px;border:1px solid var(--line);background:var(--cloud);padding:9px;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;color:var(--ink)}
+.brow .acts .ok{background:var(--lime);border-color:var(--ink)}
+.brow .acts .no{background:#fff;color:#b42318;border-color:#f0c4c0}
+.adm-empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;font-size:13.5px;color:var(--slate);line-height:1.9}
+.adm-note{font-size:11.5px;color:var(--slate);line-height:1.8;margin:16px 0 24px}
+.adm-note b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -314,7 +369,7 @@ a[data-wa]{cursor:pointer}
 <div class="util">
   <div class="wrap">
     <div class="u-right">
-      <a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>[رقم واتساب]</span></a>
+      <a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> <span>الحجز أونلاين على الصفحة</span></a>
       <a class="u-hide" href="#services">التحاليل</a>
     </div>
   </div>
@@ -332,7 +387,7 @@ a[data-wa]{cursor:pointer}
       <a href="#book">المواعيد</a>
       <a href="#faq">الأسئلة</a>
     </nav>
-    <a class="btn btn-ink head-cta" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> احجز على واتساب</a>
+    <a class="btn btn-ink head-cta" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> احجز ميعادك</a>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -342,7 +397,7 @@ a[data-wa]{cursor:pointer}
     <a href="#team">الفريق <span>02</span></a>
     <a href="#book">المواعيد <span>03</span></a>
     <a href="#faq">الأسئلة <span>04</span></a>
-    <div class="mn-cta"><a class="btn btn-lime btn-block" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">احجز على واتساب</a></div>
+    <div class="mn-cta"><a class="btn btn-lime btn-block" href="#book">احجز ميعادك</a></div>
   </div>
 </header>
 
@@ -354,15 +409,15 @@ a[data-wa]{cursor:pointer}
   <div class="hero-grid">
     <div class="hero-copy">
       <h1>تحاليل <em>دقيقة</em> ونتيجة توصلك</h1>
-      <p class="lede">تحاليل دم وهرمونات ومناعة، سحب عينة في المعمل أو من البيت، والنتيجة توصلك على واتساب مع شرح من الفريق.</p>
+      <p class="lede">تحاليل دم وهرمونات ومناعة، سحب عينة في المعمل أو من البيت، والنتيجة بتتسجل في صفحة حجزك مع شرح من الفريق.</p>
       <div class="trust">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>سحب عينة من البيت</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>نتيجة على واتساب</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>نتيجة في صفحة الحجز</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>أجهزة آلية</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>متابعة مع الفريق</div>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-lime" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> احجز على واتساب</a>
+        <a class="btn btn-lime" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> احجز ميعادك</a>
         <a class="btn btn-ghost" href="#services">شوف التحاليل</a>
       </div>
     </div>
@@ -395,8 +450,8 @@ a[data-wa]{cursor:pointer}
       <div class="tour-body">
         <h3>صورة دم كاملة</h3>
         <p class="desc">تحليل شامل لمكونات الدم، بيساعد في متابعة الأنيميا والالتهابات.</p>
-        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>سحب في المعمل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>نتيجة على واتساب</span></div>
-        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%AF%D9%85%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>سحب في المعمل</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>النتيجة في صفحة الحجز</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#book" data-service="صورة دم كاملة">احجز الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
     </article>
     <article class="tour" data-cat="blood" data-name="وظائف كبد وكلى">
@@ -405,7 +460,7 @@ a[data-wa]{cursor:pointer}
         <h3>وظائف كبد وكلى</h3>
         <p class="desc">مجموعة تحاليل لمتابعة وظائف الكبد والكلى، حسب طلب الدكتور.</p>
         <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>سحب بسيط</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>نتيجة رقمية</span></div>
-        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%88%D8%B8%D8%A7%D8%A6%D9%81%20%D9%83%D8%A8%D8%AF%20%D9%88%D9%83%D9%84%D9%89%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#book" data-service="وظائف كبد وكلى">احجز الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
     </article>
     <article class="tour" data-cat="hormone" data-name="هرمونات وفيتامينات">
@@ -413,8 +468,8 @@ a[data-wa]{cursor:pointer}
       <div class="tour-body">
         <h3>هرمونات وفيتامينات</h3>
         <p class="desc">تحاليل هرمونات وفيتامينات حسب طلب الدكتور والحالة.</p>
-        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بتقرير الدكتور</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>نتيجة على واتساب</span></div>
-        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%87%D8%B1%D9%85%D9%88%D9%86%D8%A7%D8%AA%20%D9%88%D9%81%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86%D8%A7%D8%AA%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بتقرير الدكتور</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>النتيجة في صفحة الحجز</span></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#book" data-service="هرمونات وفيتامينات">احجز الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
     </article>
     <article class="tour" data-cat="immun" data-name="مناعة وحساسية">
@@ -423,7 +478,7 @@ a[data-wa]{cursor:pointer}
         <h3>مناعة وحساسية</h3>
         <p class="desc">تحاليل مناعية وحساسية، بتتحدد حسب الحالة وطلب الدكتور.</p>
         <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بتقرير الدكتور</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>متابعة مع الفريق</span></div>
-        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%88%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#book" data-service="مناعة وحساسية">احجز الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
     </article>
     <article class="tour" data-cat="blood" data-name="تحاليل متخصصة">
@@ -432,30 +487,30 @@ a[data-wa]{cursor:pointer}
         <h3>تحاليل متخصصة</h3>
         <p class="desc">تحاليل متخصصة بترشيح من الفريق حسب الحالة.</p>
         <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ترشيح من الفريق</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>حجز مسبق</span></div>
-        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%AA%D8%AD%D8%A7%D9%84%D9%8A%D9%84%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#book" data-service="تحاليل متخصصة">احجز الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
     </article>
     <article class="tour" data-cat="home" data-name="سحب عينة من البيت">
       <div class="tour-media"><img src="/demos/lab/img/l-sci.webp" alt="سحب عينة من البيت" loading="lazy" width="900" height="675"><span class="tag">منزلي</span></div>
       <div class="tour-body">
         <h3>سحب عينة من البيت</h3>
-        <p class="desc">فني بيسحب العينة من البيت في ميعاد متفق عليه، والنتيجة على واتساب.</p>
+        <p class="desc">فني بيسحب العينة من البيت في ميعاد متفق عليه، والنتيجة بتتسجل في صفحة الحجز.</p>
         <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>حجز مسبق</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>تغطية [المنطقة]</span></div>
-        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%B3%D8%AD%D8%A8%20%D8%B9%D9%8A%D9%86%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8.">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+        <div class="tour-foot"><span class="price">السعر عند الطلب</span><a href="#book" data-service="سحب عينة من البيت">احجز الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
       </div>
     </article>
   </div>
-  <div class="empty" id="empty">مفيش نتايج في القسم ده دلوقتي — جرّب قسم تاني أو ابعتلنا على واتساب.</div>
+  <div class="empty" id="empty">مفيش نتايج في القسم ده دلوقتي — جرّب قسم تاني.</div>
 </section>
 <section class="section help">
   <div class="wrap">
     <div class="help-card">
       <span class="kicker-pill">محتاج مساعدة؟</span>
       <h2>مش عارف التحليل المطلوب؟</h2>
-      <p>ابعتلنا صورة الطلب أو اسم التحليل على واتساب، وهنقولك المطلوب ومواعيد السحب.</p>
+      <p>اختار التحليل من الكروت، أو ابدأ بزيارة المعمل لو عندك طلب دكتور. الحجز أونلاين من غير مكالمات.</p>
       <div class="help-actions">
-        <a class="btn btn-lime" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D8%A3%D9%88%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B3%D8%AD%D8%A8%20%D8%B9%D9%8A%D9%86%D8%A9."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> كلّمنا على واتساب</a>
-        <a class="btn btn-ghost" href="#book">شوف المواعيد</a>
+        <a class="btn btn-lime" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> احجز ميعادك</a>
+        <a class="btn btn-ghost" href="#faq">الأسئلة الشائعة</a>
       </div>
     </div>
   </div>
@@ -474,6 +529,7 @@ a[data-wa]{cursor:pointer}
       <div class="t-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div><div><h3>ضبط جودة داخلي</h3><p>مراجعة دورية للنتائج وضبط جودة على الأجهزة.</p></div></div>
       <div class="t-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></div><div><h3>سرية النتائج</h3><p>النتيجة بتتسلم لصاحبها بس، أو للي يحدده.</p></div></div>
       <div class="t-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9z"/></svg></div><div><h3>سحب من البيت</h3><p>فني بيسحب العينة من البيت في ميعاد متفق عليه.</p></div></div>
+      <div class="t-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></div><div><h3>سرية النتائج</h3><p>النتيجة بتتسلم لصاحبها بس، أو للي يحدده.</p></div></div>
     </div>
   </div>
 </section>
@@ -500,28 +556,50 @@ a[data-wa]{cursor:pointer}
         <div class="sec-kicker">04 — Booking</div>
         <h2>خطوات الحجز والمواعيد</h2>
       </div>
-      <p>الحجز بيمشي في خطوات واضحة، والمواعيد الفعلية بتتأكد على واتساب.</p>
+      <p>الحجز كله على الصفحة: اختار الخدمة والوقت، واكتب بياناتك، وهيطلعلك رقم حجز على طول.</p>
     </div>
     <div class="steps">
-      <div class="step"><b>01</b><div><h3>ابعت التحليل المطلوب</h3><p>ابعت صورة الطلب أو اسم التحليل على واتساب.</p></div></div>
-      <div class="step"><b>02</b><div><h3>احجز السحب</h3><p>في المعمل أو من البيت، في الميعاد اللي يناسبك.</p></div></div>
-      <div class="step"><b>03</b><div><h3>استلم النتيجة</h3><p>النتيجة توصلك على واتساب، وتقدر تسأل الفريق عنها.</p></div></div>
+      <div class="step"><b>01</b><div><h3>اختار التحليل</h3><p>اختار التحليل المطلوب من كروت الخدمات أو من قائمة الحجز.</p></div></div>
+      <div class="step"><b>02</b><div><h3>اختار يوم السحب</h3><p>اختار اليوم والوقت المناسب لسحب العينة.</p></div></div>
+      <div class="step"><b>03</b><div><h3>أكد الحجز</h3><p>اكتب اسمك ورقمك، وهيطلعلك رقم حجز فورًا.</p></div></div>
     </div>
-    <div class="bookbox">
-      <h3>اختار يوم السحب</h3>
-      <p>اختار اليوم، وابعتلنا على واتساب وهنأكدلك ميعاد السحب في المعمل أو من البيت.</p>
-      <div class="days" id="days">
-        <button class="day" type="button" data-day="السبت">السبت</button>
-        <button class="day" type="button" data-day="الأحد">الأحد</button>
-        <button class="day" type="button" data-day="الاثنين">الاثنين</button>
-        <button class="day" type="button" data-day="الثلاثاء">الثلاثاء</button>
-        <button class="day" type="button" data-day="الأربعاء">الأربعاء</button>
-        <button class="day" type="button" data-day="الخميس">الخميس</button>
-        <button class="day" type="button" data-day="الجمعة">الجمعة</button>
+    <style>button.btn{border:0;font-family:'IBM Plex Sans Arabic',sans-serif;cursor:pointer}button.btn-ghost{background:#fff;border:1px solid var(--line)}</style>
+    <div class="bk" id="booking">
+      <div class="bk-steps"><i class="on">01 الخدمة</i><i>02 اليوم والوقت</i><i>03 بياناتك</i></div>
+      <div id="bkForm">
+        <label class="bk-lbl" for="bkService">الخدمة أو الجلسة</label>
+        <select class="bk-in" id="bkService">
+          <option value="صورة دم كاملة">صورة دم كاملة</option>
+          <option value="وظائف كبد وكلى">وظائف كبد وكلى</option>
+          <option value="هرمونات وفيتامينات">هرمونات وفيتامينات</option>
+          <option value="مناعة وحساسية">مناعة وحساسية</option>
+          <option value="تحاليل متخصصة">تحاليل متخصصة</option>
+          <option value="سحب عينة من البيت">سحب عينة من البيت</option>
+        </select>
+        <span class="bk-lbl">اليوم <small>الأسبوع الجاي</small></span>
+        <div class="days" id="bkDays"></div>
+        <span class="bk-lbl">المواعيد الفاضية <small>المواعيد المحجوزة مش بتظهر</small></span>
+        <div class="slots" id="bkSlots"></div>
+        <span class="bk-lbl">بياناتك</span>
+        <div class="bk-2">
+          <input class="bk-in" id="bkName" type="text" placeholder="الاسم بالكامل" autocomplete="name">
+          <input class="bk-in" id="bkPhone" type="tel" inputmode="tel" placeholder="رقم الموبايل" autocomplete="tel" dir="ltr">
+        </div>
+        <div class="bk-err" id="bkErr"></div>
+        <div class="hero-actions">
+          <button class="btn btn-lime" id="bkSubmit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> أكد الحجز</button>
+        </div>
+        <p class="bk-note">نسخة تجريبية: الحجز بيتحفظ على الجهاز اللي بتحجز منه (localStorage) ومش بيتبعت لأي حد. البيانات بتظهر في لوحة تحكم الطبيب على <bdi dir="ltr">/demos/lab/admin/</bdi>.</p>
       </div>
-      <p class="daynote">المواعيد الفعلية بتتأكد على واتساب. اختيار اليوم هنا مش حجز مؤكد.</p>
-      <div class="hero-actions">
-        <a class="btn btn-lime" id="dayCta" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ابعتلنا يوم السحب</a>
+      <div class="bk-done" id="bkDone">
+        <h3 style="font-size:18px;margin-bottom:4px">تم تسجيل الحجز</h3>
+        <p style="font-size:13px;color:var(--slate)">احتفظ برقم الحجز ده:</p>
+        <div class="bk-ref" id="bkRef">—</div>
+        <div class="bk-sum" id="bkSum"></div>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="/demos/lab/admin/">افتح لوحة التحكم</a>
+          <button class="btn btn-ghost" id="bkAgain" type="button">حجز تاني</button>
+        </div>
       </div>
     </div>
   </div>
@@ -533,14 +611,11 @@ a[data-wa]{cursor:pointer}
         <div class="sec-kicker">05 — FAQ</div>
         <h2>أسئلة بتتكرر</h2>
       </div>
-      <p>لو سؤالك مش هنا، ابعتلنا على واتساب وهنرد عليك بنفس اليوم.</p>
+      <p>لو سؤالك مش هنا، اكتبه في خانة الاسم بعد الحجز أو اسأل الفريق في الميعاد.</p>
     </div>
     <div class="faq">
-      <div class="faq-item"><button class="faq-q" type="button">لازم أكون صايم؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">بيختلف حسب التحليل. في تحاليل محتاجة صيام وفي تحاليل لأ، والفريق بيقولك قبل السحب.</div></div>
-      <div class="faq-item"><button class="faq-q" type="button">السحب من البيت بيشتغل إزاي؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">بتحجز ميعاد، والفني بيجي في الميعاد المتفق عليه، والنتيجة بتوصلك على واتساب.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">إزاي أحجز سحب؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">اختار التحليل واليوم والوقت من قسم الحجز، واكتب اسمك ورقم موبايلك، وهيطلعلك رقم حجز.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">النتيجة بتوصل امتى؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">ميعاد النتيجة بيتحدد حسب نوع التحليل، وبنقولك الميعاد المتوقع قبل السحب.</div></div>
-      <div class="faq-item"><button class="faq-q" type="button">ينفع أراجع نتايج قديمة؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">أيوه، تقدر تبعت النتايج القديمة على واتساب والفريق بيراجعها معاك.</div></div>
-      <div class="faq-item"><button class="faq-q" type="button">بتقبلوا طلب دكتور من بره المعمل؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">أيوه، ابعت صورة الطلب على واتساب وهنقولك التحاليل المطلوبة والخطوة الجاية.</div></div>
     </div>
   </div>
 </section>
@@ -548,9 +623,9 @@ a[data-wa]{cursor:pointer}
   <img src="/demos/lab/img/l-hero.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap cta-in">
     <h2>محتاج تعمل تحليل؟</h2>
-    <p>ابعت اسم التحليل أو صورة الطلب على واتساب، وهنرد عليك بميعاد السحب والخطوات.</p>
+    <p>اختار التحليل وميعاد السحب اللي يناسبك، وأكد الحجز أونلاين في خطوتين.</p>
     <div class="cta-actions">
-      <a class="btn btn-lime" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B3%D8%AD%D8%A8%20%D8%B9%D9%8A%D9%86%D8%A9."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> احجز على واتساب</a>
+      <a class="btn btn-lime" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> احجز ميعادك</a>
       <a class="btn btn-ghost" href="#services">شوف التحاليل</a>
     </div>
   </div>
@@ -580,51 +655,19 @@ a[data-wa]{cursor:pointer}
       </div>
       <div class="foot-col foot-contact">
         <h3>تواصل</h3>
-        <div class="row"><span>واتساب</span><a href="#" data-wa="">[رقم واتساب]</a></div>
+        <div class="row"><span>الحجز</span><a href="#book">أونلاين على الصفحة</a></div>
         <div class="row"><span>الإيميل</span><bdi>[إيميل الشركة]</bdi></div>
         <div class="row"><span>العنوان</span><bdi>[عنوان المكتب]</bdi></div>
       </div>
     </div>
-    <div class="demo-note"><b>الصفحة دي نموذج تجريبي من CartMakers</b> · الاسم وبيانات التواصل والصور بتتغيّر ببيانات المعمل الحقيقي قبل النشر. الأسعار مش معلنة على الصفحة، وبتتحدد حسب التحليل المطلوب.</div>
+    <div class="demo-note"><b>الصفحة دي نموذج تجريبي من CartMakers</b> · الاسم وبيانات التواصل والصور بتتغيّر ببيانات المعمل الحقيقي قبل النشر. الأسعار مش معلنة على الصفحة، وبتتحدد حسب التحليل المطلوب. الحجز على الصفحة دي بيتحفظ على جهازك بس (نسخة تجريبية) ومش بيوصل لأي مكان.</div>
     <div class="credits">الصور من Unsplash (مجانية الاستخدام) · تصميم وتنفيذ CartMakers</div>
   </div>
 </footer>
 <div class="mcta">
-  <a class="btn btn-lime" href="#" data-wa="%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%8A%D9%81%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A8."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> احجز على واتساب</a>
+  <a class="btn btn-lime" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> احجز ميعادك</a>
   <a class="btn btn-ghost" href="#services">التحاليل</a>
 </div>
-
-<div class="wam" id="wam" role="dialog" aria-modal="true" aria-labelledby="wamTitle">
-  <div class="wam-card">
-    <div class="wam-head">
-      <span class="wam-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.92-1.15-4.76-4.16-4.9-4.35-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.29.57-.36.77-.36l.55.01c.18 0 .42-.07.65.5.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.74 1.22 1.6 1.98 1.1.98 2.02 1.29 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.17 1.38z"/></svg></span>
-      <div><b id="wamTitle">معاينة رسالة واتساب</b><small>الرسالة دي هتتبعت لرقم الشركة بعد التسليم</small></div>
-    </div>
-    <div class="wam-body"><div class="wam-bub" id="wamText"></div></div>
-    <p class="wam-note">دي صفحة تجريبية من CartMakers — اللي فوق معاينة للرسالة بس، مفيش إرسال فعلي ومفيش رقم حقيقي على الصفحة.</p>
-    <div class="wam-foot"><button class="btn btn-ink btn-block" type="button" id="wamClose">تمام</button></div>
-  </div>
-</div>
-<script>
-(function(){
-  var m=document.getElementById('wam'), t=document.getElementById('wamText'), c=document.getElementById('wamClose'), last=null;
-  var DEF='أهلاً، شايف صفحة الرحلات وعايز أعرف تفاصيل الرحلات والأسعار';
-  function open(a){
-    var txt=a.getAttribute('data-wa')||'';
-    try{ txt=decodeURIComponent(txt); }catch(e){}
-    t.textContent = txt || DEF;
-    m.classList.add('on'); document.body.style.overflow='hidden'; last=a; c.focus();
-  }
-  function close(){ m.classList.remove('on'); document.body.style.overflow=''; if(last){ last.focus(); last=null; } }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a[data-wa]') : null;
-    if(a){ e.preventDefault(); open(a); return; }
-    if(e.target===m || (e.target.closest && e.target.closest('#wamClose'))) close();
-  });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m.classList.contains('on')) close(); });
-})();
-</script>
-
 
 <script>
 (function(){
@@ -653,16 +696,84 @@ a[data-wa]{cursor:pointer}
       if(!open) it.classList.add('open');
     });
   });
-
-  var days=document.querySelectorAll('#days .day'), dcta=document.getElementById('dayCta'), pick=null;
-  var base="أهلاً، عايز أحجز سحب عينة يوم {d}.";
-  days.forEach(function(d){
-    d.addEventListener('click',function(){
-      days.forEach(function(x){x.classList.remove('on')}); d.classList.add('on');
-      pick=d.getAttribute('data-day');
-      if(dcta) dcta.setAttribute('data-wa', encodeURIComponent(base.replace('{d}', pick)));
-    });
+})();
+</script>
+<script>
+(function(){
+var KEY='cm_demo_bookings_lab', PREFIX='LB', ADMIN='/demos/lab/admin/', SLOTS=["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30"], DAYS=7;
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function ymd(d){var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+dd}
+function fmtDate(s){var p=s.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);
+  try{return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}catch(e){return s}}
+function taken(date,time){return load().some(function(b){return b.date===date&&b.time===time&&b.status!=='cancelled'})}
+var state={service:'',date:'',time:''};
+var elSvc=document.getElementById('bkService'),elDays=document.getElementById('bkDays'),
+    elSlots=document.getElementById('bkSlots'),elName=document.getElementById('bkName'),
+    elPhone=document.getElementById('bkPhone'),elErr=document.getElementById('bkErr'),
+    elDone=document.getElementById('bkDone'),elForm=document.getElementById('bkForm');
+function renderDays(){
+  var h='',now=new Date();
+  for(var i=0;i<DAYS;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),v=ymd(d),lbl='';
+    try{lbl=d.toLocaleDateString('ar-EG',{weekday:'short'})}catch(e){}
+    h+='<button class="day'+(state.date===v?' on':'')+'" type="button" data-date="'+v+'">'+lbl+' '+d.getDate()+'/'+(d.getMonth()+1)+'</button>';
+  }
+  elDays.innerHTML=h;
+  [].forEach.call(elDays.querySelectorAll('.day'),function(b){
+    b.addEventListener('click',function(){state.date=b.getAttribute('data-date');state.time='';renderDays();renderSlots()});
   });
+}
+function renderSlots(){
+  if(!state.date){elSlots.innerHTML='<div class="slotempty">اختار اليوم الأول عشان تشوف المواعيد الفاضية.</div>';return}
+  var free=SLOTS.filter(function(t){return !taken(state.date,t)});
+  if(!free.length){elSlots.innerHTML='<div class="slotempty">كل مواعيد اليوم ده محجوزة. جرّب يوم تاني.</div>';return}
+  elSlots.innerHTML=free.map(function(t){return '<button class="slot'+(state.time===t?' on':'')+'" type="button" data-time="'+t+'">'+t+'</button>'}).join('');
+  [].forEach.call(elSlots.querySelectorAll('.slot'),function(b){
+    b.addEventListener('click',function(){state.time=b.getAttribute('data-time');renderSlots()});
+  });
+}
+function err(m){elErr.textContent=m;elErr.classList.add('show')}
+document.getElementById('bkSubmit').addEventListener('click',function(){
+  elErr.classList.remove('show');
+  if(!state.service){err('اختار الخدمة الأول.');return}
+  if(!state.date){err('اختار اليوم.');return}
+  if(!state.time){err('اختار الميعاد.');return}
+  var nm=(elName.value||'').trim(),ph=(elPhone.value||'').replace(/[^0-9+]/g,'');
+  if(nm.length<3){err('اكتب اسمك بالكامل.');return}
+  if(!/^\+?[0-9]{9,15}$/.test(ph)){err('رقم الموبايل مش مظبوط — اكتب 11 رقم مثلًا.');return}
+  if(taken(state.date,state.time)){err('الميعاد ده اتحجز في نفس اللحظة. اختار ميعاد تاني.');renderSlots();return}
+  var list=load();
+  var ref=PREFIX+'-'+Math.floor(Math.random()*9000+1000)+'-'+Date.now().toString(36).slice(-2).toUpperCase();
+  var b={id:ref,name:nm,phone:ph,service:state.service,date:state.date,time:state.time,status:'pending',created:new Date().toISOString()};
+  list.push(b);save(list);
+  document.getElementById('bkRef').textContent=ref;
+  document.getElementById('bkSum').innerHTML=
+    '<div><span>الخدمة</span><b>'+b.service+'</b></div>'+
+    '<div><span>اليوم</span><b>'+fmtDate(b.date)+'</b></div>'+
+    '<div><span>الميعاد</span><b>'+b.time+'</b></div>'+
+    '<div><span>الاسم</span><b>'+b.name+'</b></div>'+
+    '<div><span>الموبايل</span><b dir="ltr">'+b.phone+'</b></div>'+
+    '<div><span>الحالة</span><b>قيد التأكيد</b></div>';
+  elForm.style.display='none';elDone.classList.add('show');
+  try{elDone.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+});
+document.getElementById('bkAgain').addEventListener('click',function(){
+  state.time='';elName.value='';elPhone.value='';elErr.classList.remove('show');
+  elDone.classList.remove('show');elForm.style.display='';renderDays();renderSlots();
+});
+[].forEach.call(document.querySelectorAll('[data-service]'),function(a){
+  a.addEventListener('click',function(){
+    var v=a.getAttribute('data-service');
+    if(elSvc){for(var i=0;i<elSvc.options.length;i++){if(elSvc.options[i].value===v){elSvc.selectedIndex=i;break}}}
+    state.service=v;
+    if(!state.date){state.date=ymd(new Date());renderDays();renderSlots()}
+  });
+});
+if(elSvc){elSvc.addEventListener('change',function(){state.service=elSvc.value})}
+state.service=elSvc?elSvc.value:'';
+state.date=ymd(new Date());
+renderDays();renderSlots();
 })();
 </script>
 </body>
