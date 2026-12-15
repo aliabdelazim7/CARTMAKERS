@@ -907,3 +907,4 @@ h1{text-wrap:balance}
 .packages-offer-actions .under-link{color:var(--lime);margin-top:0}
 @media(max-width:850px){.offer-grid,.offer-guarantee{grid-template-columns:1fr}.packages-offer-strip{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(max-width:520px){.offer-stack{grid-template-columns:1fr}.offer-price-card,.offer-stack article,.offer-guarantee>div{padding:20px}.offer-guarantee h3{font-size:20px}.packages-offer-strip{padding:16px}.packages-offer-strip strong{font-size:15px}.offer-demo-links a{flex:1 1 100%;justify-content:space-between}}
+.offer-followup{font-size:13px;line-height:1.8;color:var(--slate);border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
