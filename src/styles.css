@@ -866,3 +866,44 @@ h1{text-wrap:balance}
 
 .section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .hero,.section.intro{content-visibility:visible}
+
+/* Store launch offer */
+.offer-section{background:#fff}
+.offer-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:16px;direction:rtl;align-items:stretch}
+.offer-price-card{background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;gap:8px}
+.offer-price-kicker{font:500 11px 'DM Mono';letter-spacing:1px;color:var(--lime)}
+.offer-price{font:700 clamp(40px,5.4vw,58px)/1 Manrope;letter-spacing:-2px;margin:6px 0 2px}
+.offer-price small{font:600 15px 'IBM Plex Sans Arabic';letter-spacing:0;color:#cbd5e1}
+.offer-price-card p{font-size:14.5px;line-height:1.75;color:#cbd5e1;margin:0}
+.offer-price-card .offer-terms{border-top:1px solid #344054;padding-top:12px;margin-top:4px;color:#fff;font-weight:600}
+.offer-price-card .button{margin-top:auto}
+.offer-cta{background:var(--lime);color:var(--ink)}
+.offer-cta:hover{background:#b6e559}
+.offer-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.offer-stack article{border:1px solid var(--line);background:var(--cloud);padding:20px;display:flex;flex-direction:column;gap:6px}
+.offer-stack article>span{font:500 11px 'DM Mono';color:var(--lime-dark)}
+.offer-stack article>svg{color:var(--ink);margin:4px 0 2px}
+.offer-stack h3{font-size:18px;margin:0;letter-spacing:-.3px}
+.offer-stack p{font-size:13.5px;line-height:1.75;color:var(--slate);margin:0}
+.offer-guarantee{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:16px;direction:rtl}
+.offer-guarantee>div{background:var(--cloud);border:1px solid var(--line);padding:24px}
+.offer-guarantee h3{font-size:23px;line-height:1.35;margin:0 0 10px}
+.offer-guarantee p{font-size:15px;line-height:1.8;color:var(--muted);margin:0}
+.offer-bonus ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.offer-bonus li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.offer-bonus li svg{color:var(--lime-dark);flex:0 0 auto;margin-top:4px}
+.offer-urgency{margin-top:16px;background:var(--lime);color:var(--ink);padding:20px 24px}
+.offer-urgency p{margin:0;font-size:15px;line-height:1.85}
+.offer-demos{margin-top:22px;border-top:1px solid var(--line);padding-top:22px;display:grid;gap:14px}
+.offer-demo-links{display:flex;flex-wrap:wrap;gap:10px}
+.offer-demo-links a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);padding:11px 15px;font:600 13px 'IBM Plex Sans Arabic';text-decoration:none;transition:.18s}
+.offer-demo-links a:hover{background:var(--ink);color:#fff}
+.offer-foot-note{font-size:13.5px;color:var(--slate);margin:0}
+.offer-foot-note a{color:var(--lime-dark);font-weight:700}
+.packages-offer-strip{display:flex;justify-content:space-between;align-items:center;gap:22px;background:#192235;border:1px solid var(--lime);padding:18px 22px;margin-bottom:30px;direction:rtl}
+.packages-offer-strip span{display:block;font:500 10px 'DM Mono';letter-spacing:1px;color:var(--lime);margin-bottom:6px}
+.packages-offer-strip strong{display:block;font-size:17px;line-height:1.6}
+.packages-offer-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.packages-offer-actions .under-link{color:var(--lime);margin-top:0}
+@media(max-width:850px){.offer-grid,.offer-guarantee{grid-template-columns:1fr}.packages-offer-strip{flex-direction:column;align-items:flex-start;gap:14px}}
+@media(max-width:520px){.offer-stack{grid-template-columns:1fr}.offer-price-card,.offer-stack article,.offer-guarantee>div{padding:20px}.offer-guarantee h3{font-size:20px}.packages-offer-strip{padding:16px}.packages-offer-strip strong{font-size:15px}.offer-demo-links a{flex:1 1 100%;justify-content:space-between}}

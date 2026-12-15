@@ -173,12 +173,12 @@ export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
           <div className="ep-hero-copy">
             <div className="section-kicker lime">CONTACT CARTMAKERS</div>
             <h1>
-              تواصل معانا —
+              خطوة واحدة —
               <br />
-              <em>خلّي مشروعك يبدأ صح.</em>
+              <em>ابعت اسمك ورقمك.</em>
             </h1>
             <p className="ep-hero-lede">
-              سواء بتبدأ متجر جديد أو بتصلّح رحلة شراء موجودة، ابدأ بمكالمة واضحة أو Brief سريع خلال دقيقة واحدة.
+              مش لازم تكون جاهز بكل حاجة. سيب اسمك ورقم واتساب، وهنكلمك نحدد المنتجات والستاك — وبعدها بنبدأ العد: 7 أيام عمل من استلام المحتوى.
             </p>
           </div>
 

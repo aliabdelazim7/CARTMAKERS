@@ -8,6 +8,8 @@ import {
   Package,
 } from 'lucide-react';
 
+const OFFER_HREF = `https://wa.me/201558334626?text=${encodeURIComponent('أهلًا، عايز أبدأ عرض «متجر جاهز للبيع في أسبوع» — هبعت صور 5 منتجات.')}`;
+
 const VERTICALS = [
   {
     id: 'fashion',
@@ -186,17 +188,15 @@ export function InteractiveHeroControlRoom() {
       <div className="icr-metrics">
         <div className="icr-metric">
           <span className="icr-metric-label">
-            <Package size={13} aria-hidden="true" /> الباقة الأنسب
+            <Package size={13} aria-hidden="true" /> العرض
           </span>
-          <strong className="icr-metric-value" dir="ltr">
-            {vertical.recommendedPackage}
-          </strong>
+          <strong className="icr-metric-value">متجر جاهز في أسبوع</strong>
         </div>
         <div className="icr-metric">
           <span className="icr-metric-label">
-            <Clock size={13} aria-hidden="true" /> مدة التنفيذ
+            <Clock size={13} aria-hidden="true" /> التسليم
           </span>
-          <strong className="icr-metric-value">{vertical.estimatedLaunch}</strong>
+          <strong className="icr-metric-value">7 أيام عمل من استلام المحتوى</strong>
         </div>
       </div>
 
@@ -240,11 +240,11 @@ export function InteractiveHeroControlRoom() {
       </div>
 
       <div className="icr-actions">
-        <a className="icr-cta-primary" href="#packages">
-          اختار الباقة المناسبة <ArrowLeft size={16} aria-hidden="true" />
+        <a className="icr-cta-primary" href={OFFER_HREF} target="_blank" rel="noreferrer">
+          ابعت صور 5 منتجات وأبدأ <ArrowLeft size={16} aria-hidden="true" />
         </a>
-        <a className="icr-cta-secondary" href="#portfolio">
-          شوف النماذج <ChevronLeft size={15} aria-hidden="true" />
+        <a className="icr-cta-secondary" href="#offer">
+          شوف العرض كامل <ChevronLeft size={15} aria-hidden="true" />
         </a>
       </div>
 
