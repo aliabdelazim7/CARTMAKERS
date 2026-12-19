@@ -635,7 +635,7 @@ main{padding-bottom:24px}
 .pkg-tabs{display:inline-flex;flex-wrap:wrap;gap:8px;padding:6px;margin-bottom:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px}
 .pkg-tab{border:0;background:transparent;color:#cbd5e1;padding:11px 18px;border-radius:8px;font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:44px;transition:all .18s ease}
 .pkg-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
-.pkg-tab.active{background:var(--lime);color:var(--ink);font-weight:700}
+.pkg-tab.active{background:var(--lime);color:var(--ink);font-weight:700}.pkg-cat-note{margin:-14px 0 22px;font-size:13px;line-height:1.8;color:#cbd5e1;max-width:760px}
 .site-card-meta{display:grid;gap:6px;margin:10px 0 14px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;text-align:right}
 .site-card.selected .site-card-meta{background:rgba(16,24,40,.06);border-color:rgba(16,24,40,.14)}
 .site-card-delivery{font:700 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--lime)}
@@ -929,3 +929,13 @@ h1{text-wrap:balance}
   .sticky-offer-alt{flex:0 0 auto;color:#fff;border:1px solid #475467;font:600 11px 'IBM Plex Sans Arabic';padding:10px 8px;text-decoration:none;white-space:nowrap}
   body.offer-bar-open .whatsapp-float{display:none}
 }
+
+/* Service category labels: two per row on mobile so all five are visible */
+@media(max-width:850px){
+  .pkg-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-bottom:14px}
+  .pkg-cats .pkg-tab{padding:11px 10px;font-size:12.5px;line-height:1.4;text-align:center}
+  .pkg-cat-note{margin:-6px 0 20px}
+}
+
+/* Package cards: no empty meta pill when a tier has no delivery line */
+#packages .site-card-meta:not(:has(.site-card-delivery)){display:none}
