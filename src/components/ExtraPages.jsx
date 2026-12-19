@@ -63,11 +63,11 @@ const PACKAGES = [
   { id: 'custom', label: 'Custom', name: 'Custom Scope', price: 0 },
 ];
 
-export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
+export function ContactUsPage({ selectedSite, onSelectSite, serviceLabel, SiteHeader }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [platform, setPlatform] = useState(
-    selectedSite?.startsWith('wc-') ? 'WooCommerce' : 'WordPress'
+    selectedSite?.startsWith('lms-') ? 'LMS' : selectedSite?.startsWith('wc-') ? 'WooCommerce' : 'WordPress'
   );
   const [pkgId, setPkgId] = useState(selectedSite || 'wp-7000');
   const [notes, setNotes] = useState('');
@@ -91,6 +91,7 @@ export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
       'أهلًا فريق CartMakers،',
       name ? `الاسم: ${name}` : '',
       phone ? `رقم التواصل: ${phone}` : '',
+      `نوع الخدمة: ${serviceLabel || platform}`,
       `المنصة المطلوبة: ${platform}`,
       `الباقة: ${activePackage.label}`,
       notes ? `تفاصيل المشروع: ${notes}` : '',
@@ -121,6 +122,7 @@ export function ContactUsPage({ selectedSite, onSelectSite, SiteHeader }) {
       name: name.trim(),
       phone: phone.trim(),
       platform,
+      service_type: serviceLabel || platform,
       package: {
         platform,
         name: activePackage.name,
