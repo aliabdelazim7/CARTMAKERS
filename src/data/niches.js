@@ -5,6 +5,8 @@ import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES } from './packages.js';
 // Lowest listed package price, read from the site's own package data (confirmed correct by the owner).
 export const MIN_PACKAGE_PRICE = Math.min(...[...DETAILED_PACKAGES, ...ECOMMERCE_PACKAGES].map(p => p.price));
 const FROM = `باقاتنا المعلنة من ${MIN_PACKAGE_PRICE.toLocaleString('en-US')} لـ 10,000 جنيه حسب الباقة`;
+const FROM_COURSES = 'باقاتنا المعلنة لمنصات الكورسات من 8,000 لـ 15,000 جنيه حسب الباقة (Starter / Business / Premium)';
+const FROM_COURSES_TIERS = ' Starter Academy 8,000 جنيه لحد 5 كورسات، Business Academy 12,000 لحد 10 كورسات مع بوابة دفع واختبارات، Premium Academy 15,000 لحد 20 كورس مع باقات وتتبع أحداث.';
 
 export const NICHES = {
   clinics: {
@@ -145,7 +147,7 @@ export const NICHES = {
       ['02', 'نبني المنصة', 'هيكل الكورسات، بوابة الدفع، وحسابات الطلبة.'],
       ['03', 'نراجع ونسلّم', 'تجربة شراء وتعلّم كاملة على الموبايل، وبعدها نسلّمك المنصة.'],
     ],
-    pricing: `${FROM}. السعر النهائي بيتحدد حسب عدد الكورسات وبوابة الدفع وأي إضافات زي الشهادات أو الاشتراكات. مفيش دفع قبل ما نتفق على النطاق.`,
+    pricing: `${FROM_COURSES}.${FROM_COURSES_TIERS} السعر النهائي بيتحدد حسب عدد الكورسات وبوابة الدفع وأي إضافات زي الشهادات أو الاشتراكات. استضافة الفيديو وترقيات التخزين منفصلة. مفيش دفع قبل ما نتفق على النطاق.`,
     whatsappMsg: 'أهلًا، عندي كورسات أو محتوى تعليمي ومحتاج منصة كورسات أونلاين. ممكن تفاصيل الخطوات والسعر؟',
     faq: [
       ['Tutor LMS ولا LearnPress؟', 'الاتنين إضافات WordPress شائعة للكورسات. بنختار الأنسب حسب احتياجك: طريقة البيع، الكويزات، الشهادات، والميزانية.'],
