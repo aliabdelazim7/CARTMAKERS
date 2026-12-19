@@ -137,7 +137,8 @@ function StickyOfferBar(){
   useEffect(()=>{
     const onScroll=()=>{
       const contact=document.getElementById('contact');
-      const nearForm=contact?contact.getBoundingClientRect().top<window.innerHeight*0.85:false;
+      const rect=contact?contact.getBoundingClientRect():null;
+      const nearForm=!!rect&&rect.top<window.innerHeight*0.85&&rect.bottom>window.innerHeight*0.15;
       const next=window.scrollY>520&&!nearForm;
       if(next===shown.current)return;
       shown.current=next;
