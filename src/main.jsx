@@ -133,18 +133,21 @@ const STORE_OFFER_DEMOS = [
 ];
 function StickyOfferBar(){
   const [show,setShow]=useState(false);
+  const shown=useRef(false);
   useEffect(()=>{
     const onScroll=()=>{
       const contact=document.getElementById('contact');
       const nearForm=contact?contact.getBoundingClientRect().top<window.innerHeight*0.85:false;
       const next=window.scrollY>520&&!nearForm;
+      if(next===shown.current)return;
+      shown.current=next;
       setShow(next);
-      document.body.classList.toggle('sticky-cta',next);
+      document.body.classList.toggle('offer-bar-open',next);
     };
     onScroll();
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll);
-    return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);document.body.classList.remove('sticky-cta')};
+    return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);document.body.classList.remove('offer-bar-open')};
   },[]);
   return <div className={show?'sticky-offer show':'sticky-offer'} aria-hidden={!show}>
     <div className="sticky-offer-price"><strong dir="ltr">5,000 جنيه</strong><span>متجر جاهز للبيع في أسبوع</span></div>

@@ -4,13 +4,13 @@ import { setTimeout as delay } from 'node:timers/promises';
 const baseUrl = 'http://127.0.0.1:4175';
 const chromium = process.env.CHROMIUM_PATH || '/usr/bin/chromium';
 const routes = [
-  { path: '/', title: 'تصميم وتطوير مواقع WordPress', canonical: '/' },
-  { path: '/portfolio', title: 'أعمال المواقع والمتاجر الإلكترونية', canonical: '/portfolio' },
-  { path: '/portfolio/', title: 'أعمال المواقع والمتاجر الإلكترونية', canonical: '/portfolio' },
+  { path: '/', title: 'شركة تصميم مواقع في مصر | متاجر إلكترونية وعيادات | CartMakers', canonical: '/' },
+  { path: '/portfolio', title: 'نماذج مرجعية | CartMakers', canonical: '/portfolio' },
+  { path: '/portfolio/', title: 'نماذج مرجعية | CartMakers', canonical: '/portfolio' },
   { path: '/about', title: 'عن CartMakers', canonical: '/about' },
   { path: '/projects/velora', title: 'Velora Flowers', canonical: '/projects/velora' },
   { path: '/projects/velora/', title: 'Velora Flowers', canonical: '/projects/velora' },
-  { path: '/services/ecommerce', title: 'تطوير متجر إلكتروني', canonical: '/services/ecommerce' },
+  { path: '/services/ecommerce', title: 'تصميم متجر إلكتروني في مصر | CartMakers', canonical: '/services/ecommerce' },
   { path: '/services/wordpress', title: 'WORDPRESS DEVELOPMENT', canonical: '/services/wordpress' },
   { path: '/services/checkout', title: 'CHECKOUT', canonical: '/services/checkout' },
   { path: '/services/tracking', title: 'TRACKING', canonical: '/services/tracking' },
