@@ -87,6 +87,9 @@ export function ContactUsPage({ selectedSite, onSelectSite, serviceLabel, SiteHe
   const [fallbackHref, setFallbackHref] = useState('');
 
   const activePackage = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[1];
+  const activePrefix = (pkgId || '').split('-')[0];
+  const CATEGORY_NAMES = { wp: 'المواقع التعريفية والشركات', wc: 'المتاجر الإلكترونية', trv: 'مواقع الرحلات', cln: 'مواقع العيادات', lms: 'الأكاديميات ومنصات الكورسات' };
+  const visiblePackages = PACKAGES.filter((p) => p.id === 'custom' || (p.id || '').split('-')[0] === activePrefix);
 
   const handlePackageSelect = (id) => {
     setPkgId(id);
@@ -351,9 +354,9 @@ export function ContactUsPage({ selectedSite, onSelectSite, serviceLabel, SiteHe
                   </div>
 
                   <div className="ep-field-group">
-                    <span className="ep-group-label">الباقة الأقرب لمشروعك</span>
+                    <span className="ep-group-label">الباقة الأقرب لمشروعك{serviceLabel ? ` — ${serviceLabel}` : (CATEGORY_NAMES[activePrefix] ? ` — ${CATEGORY_NAMES[activePrefix]}` : '')}</span>
                     <div className="ep-pill-grid">
-                      {PACKAGES.map((pkg) => (
+                      {visiblePackages.map((pkg) => (
                         <button
                           type="button"
                           key={pkg.id}

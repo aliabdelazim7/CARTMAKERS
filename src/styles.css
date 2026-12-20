@@ -939,3 +939,11 @@ h1{text-wrap:balance}
 
 /* Package cards: no empty meta pill when a tier has no delivery line */
 #packages .site-card-meta:not(:has(.site-card-delivery)){display:none}
+
+/* iOS Safari zooms the whole page when a focused field is under 16px.
+   16px on touch widths keeps the layout still while typing. */
+@media(max-width:850px){
+  .contact-form input,.contact-form textarea,.contact-form select,
+  .ep-field input,.ep-field textarea,.ep-field select,
+  .ep-form input,.ep-form textarea,.ep-form select{font-size:16px}
+}
