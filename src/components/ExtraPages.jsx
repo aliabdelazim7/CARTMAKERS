@@ -60,6 +60,15 @@ const PACKAGES = [
   { id: 'wc-5000', label: 'Starter Store 5,000', name: 'Starter Store', price: 5000 },
   { id: 'wc-7000', label: 'Business Store 7,000', name: 'Business Store', price: 7000 },
   { id: 'wc-10000', label: 'Premium Store 10,000', name: 'Premium Store', price: 10000 },
+  { id: 'trv-5000', label: 'Starter Travel 5,000', name: 'Starter Travel Site', price: 5000 },
+  { id: 'trv-7000', label: 'Business Travel 7,000', name: 'Business Travel Site', price: 7000 },
+  { id: 'trv-10000', label: 'Premium Travel 10,000', name: 'Premium Travel Site', price: 10000 },
+  { id: 'cln-5000', label: 'Starter Clinic 5,000', name: 'Starter Clinic Site', price: 5000 },
+  { id: 'cln-7000', label: 'Business Clinic 7,000', name: 'Business Clinic Site', price: 7000 },
+  { id: 'cln-10000', label: 'Premium Clinic 10,000', name: 'Premium Clinic Site', price: 10000 },
+  { id: 'lms-8000', label: 'Starter Academy 8,000', name: 'Starter Academy', price: 8000 },
+  { id: 'lms-12000', label: 'Business Academy 12,000', name: 'Business Academy', price: 12000 },
+  { id: 'lms-15000', label: 'Premium Academy 15,000', name: 'Premium Academy', price: 15000 },
   { id: 'custom', label: 'Custom', name: 'Custom Scope', price: 0 },
 ];
 
@@ -67,7 +76,7 @@ export function ContactUsPage({ selectedSite, onSelectSite, serviceLabel, SiteHe
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [platform, setPlatform] = useState(
-    selectedSite?.startsWith('lms-') ? 'LMS' : selectedSite?.startsWith('wc-') ? 'WooCommerce' : 'WordPress'
+    selectedSite?.startsWith('lms-') ? 'LMS' : selectedSite?.startsWith('trv-') ? 'Travel' : selectedSite?.startsWith('cln-') ? 'Clinic' : selectedSite?.startsWith('wc-') ? 'WooCommerce' : 'WordPress'
   );
   const [pkgId, setPkgId] = useState(selectedSite || 'wp-7000');
   const [notes, setNotes] = useState('');

@@ -13,6 +13,8 @@ import {
   DETAILED_PACKAGES,
   ECOMMERCE_PACKAGES,
   COURSE_PACKAGES,
+  TRAVEL_PACKAGES,
+  CLINIC_PACKAGES,
   PACKAGE_IMPORTANT_NOTES,
   SHARED_PACKAGE_FEATURES,
 } from '../data/packages.js';
@@ -25,7 +27,9 @@ export function PackageBreakdown({ selectedSite, onSelectSite }) {
 
   const isEcommerce = selectedSite?.startsWith('wc-');
   const isCourses = selectedSite?.startsWith('lms-');
-  const activeList = isCourses ? COURSE_PACKAGES : isEcommerce ? ECOMMERCE_PACKAGES : DETAILED_PACKAGES;
+  const isTravel = selectedSite?.startsWith('trv-');
+  const isClinic = selectedSite?.startsWith('cln-');
+  const activeList = isCourses ? COURSE_PACKAGES : isTravel ? TRAVEL_PACKAGES : isClinic ? CLINIC_PACKAGES : isEcommerce ? ECOMMERCE_PACKAGES : DETAILED_PACKAGES;
   const activePkg =
     activeList.find((p) => p.id === selectedSite) || activeList[1];
 
