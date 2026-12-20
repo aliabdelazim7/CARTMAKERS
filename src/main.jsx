@@ -23,10 +23,10 @@ const NicheTemplates = lazyNamed(() => import('./components/NicheTemplates.jsx')
 import { getBlueprintMeta } from './data/blueprints.js';
 import { projects } from './data/projects.js';
 import { qumraStores } from './data/qumraStores.js';
-import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES, COURSE_PACKAGES, COURSE_PACKAGE_NOTE } from './data/packages.js';
+import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES, COURSE_PACKAGES, COURSE_PACKAGE_NOTE, TRAVEL_PACKAGES, CLINIC_PACKAGES } from './data/packages.js';
 import { SITE_CONFIG } from './data/siteConfig.js';
 
-const ALL_PACKAGES = [...DETAILED_PACKAGES, ...ECOMMERCE_PACKAGES, ...COURSE_PACKAGES];
+const ALL_PACKAGES = [...DETAILED_PACKAGES, ...ECOMMERCE_PACKAGES, ...COURSE_PACKAGES, ...TRAVEL_PACKAGES, ...CLINIC_PACKAGES];
 function readSavedSelection(){
   try{
     if(typeof sessionStorage==='undefined') return null;
@@ -39,9 +39,9 @@ function readSavedSelection(){
 }
 const PACKAGE_CATEGORIES = [
   { id:'stores', label:'المتاجر الإلكترونية', list:ECOMMERCE_PACKAGES, note:'كتالوج وCheckout ودفع وشحن — الأرقام دي هي باقات المتاجر المعلنة.' },
-  { id:'travel', label:'مواقع الرحلات', list:ECOMMERCE_PACKAGES, note:'مواقع رحلات وبرامج بتعرض وتحجز — نفس باقات المتاجر.' },
-  { id:'sites', label:'المواقع التعريفية والشركات', list:DETAILED_PACKAGES, note:'موقع يعرّف بخدماتك ويستقبل الطلبات — نفس الباقات المعلنة.' },
-  { id:'clinics', label:'مواقع العيادات', list:DETAILED_PACKAGES, note:'صفحات خدمات وأطباء وحجز على واتساب — نفس الباقات المعلنة.' },
+  { id:'travel', label:'مواقع الرحلات', list:TRAVEL_PACKAGES, note:'برامج ووجهات وطلب حجز — نفس أسعار المواقع (5,000 / 7,000 / 10,000).' },
+  { id:'sites', label:'المواقع التعريفية والشركات', list:DETAILED_PACKAGES, note:'موقع يعرّف بخدماتك ويستقبل الطلبات — 5,000 / 7,000 / 10,000.' },
+  { id:'clinics', label:'مواقع العيادات', list:CLINIC_PACKAGES, note:'دكاترة وخدمات وحجز على واتساب — نفس أسعار المواقع (5,000 / 7,000 / 10,000).' },
   { id:'academies', label:'الأكاديميات ومنصات الكورسات', list:COURSE_PACKAGES, note:COURSE_PACKAGE_NOTE },
 ];
 const SHOW_MARKETING_ADDONS = false;
