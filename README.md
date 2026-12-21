@@ -45,3 +45,11 @@ The built-in limit (5 requests per IP in 10 minutes) is kept per server instance
 
 ## Checks
 `npm test` (contact endpoint), then `npm run build`, `npm run test:seo`, `npm run test:csp` and `npm run test:browser`. GitHub Actions runs them on every pull request.
+
+## The street
+
+The homepage opens on a 3D shopping street (`src/street/engine.js`, three.js, loaded after the page). The shops, their neon signs and colours are listed in `src/data/street.js`. Visitors without WebGL, on data saver or on a slow device get the same shops as pictures.
+
+The shopfront pictures at the top of inner pages live in `public/street/shop-*.webp`. After changing a sign or the street, redraw them with `node scripts/render-street.mjs` (needs Playwright with Chromium).
+
+Store offer terms (price, products, delivery) live in `src/data/offer.js`.

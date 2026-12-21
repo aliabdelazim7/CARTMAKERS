@@ -110,10 +110,10 @@ function Footer() {
 
 // Steps aside while a form is on screen, so it never covers a field.
 function WhatsAppButton({ message }) {
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
   useEffect(() => {
     const targets = document.querySelectorAll('[data-hide-whatsapp]');
-    if (!targets.length) return undefined;
+    if (!targets.length) { setHidden(false); return undefined; }
     const visible = new Set();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
@@ -143,7 +143,7 @@ export function Layout({ path, whatsapp = DEFAULT_WA_MESSAGE, children }) {
 // Inner pages open on their own shopfront. The pictures come from scripts/render-street.mjs.
 export function PageHero({ title, lede, crumb, children, shop }) {
   return (
-    <section className={shop ? 'page-hero storefront' : 'page-hero'}>
+    <section className={shop ? 'page-hero storefront' : 'page-hero'} data-hide-whatsapp>
       {shop && (
         <picture>
           <source media="(max-width: 700px)" srcSet={`/street/shop-${shop}-tall.webp`} width="780" height="1240" />

@@ -13,7 +13,7 @@ export function Street({ brand, onBrand, title, lede }) {
   const [mode, setMode] = useState('waiting'); // waiting, live, or flat (pictures only)
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
-  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null);
+  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false);
   const name = brand.name.trim();
   const color = SIGN_COLORS[brand.color][1];
 
@@ -35,7 +35,7 @@ export function Street({ brand, onBrand, title, lede }) {
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
     import('../street/engine.js').then(({ createStreet }) => createStreet(canvas.current, { shops: SHOPS, reducedMotion, onSlow: flat })).then((s) => {
       if (gone) { s.destroy(); return; }
-      street.current = s; place(); seen.observe(root.current); run(); setMode('live');
+      street.current = s; if (opened.current) s.open(); place(); seen.observe(root.current); run(); setMode('live');
     }).catch(flat);
     canvas.current.addEventListener('webglcontextlost', flat, { once: true });
     window.addEventListener('scroll', place, { passive: true });
@@ -63,7 +63,7 @@ export function Street({ brand, onBrand, title, lede }) {
   const submit = (e) => {
     e.preventDefault();
     if (!name) { field.current.focus(); return; }
-    field.current.blur(); setOpen(true); goTo(0); street.current?.open();
+    field.current.blur(); setOpen(true); opened.current = true; goTo(0); street.current?.open();
     import('../street/sound.js').then((m) => m.openingSound());
     track('shop_opened');
   };
