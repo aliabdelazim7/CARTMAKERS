@@ -11,6 +11,7 @@ import { DEFAULT_WA_MESSAGE, EMAIL_HREF, PHONE_DISPLAY, TEL_HREF, waLink } from 
 import { Closing, Faq, Layout, PageHero } from './Layout.jsx';
 import { LeadForm } from './LeadForm.jsx';
 import { PackagePicker } from './Packages.jsx';
+import { Platforms } from './Platforms.jsx';
 import { DemoRow, WorkCard } from './Work.jsx';
 
 const QUMRA_URL = 'https://qumra.cloud/';
@@ -37,7 +38,7 @@ export function ServicePage({ service: s, path }) {
   const templates = s.demos?.length ? null : TEMPLATES[s.templates];
   return (
     <Layout path={path} whatsapp={wa}>
-      <PageHero title={s.title} lede={s.lede} tone={s.platform || ''} crumb={['/services', 'كل الخدمات']}>
+      <PageHero title={s.title} lede={s.lede} shop={s.shop} crumb={['/services', 'كل الخدمات']}>
         <div className="actions">
           <a className="btn btn-lime" href={waLink(wa)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /> اسأل عن السعر</a>
           <a className="btn btn-ghost" href={contactHref}>اطلب مكالمة</a>
@@ -85,7 +86,8 @@ export function ServicePage({ service: s, path }) {
 export function ServicesPage({ path }) {
   return (
     <Layout path={path}>
-      <PageHero title="كل اللي مشروعك محتاجه عشان يبيع أونلاين" lede="من أول متجر لحد تحسين متجر شغال، على المنصة اللي تناسبك." />
+      <PageHero shop="services" title="كل اللي مشروعك محتاجه عشان يبيع أونلاين" lede="من أول متجر لحد تحسين متجر شغال، على المنصة اللي تناسبك." />
+      <Platforms />
       <div className="wrap hub">
         {SERVICE_GROUPS.map((g) => (
           <section key={g.title}><h2>{g.title}</h2>
@@ -101,7 +103,7 @@ export function ServicesPage({ path }) {
 export function PackagesPage({ path }) {
   return (
     <Layout path={path}>
-      <PageHero title="أسعار معلنة، ونطاق مكتوب قبل ما تدفع" lede="الأسعار بالجنيه المصري. اختار نوع مشروعك وقارن بين الباقات." />
+      <PageHero shop="packages" title="أسعار معلنة، ونطاق مكتوب قبل ما تدفع" lede="الأسعار بالجنيه المصري. اختار نوع مشروعك وقارن بين الباقات." />
       <section className="band"><div className="wrap"><PackagePicker details /></div></section>
       <section className="band white"><div className="wrap split-head">
         <h2>عايز Shopify أو سلة أو زد؟</h2>
@@ -116,7 +118,7 @@ export function PackagesPage({ path }) {
 export function PortfolioPage({ path }) {
   return (
     <Layout path={path}>
-      <PageHero title="شغل نفذناه بنفسنا" lede="متاجر ومواقع لعملاء في مصر والخليج. افتح أي مشروع وشوف اتبنى على أنهي فكرة." />
+      <PageHero shop="portfolio" title="شغل نفذناه بنفسنا" lede="متاجر ومواقع لعملاء في مصر والخليج. افتح أي مشروع وشوف اتبنى على أنهي فكرة." />
       <section className="band work-band"><div className="wrap work-grid">{ownWork.map((p, i) => <WorkCard key={p.slug} project={p} eager={i < 2} />)}</div></section>
       <section className="band white"><div className="wrap">
         <div className="split-head"><h2>نماذج شغالة، جرّبها بإيدك</h2><p>نماذج عرض من تصميمنا، مش مواقع عملاء. ضيف للسلة، واحجز ميعاد، وشوف التجربة كاملة.</p></div>
@@ -181,7 +183,7 @@ export function AboutPage({ path }) {
   const { founder } = SITE_CONFIG;
   return (
     <Layout path={path}>
-      <PageHero title="بنبني متاجر ومواقع تشتغل من أول يوم" lede="CartMakers شركة تصميم مواقع ومتاجر إلكترونية من المنصورة، وبنشتغل مع عملاء في كل محافظات مصر والخليج. ممكن تلاقي اسمنا مكتوب Cart Makers أو كارت ميكرز." />
+      <PageHero shop="about" title="بنبني متاجر ومواقع تشتغل من أول يوم" lede="CartMakers شركة تصميم مواقع ومتاجر إلكترونية من المنصورة، وبنشتغل مع عملاء في كل محافظات مصر والخليج. ممكن تلاقي اسمنا مكتوب Cart Makers أو كارت ميكرز." />
       <section className="band"><div className="wrap outcomes-grid"><h2>إزاي بنشتغل</h2><ul className="outcomes">{points.map(([t, d]) => <li key={t}><Check size={22} aria-hidden="true" /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul></div></section>
       {founder.name && <section className="band white"><div className="wrap founder">{founder.photo && <img src={founder.photo} alt={founder.name} width="320" height="320" loading="lazy" />}<div><h2>{founder.name}</h2><p>{founder.title}</p><p className="big">{founder.bio}</p></div></div></section>}
       <section className="band work-band"><div className="wrap"><div className="split-head"><h2>من شغلنا</h2><a className="text-link" href="/portfolio">كل الأعمال <ArrowLeft size={18} aria-hidden="true" /></a></div><div className="work-grid">{ownWork.slice(0, 2).map((p) => <WorkCard key={p.slug} project={p} />)}</div></div></section>
@@ -199,7 +201,7 @@ export function InsightsPage({ path }) {
   const list = Object.values(insightArticles).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return (
     <Layout path={path}>
-      <PageHero title="نصايح تبيع بيها أكتر، من غير كلام نظري" lede="الدفع عند الاستلام والشحن والإعلانات وسرعة المتجر، بخطوات تطبقها النهارده." />
+      <PageHero shop="insights" title="نصايح تبيع بيها أكتر، من غير كلام نظري" lede="الدفع عند الاستلام والشحن والإعلانات وسرعة المتجر، بخطوات تطبقها النهارده." />
       <div className="wrap articles">{list.map((a) => <a key={a.path} href={a.path}><h2>{a.title}</h2><p>{a.description}</p><span>{minutesLabel(readingMinutes(a))}</span></a>)}</div>
       <Closing />
     </Layout>
@@ -223,7 +225,7 @@ export function ArticlePage({ article: a, path }) {
 export function PoliciesPage({ path }) {
   return (
     <Layout path={path}>
-      <PageHero title="السياسات والخصوصية" lede="بنتعامل مع بياناتك إزاي، وبنتفق على إيه قبل ما نبدأ." />
+      <PageHero shop="policies" title="السياسات والخصوصية" lede="بنتعامل مع بياناتك إزاي، وبنتفق على إيه قبل ما نبدأ." />
       <div className="wrap policy">
         <nav aria-label="محتوى الصفحة"><a href="#privacy">الخصوصية</a><a href="#terms">بنود الاتفاق</a></nav>
         <div>
@@ -239,7 +241,7 @@ export function PoliciesPage({ path }) {
 export function NotFoundPage({ path }) {
   return (
     <Layout path={path}>
-      <PageHero title="الصفحة دي مش موجودة" lede="يمكن الرابط اتغير أو اتكتب غلط. دي أقرب أماكن تكمل منها.">
+      <PageHero shop="closed" title="المحل ده مش هنا" lede="الصفحة اللي بتدور عليها مش موجودة. يمكن الرابط اتغير أو اتكتب غلط. دي أقرب أماكن تكمل منها.">
         <div className="actions"><a className="btn btn-lime" href="/">الصفحة الرئيسية</a><a className="btn btn-ghost" href="/services">خدماتنا</a><a className="btn btn-ghost" href="/portfolio">أعمالنا</a></div>
       </PageHero>
     </Layout>

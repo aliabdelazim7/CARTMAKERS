@@ -140,17 +140,21 @@ export function Layout({ path, whatsapp = DEFAULT_WA_MESSAGE, children }) {
   );
 }
 
-export function PageHero({ title, lede, crumb, children, aside, tone = '' }) {
+// Inner pages open on their own shopfront. The pictures come from scripts/render-street.mjs.
+export function PageHero({ title, lede, crumb, children, shop }) {
   return (
-    <section className={`page-hero ${tone}`}>
-      <div className={aside ? 'wrap page-hero-grid' : 'wrap'}>
-        <div>
-          {crumb && <nav className="crumb" aria-label="مسار التنقل"><a href={crumb[0]}>{crumb[1]}</a></nav>}
-          <h1>{title}</h1>
-          {lede && <p className="lede">{lede}</p>}
-          {children}
-        </div>
-        {aside}
+    <section className={shop ? 'page-hero storefront' : 'page-hero'}>
+      {shop && (
+        <picture>
+          <source media="(max-width: 700px)" srcSet={`/street/shop-${shop}-tall.webp`} width="780" height="1240" />
+          <img src={`/street/shop-${shop}.webp`} alt="" width="1920" height="1000" fetchPriority="high" />
+        </picture>
+      )}
+      <div className="wrap">
+        {crumb && <nav className="crumb" aria-label="مسار التنقل"><a href={crumb[0]}>{crumb[1]}</a></nav>}
+        <h1>{title}</h1>
+        {lede && <p className="lede">{lede}</p>}
+        {children}
       </div>
     </section>
   );

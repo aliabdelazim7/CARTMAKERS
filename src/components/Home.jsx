@@ -1,15 +1,12 @@
 import React, { useCallback, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { OFFER } from '../data/offer.js';
-import { projects } from '../data/projects.js';
-import { COLORS, TYPES } from '../data/storePreview.js';
+import { SIGN_COLORS } from '../data/street.js';
 import { Faq, Layout } from './Layout.jsx';
 import { LeadForm } from './LeadForm.jsx';
-import { OrderJourney } from './OrderJourney.jsx';
 import { PackagePicker } from './Packages.jsx';
-import { Platforms } from './Platforms.jsx';
-import { StoreBuilder } from './StoreBuilder.jsx';
-import { DemoRow, WorkCard } from './Work.jsx';
+import { Street } from './Street.jsx';
+import { DemoRow } from './Work.jsx';
 
 const PRICE = OFFER.price.toLocaleString('en-US');
 const RECEIVE = [
@@ -17,6 +14,12 @@ const RECEIVE = [
   ['الدفع والشحن جاهزين', 'الدفع عند الاستلام وInstaPay، وسعر شحن لكل محافظة.'],
   ['أوردر تجريبي قدامك', 'بنطلب من المتجر زي أي عميل، قبل ما تدفع الباقي.'],
   [`${OFFER.followUpDays} يوم متابعة`, 'أي مشكلة في التشغيل بعد التسليم بنحلها معاك.'],
+];
+const PROCESS = [
+  ['تبعت المحتوى', 'صور المنتجات والأسعار وبيانات الشحن. العد بيبدأ من هنا.'],
+  ['نصمم ونرفع', 'المتجر بهويتك، والمنتجات والدفع والشحن.'],
+  ['نجرب أوردر', 'من صفحة المنتج لحد التأكيد، على الموبايل.'],
+  ['تستلم وتبيع', 'بيانات الدخول كلها معاك، ومتابعة بعد التسليم.'],
 ];
 export const HOME_FAQ = [
   ['المتجر هيبقى باسمي؟', 'أيوه. الدومين والاستضافة ولوحة التحكم باسمك. ولو اخترت Shopify أو سلة أو زد، الحساب بيتفتح باسمك إنت.'],
@@ -28,28 +31,20 @@ export const HOME_FAQ = [
 ];
 
 export function HomePage({ path }) {
-  // The store the visitor makes in the hero follows them down the page and into the form.
-  const [brand, setBrand] = useState({ name: '', type: 'fashion', color: 0 });
+  // The shop the visitor opens at the top follows them down the page and into the form.
+  const [brand, setBrand] = useState({ name: '', color: 0 });
   const onBrand = useCallback((next) => setBrand((b) => ({ ...b, ...next })), []);
   const name = brand.name.trim();
-  const own = projects.filter((p) => p.ownWork);
   return (
     <Layout path={path}>
-      <StoreBuilder brand={brand} onBrand={onBrand} intro={<>
-        <h1>شوف متجرك قبل ما نبنيه</h1>
-        <p className="lede">CartMakers بتصمم وتبني متاجر ومواقع في مصر على WordPress وShopify وسلة وزد. من {PRICE} جنيه، وبتستلم بعد أوردر تجريبي قدامك.</p>
-      </>} />
+      <Street brand={brand} onBrand={onBrand} title="المحل ده مستني اسمك" lede={`CartMakers بتبني متاجر ومواقع في مصر على WordPress وShopify وسلة وزد. من ${PRICE} جنيه.`} />
 
-      <section className="band work-band" id="work">
+      <section className="band" id="work">
         <div className="wrap">
-          <div className="split-head"><h2>مواقع نفذناها، كل واحد بشخصيته</h2><a className="text-link" href="/portfolio">كل الأعمال <ArrowLeft size={18} aria-hidden="true" /></a></div>
-          <div className="work-grid">{own.map((p) => <WorkCard key={p.slug} project={p} />)}</div>
-          <div className="split-head sub"><h3>وجرّب نماذج شغالة بإيدك</h3><p>افتحها من موبايلك، وضيف للسلة، واطلب. دي نماذج عرض من تصميمنا، مش متاجر عملاء.</p></div>
+          <div className="split-head"><h2>جرّب محلات شغالة بإيدك</h2><p>افتحها من موبايلك، وضيف للسلة، واطلب. دي نماذج عرض من تصميمنا، مش متاجر عملاء.</p></div>
           <DemoRow keys={['fashion', 'shoes', 'dental', 'travel']} />
         </div>
       </section>
-
-      <Platforms />
 
       <section className="offer" id="offer">
         <div className="wrap offer-grid">
@@ -70,7 +65,12 @@ export function HomePage({ path }) {
         </div>
       </section>
 
-      <OrderJourney brand={brand} />
+      <section className="band ink" id="process">
+        <div className="wrap">
+          <h2>من صور المنتجات لأول أوردر</h2>
+          <ol className="process">{PROCESS.map(([head, body]) => <li key={head}><h3>{head}</h3><p>{body}</p></li>)}</ol>
+        </div>
+      </section>
 
       <section className="band quote" id="testimonials">
         <figure className="wrap">
@@ -83,8 +83,8 @@ export function HomePage({ path }) {
 
       <section className="contact-band" id="contact">
         <div className="wrap contact-grid">
-          <div><h2>{name ? `خلينا نبني ${name} بجد` : 'سيب رقمك، والباقي علينا'}</h2><p>هنكلمك من السبت للخميس، نفهم مشروعك، ونقولك المنصة المناسبة والسعر والميعاد.</p></div>
-          <LeadForm path={path} preview={name ? `جرب المعاينة: ${name}، ${TYPES[brand.type].label}، لون ${COLORS[brand.color][0]}` : ''} />
+          <div><h2>{name ? `خلينا نفتح ${name} بجد` : 'سيب رقمك، والباقي علينا'}</h2><p>هنكلمك من السبت للخميس، نفهم مشروعك، ونقولك المنصة المناسبة والسعر والميعاد.</p></div>
+          <LeadForm path={path} preview={name ? `فتح محل على الموقع باسم: ${name}، لون ${SIGN_COLORS[brand.color][0]}` : ''} />
         </div>
       </section>
     </Layout>

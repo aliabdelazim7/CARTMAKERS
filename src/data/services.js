@@ -5,7 +5,7 @@ const PRICE_ON_SCOPE = 'السعر بيتحدد على عدد المنتجات �
 
 const PLATFORM_AND_CORE = [
   {
-    slug: 'ecommerce', path: '/services/ecommerce', nav: 'المتاجر الإلكترونية', category: 'stores', demos: ['fashion', 'shoes'], templates: 'ecommerce',
+    slug: 'ecommerce', path: '/services/ecommerce', shop: 'ecommerce', nav: 'المتاجر الإلكترونية', category: 'stores', demos: ['fashion', 'shoes'], templates: 'ecommerce',
     metaTitle: 'تصميم متجر إلكتروني في مصر | CartMakers',
     metaDescription: 'تصميم متجر إلكتروني في مصر على WooCommerce أو Shopify أو سلة أو زد: منتجاتك مرفوعة، الدفع والشحن جاهزين، وأوردر تجريبي قبل التسليم.',
     title: 'تصميم متجر إلكتروني في مصر بيستقبل أوردرات من أول يوم',
@@ -33,7 +33,7 @@ const PLATFORM_AND_CORE = [
     qumra: true,
   },
   {
-    slug: 'wordpress', path: '/services/wordpress', nav: 'WordPress وWooCommerce', platform: 'wordpress', category: 'stores',
+    slug: 'wordpress', path: '/services/wordpress', shop: 'wordpress', nav: 'WordPress وWooCommerce', platform: 'wordpress', category: 'stores',
     metaTitle: 'تطوير مواقع ومتاجر WordPress في مصر | CartMakers',
     metaDescription: 'موقع WordPress أو متجر WooCommerce تملكه بالكامل وتعدله بنفسك: تصميم بهويتك، سرعة على الموبايل، حماية ونسخ احتياطي، وتدريب بالفيديو.',
     title: 'موقع WordPress تملكه، وتعدله بنفسك من غير مبرمج',
@@ -60,7 +60,7 @@ const PLATFORM_AND_CORE = [
     ],
   },
   {
-    slug: 'shopify', path: '/services/shopify', nav: 'متاجر Shopify', platform: 'shopify',
+    slug: 'shopify', path: '/services/shopify', shop: 'shopify', nav: 'متاجر Shopify', platform: 'shopify',
     metaTitle: 'تصميم متجر شوبيفاي Shopify في مصر | CartMakers',
     metaDescription: 'تصميم متجر Shopify في مصر: ثيم بهوية البراند، رفع المنتجات، ربط Paymob والدفع عند الاستلام والشحن، وتدريب على إدارة المتجر.',
     title: 'متجر Shopify شكله براند، مش قالب شفته قبل كده',
@@ -88,7 +88,7 @@ const PLATFORM_AND_CORE = [
     ],
   },
   {
-    slug: 'salla', path: '/services/salla', nav: 'متاجر سلة', platform: 'salla',
+    slug: 'salla', path: '/services/salla', shop: 'salla', nav: 'متاجر سلة', platform: 'salla',
     metaTitle: 'تصميم متجر سلة احترافي للسوق السعودي | CartMakers',
     metaDescription: 'تصميم وتجهيز متجر سلة للسوق السعودي: واجهة بهوية البراند، رفع المنتجات والتصنيفات، إعداد الدفع والشحن، وتدريب على إدارة الطلبات.',
     title: 'متجر سلة يخلي العميل السعودي يثق ويشتري',
@@ -116,7 +116,7 @@ const PLATFORM_AND_CORE = [
     ],
   },
   {
-    slug: 'zid', path: '/services/zid', nav: 'متاجر زد', platform: 'zid',
+    slug: 'zid', path: '/services/zid', shop: 'zid', nav: 'متاجر زد', platform: 'zid',
     metaTitle: 'تصميم متجر زد احترافي للسوق السعودي | CartMakers',
     metaDescription: 'تصميم وتجهيز متجر على منصة زد: واجهة بهوية البراند، منتجات وتصنيفات، إعداد الشحن والدفع، وتدريب الفريق على إدارة الطلبات.',
     title: 'متجر زد مجهز لتاجر بيكبر في السعودية',
@@ -144,7 +144,7 @@ const PLATFORM_AND_CORE = [
     ],
   },
   {
-    slug: 'website', path: '/services/website', nav: 'مواقع الشركات', category: 'sites',
+    slug: 'website', path: '/services/website', shop: 'website', nav: 'مواقع الشركات', category: 'sites',
     metaTitle: 'تصميم مواقع شركات في مصر بأسعار معلنة | CartMakers',
     metaDescription: 'تصميم موقع شركة يشرح خدماتك ويستقبل طلبات العملاء على واتساب: 5 صفحات أو أكتر، دومين واستضافة أول سنة، وأسعار معلنة من 5,000 جنيه.',
     title: 'موقع لشركتك يجاوب على العميل قبل ما يتصل',
@@ -171,7 +171,7 @@ const PLATFORM_AND_CORE = [
     ],
   },
   {
-    slug: 'checkout', path: '/services/checkout', nav: 'مراجعة المتجر والـCheckout',
+    slug: 'checkout', path: '/services/checkout', shop: 'checkout', nav: 'مراجعة المتجر والـCheckout',
     metaTitle: 'تحسين صفحة الدفع Checkout وزيادة الطلبات | CartMakers',
     metaDescription: 'زوار كتير وأوردرات قليلة؟ بنراجع متجرك من صفحة المنتج لحد تأكيد الطلب، ونحدد فين العميل بيقف، ونصلحه بالترتيب.',
     title: 'زوار كتير وأوردرات قليلة؟ نعرف العميل بيقف فين ونصلحه',
@@ -199,7 +199,7 @@ const PLATFORM_AND_CORE = [
     ],
   },
   {
-    slug: 'tracking', path: '/services/tracking', nav: 'التتبع والتحليلات',
+    slug: 'tracking', path: '/services/tracking', shop: 'tracking', nav: 'التتبع والتحليلات',
     metaTitle: 'ربط Meta Pixel وGA4 لمتجرك في مصر | CartMakers',
     metaDescription: 'ربط Meta Pixel وGA4 وGoogle Tag Manager لمتجرك: تعرف كل أوردر جه من أنهي إعلان، ونختبر أحداث الشراء قبل ما نسلمك.',
     title: 'اعرف كل أوردر جه من أنهي إعلان',
@@ -232,8 +232,10 @@ const NICHE_NAV = { clinics: 'مواقع العيادات', 'real-estate': 'مو
 const NICHE_CATEGORY = { clinics: 'clinics', 'real-estate': 'sites', courses: 'academies', tourism: 'travel' };
 const NICHE_DEMOS = { clinics: ['dental', 'derma', 'lab'], tourism: ['travel'] };
 
+const NICHE_SHOP = { clinics: 'clinics', 'real-estate': 'realestate', courses: 'academies', tourism: 'travel' };
+
 const INDUSTRY = Object.values(NICHES).map((n) => ({
-  slug: n.slug, path: n.path, nav: NICHE_NAV[n.slug], industry: true, category: NICHE_CATEGORY[n.slug],
+  slug: n.slug, path: n.path, nav: NICHE_NAV[n.slug], shop: NICHE_SHOP[n.slug], industry: true, category: NICHE_CATEGORY[n.slug],
   metaTitle: n.seoTitle, metaDescription: n.description, title: n.title, lede: n.description,
   problemTitle: n.problemTitle, problem: n.problem, painPoints: n.painPoints,
   outcomesTitle: n.buildTitle, outcomes: n.features.map((f) => [f]),

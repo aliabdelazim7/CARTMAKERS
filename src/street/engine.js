@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { POSTERS } from './posters.js';
 
 // A shopping street at night. Shops stand every STEP metres along -x; the camera walks past them.
 const STEP = 8;
@@ -161,13 +162,11 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
     g.fillStyle = '#23282e'; g.fillRect(w / 2 - 55, h - 60, 110, 30);
   });
   const spillMap = canvasTexture(8, 256, (g) => { const s = g.createLinearGradient(0, 0, 0, 256); s.addColorStop(0, '#fff'); s.addColorStop(1, '#fff0'); g.fillStyle = s; g.fillRect(0, 0, 8, 256); });
-  const goods = {};
-  const good = (n) => (goods[n] ||= picture(`f${n}`));
-  const card = (n, x, y, z, turn, parent) => {
+  const card = (poster, x, y, z, turn, parent) => {
     const p = new THREE.Group();
     p.position.set(x, y, z); p.rotation.y = turn; parent.add(p);
     put(box(1.18, 1.58, 0.05), basic({ color: '#fff' }), 0, 0, -0.03, p);
-    put(plane(1.1, 1.47), basic({ map: good(n), toneMapped: false }), 0, 0, 0.01, p);
+    put(plane(1.1, 1.47), basic({ map: canvasTexture(440, 588, poster), toneMapped: false }), 0, 0, 0.01, p);
   };
   // The visitor's shop is a real room, lit by real lights, because the camera goes in.
   const visitorRoom = (g) => {
@@ -186,8 +185,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
       put(box(0.85, 0.5, 1.5), lambert({ color: '#e9dcc4' }), x, 0.27, -4.6, g);
       ['#1b2333', '#c9543f', '#c7f36b', '#f4b8cd'].forEach((c, k) => put(box(0.5 - (k % 2) * 0.1, 0.13, 0.32), lambert({ color: c }), x + (k % 2 ? 0.05 : -0.04), 0.6 + (k > 1 ? 0.13 : 0), -5 + (k % 2) * 0.75, g));
     }
-    [1, 2, 3, 4].forEach((n, i) => card(n, -2.45, 1.65, -1.5 - i * 1.75, Math.PI / 2, g));
-    [6, 7, 8, 9].forEach((n, i) => card(n, 2.45, 1.65, -1.5 - i * 1.75, -Math.PI / 2, g));
+    POSTERS.forEach((poster, i) => { const left = i < 4; card(poster, left ? -2.45 : 2.45, 1.65, -1.5 - (i % 4) * 1.75, left ? Math.PI / 2 : -Math.PI / 2, g); });
     put(box(2.6, 0.95, 0.7), dark, 0, 0.475, -7.4, g); put(box(2.7, 0.06, 0.8), lambert({ color: '#c89b66' }), 0, 0.97, -7.4, g);
   };
   // The other rooms are only seen from the pavement: painted light, no real lamps.
