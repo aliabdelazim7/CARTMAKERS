@@ -92,6 +92,9 @@ main:focus{outline:0}
 .stop fieldset{display:flex;align-items:center;gap:12px}
 .stop legend{float:inline-start}
 .stop .actions{margin:0;justify-content:center}
+.stop-text{transform:translateY(calc(var(--lift,0px)*-1))}
+.stop-text.lifted{background:none}
+.lifted h1,.lifted .before>p{visibility:hidden}
 .street-nav{position:absolute;top:16px;inset-inline:0;z-index:2;display:flex;justify-content:center;gap:4px;padding-inline:12px}
 .street-nav button{min-height:44px;padding:6px 18px;border:0;border-radius:24px;background:#070a14b3;color:#fff;font-size:16px;font-weight:600}
 .street-nav button[aria-current]{background:#fff;color:var(--ink)}
@@ -363,5 +366,15 @@ main:focus{outline:0}
   .actions .btn{flex:1 1 auto}
   .wa-float{width:58px;height:58px;padding:0;justify-content:center;border-radius:50%}
   .wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* A phone held sideways: only what is needed to open the shop */
+@media(max-height:500px) and (orientation:landscape){
+  .street-stage{min-height:0}
+  .stop-text{gap:6px;padding:30px 20px 14px}
+  .stop h1,.stop h2{font-size:26px}
+  .stop .before>p,.street-down{display:none}
+  .stop p{font-size:16px;line-height:1.5}
+  .street-nav{top:8px}
+  .stop form .btn,.stop form input{height:46px;min-height:46px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

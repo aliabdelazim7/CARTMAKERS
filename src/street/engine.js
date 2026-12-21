@@ -73,7 +73,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   const loads = [];
   const picture = (name) => {
     let t;
-    loads.push(new Promise((done) => { t = loader.load(`${assets}${name}.webp`, done, undefined, done); }));
+    loads.push(new Promise((done) => { t = loader.load(`${assets}${name}.webp`, () => { if (!still) renderer.initTexture(t); done(); }, undefined, done); }));
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     return t;
   };
@@ -85,12 +85,12 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
 
   // Everything that never moves is collected here and drawn as one mesh.
   const solid = [];
-  const block = (w, h, d, x, y, z, color) => {
-    const g = box(w, h, d).translate(x, y, z), c = new THREE.Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3);
+  const tint = (g, color) => {
+    const c = new THREE.Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3);
-    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
-    solid.push(g);
+    return g.setAttribute('color', new THREE.BufferAttribute(a, 3));
   };
+  const block = (w, h, d, x, y, z, color) => solid.push(tint(box(w, h, d).translate(x, y, z), color));
 
   scene.add(new THREE.HemisphereLight('#7f9ae0', '#2a2c3a', 1.5));
   const moon = new THREE.DirectionalLight('#9db6f2', 0.95);
@@ -190,17 +190,19 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   };
   // The other rooms are only seen from the pavement: painted light, no real lamps.
   const paintedRoom = (g, color, neon) => {
+    const parts = [], piece = (geometry, c, x, y, z, turn = 0) => parts.push(tint(geometry.rotateX(turn).translate(x, y, z), c));
     const base = new THREE.Color(color), shade = (k) => `#${base.clone().lerp(new THREE.Color(k > 0 ? '#fff4dc' : '#05070c'), Math.abs(k)).getHexString()}`, D = 3.4;
     const wall = basic({ map: canvasTexture(64, 256, (c, w, h) => { const s = c.createLinearGradient(0, 0, 0, h); s.addColorStop(0, shade(0.55)); s.addColorStop(0.45, shade(0.12)); s.addColorStop(1, shade(-0.3)); c.fillStyle = s; c.fillRect(0, 0, w, h); }), side: THREE.DoubleSide });
     put(plane(5.1, 3.15), wall, 0, 1.575, -D, g);
     put(plane(D, 3.15), wall, -2.55, 1.575, -D / 2, g).rotation.y = Math.PI / 2; put(plane(D, 3.15), wall, 2.55, 1.575, -D / 2, g).rotation.y = -Math.PI / 2;
-    put(plane(5.1, D), basic({ color: shade(-0.1) }), 0, 0.02, -D / 2, g).rotation.x = -Math.PI / 2; put(plane(5.1, D), basic({ color: shade(0.7) }), 0, 3.15, -D / 2, g).rotation.x = Math.PI / 2;
+    piece(plane(5.1, D), shade(-0.1), 0, 0.02, -D / 2, -Math.PI / 2); piece(plane(5.1, D), shade(0.7), 0, 3.15, -D / 2, Math.PI / 2);
     for (const y of [1.0, 2.05]) {
-      put(box(4.5, 0.07, 0.42), basic({ color: shade(0.5) }), 0, y, -D + 0.24, g);
-      for (let i = 0; i < 7; i++) { const w = 0.3 + rnd() * 0.22, h = 0.28 + rnd() * 0.4; put(box(w, h, 0.28), basic({ color: [neon, '#fff4dc', shade(0.35), '#101828'][Math.floor(rnd() * 4)] }), -1.95 + i * 0.65, y + 0.04 + h / 2, -D + 0.26, g); }
+      piece(box(4.5, 0.07, 0.42), shade(0.5), 0, y, -D + 0.24);
+      for (let i = 0; i < 7; i++) { const w = 0.3 + rnd() * 0.22, h = 0.28 + rnd() * 0.4; piece(box(w, h, 0.28), [neon, '#fff4dc', shade(0.35), '#101828'][Math.floor(rnd() * 4)], -1.95 + i * 0.65, y + 0.04 + h / 2, -D + 0.26); }
     }
-    put(box(2.3, 0.9, 0.6), basic({ color: '#101828' }), 0, 0.45, -1.5, g); put(box(2.4, 0.06, 0.7), basic({ color: neon }), 0, 0.93, -1.5, g);
-    for (const x of [-1.4, 0, 1.4]) { put(new THREE.SphereGeometry(0.12, 16, 12), basic({ color: '#fff3d9' }), x, 2.72, -1.5, g); glow('#ffdca6', 1.2, x, 2.72, -1.5, g); }
+    piece(box(2.3, 0.9, 0.6), '#101828', 0, 0.45, -1.5); piece(box(2.4, 0.06, 0.7), neon, 0, 0.93, -1.5);
+    for (const x of [-1.4, 0, 1.4]) { piece(new THREE.SphereGeometry(0.12, 16, 12), '#fff3d9', x, 2.72, -1.5); glow('#ffdca6', 1.2, x, 2.72, -1.5, g); }
+    put(mergeGeometries(parts), basic({ vertexColors: true }), 0, 0, 0, g);
   };
   const units = shops.map((shop, i) => {
     const g = new THREE.Group(), x = -STEP * i;
@@ -235,7 +237,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   roomLight.position.set(0, 2.5, -4);
   scene.add(shopLight, roomLight, neonLight);
 
-  const mirror = small ? 512 : 768;
+  const mirror = small ? 384 : 768;
   const road = new Reflector(plane(length, 24), { textureWidth: mirror, textureHeight: mirror, shader: WET, multisample: 0 });
   road.rotation.x = -Math.PI / 2; road.position.set(middle, 0, 13.2); scene.add(road);
 
@@ -244,12 +246,14 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   const rainShape = new THREE.BufferGeometry();
   rainShape.setAttribute('position', new THREE.BufferAttribute(rainAt, 3));
   const rain = new THREE.LineSegments(rainShape, new THREE.LineBasicMaterial({ color: '#a9c2ee', transparent: true, opacity: 0.22 }));
-  rain.frustumCulled = false; scene.add(rain);
+  rain.frustumCulled = false; rain.layers.set(1); camera.layers.enable(1); scene.add(rain); // layer 1 is left out of the reflection
 
   /* State */
   const mine = units[0];
-  let place = 0, walked = 0, opened = false, enter = 0, pointer = 0, clock = 0, tall = false, running = false, frame = 0, before = 0;
-  let quality = small ? 1.5 : 1.75, slowFrames = 0, frames = 0;
+  let place = 0, walked = 0, speed = 0, opened = false, enter = 0, pointer = 0, clock = 0, tall = false, running = false, frame = 0, before = 0;
+  // Sharpness steps down until frames keep up; the reflection shrinks with it.
+  const LEVELS = small ? [[1.5, 384], [1.2, 320], [1, 256], [0.75, 192]] : [[1.75, 768], [1.35, 512], [1, 384], [0.75, 256]];
+  let level = 0, slowFrames = 0, verySlow = 0, frames = 0;
 
   function dress(u) {
     u.on.material.opacity = u.neon * (0.96 + Math.sin(clock * 40 + u.x) * 0.02); u.off.material.opacity = 1 - u.neon * 0.8;
@@ -261,7 +265,11 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   function draw(dt) {
     clock += dt;
     road.material.uniforms.time.value = clock;
-    walked = reducedMotion || still ? place : walked + (place - walked) * (1 - Math.exp(-dt * 5));
+    if (reducedMotion || still) walked = place;
+    else { // A critically damped spring: the camera speeds up and slows down, never jumps, however the wheel jumps.
+      const w = 8, gap = walked - place, push = (speed + w * gap) * dt, fade = Math.exp(-w * dt);
+      walked = place + (gap + push) * fade; speed = (speed - w * push) * fade;
+    }
     // Outside the visitor's shop as soon as they start walking.
     const wantIn = opened && place < 0.12;
     if (opened) mine.t += dt;
@@ -283,7 +291,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
     const near = Math.max(0, 1 - Math.abs(close.x - x) / 5);
     neonLight.color.copy(close.color); neonLight.position.set(close.x, 3.8, 1.8); neonLight.intensity = close.neon * 13 * near;
     shopLight.position.set(close.x, 2.2, 1.4); shopLight.intensity = close.open * 20 * near;
-    roomLight.intensity = 0.5 + mine.open * 11; roomLight.visible = Math.abs(x) < 16;
+    roomLight.intensity = Math.abs(x) < 16 ? 0.5 + mine.open * 11 : 0; // never .visible: a change in the number of lights rebuilds every shader
     const nearest = [...posts].sort((a, b) => Math.abs(a - x) - Math.abs(b - x));
     lamps.forEach((l, i) => { l.visible = nearest[i] !== undefined; if (l.visible) l.position.set(nearest[i], 5.6, 2.8); });
     moon.position.x = x + 6; moon.target.position.x = x;
@@ -295,27 +303,28 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
       drops.forEach((d, i) => { d[1] -= d[3] * dt; if (d[1] < 0) d[1] = 11; const X = d[0] + x, Z = d[2] + 0.4; rainAt.set([X, d[1], Z, X + 0.02, d[1] + 0.34, Z], i * 6); });
       rainShape.attributes.position.needsUpdate = true;
     }
+    road.visible = camera.position.z > 1.2; // indoors the road is behind the camera, so its reflection is not drawn
     renderer.render(scene, camera);
   }
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     tall = w < h;
-    renderer.setPixelRatio(still ? 1 : Math.min(window.devicePixelRatio, quality));
+    renderer.setPixelRatio(still ? 1 : Math.min(window.devicePixelRatio, LEVELS[level][0], Math.sqrt(2.6e6 / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.fov = tall ? 52 : 45;
     camera.setViewOffset(w, h, 0, h * (tall ? 0.1 : 0.09), w, h);
     camera.updateProjectionMatrix();
   }
-  // Drops detail on slow devices; if that is not enough, the page switches to still pictures.
+  // Drops detail as soon as frames run late; if that is not enough, the page switches to still pictures.
   function measure(ms) {
     if (++frames < 20) return;
-    if (ms > 34) slowFrames++;
-    if (frames < 80) return;
-    if (slowFrames > 36) {
-      if (quality > 1) { quality = 1; road.getRenderTarget().setSize(384, 384); size(); } else { onSlow?.(); return; }
-    }
-    frames = 20; slowFrames = 0;
+    if (ms > 21) slowFrames++;
+    if (ms > 34) verySlow++;
+    if (frames < 65) return;
+    if (slowFrames > 18 && level < LEVELS.length - 1) { level++; road.getRenderTarget().setSize(LEVELS[level][1], LEVELS[level][1]); size(); }
+    else if (verySlow > 27) { onSlow?.(); return; }
+    frames = 10; slowFrames = verySlow = 0;
   }
   function loop(now) {
     if (!running) return;
@@ -326,13 +335,27 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   const observer = new ResizeObserver(() => { size(); if (!running) draw(0); });
   size();
   observer.observe(canvas);
+  // Shaders and pictures reach the graphics chip now, not the first time a shop comes into view.
+  if (!still) {
+    const maps = new Set();
+    scene.traverse((o) => { if (o.material?.map) maps.add(o.material.map); });
+    maps.forEach((t) => { if (t.image?.complete !== false && t.image) renderer.initTexture(t); });
+    await renderer.compileAsync(scene, camera);
+    draw(0);
+    const hidden = [], culled = [];
+    scene.traverse((o) => { if (!o.visible) hidden.push(o); if (o.frustumCulled) culled.push(o); o.visible = true; o.frustumCulled = false; });
+    renderer.render(scene, camera);
+    hidden.forEach((o) => { o.visible = false; }); culled.forEach((o) => { o.frustumCulled = true; });
+    draw(0);
+  }
 
   return {
     loaded: () => Promise.all(loads),
     step: draw,
     setPlace(p) { place = Math.max(0, Math.min(units.length - 1, p)); },
     setPointer(p) { pointer = p; },
-    setSign(text, color) {
+    setSign(text, color, lit = true) {
+      if (!lit) { const was = mine.off.material.map; mine.off.material.map = signTexture(text, color, false); was.dispose(); return; }
       const old = [mine.off.material.map, mine.on.material.map];
       mine.off.material.map = signTexture(text, color, false); mine.on.material.map = signTexture(text, color, true); mine.inner.material.map = mine.on.material.map;
       mine.halo.material.color.set(color); mine.color.set(color);
