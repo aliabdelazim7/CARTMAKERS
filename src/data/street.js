@@ -12,7 +12,7 @@ export const SHOPS = [
   MINE,
   ...projects.filter((p) => NEON[p.slug]).map((p) => ({ id: p.slug, sign: NEON[p.slug][0], color: NEON[p.slug][1], window: p.slug, title: p.title, text: p.tag, href: `/projects/${p.slug}`, action: 'ادخل المشروع', group: 'work' })),
   ...PLATFORMS.map((p) => ({ id: p.id, sign: p.name, color: PLATFORM_LOOK[p.id][0], room: PLATFORM_LOOK[p.id][1], title: `متاجر ${p.name}`, text: `الأنسب لـ: ${p.best}`, href: p.path, action: 'ادخل واعرف التفاصيل', group: 'platforms' })),
-  { id: 'offer', sign: `من ${OFFER.price.toLocaleString('en-US')} جنيه`, color: '#c7f36b', room: '#33420f', title: `متجرك يفتح في ${OFFER.delivery}`, text: `شامل الدومين والاستضافة أول سنة، وأول ${OFFER.products} منتج مرفوعين.`, href: '/contact?package=wc-5000', action: 'ابدأ بالعرض ده', group: 'offer' },
+  { id: 'offer', sign: `من ${OFFER.price.toLocaleString('en-US')} جنيه`, color: '#c7f36b', room: '#33420f', title: `متجرك يفتح في ${OFFER.delivery}`, text: `شامل الدومين والاستضافة أول سنة، وبنضيفلك أول ${OFFER.products} منتج، وتكمل بعدهم براحتك.`, href: '/contact?package=wc-5000', action: 'ابدأ بالعرض ده', group: 'offer' },
 ];
 
 export const SIGN_COLORS = [['ليموني', '#c7f36b'], ['مرجاني', '#ff7a5c'], ['أزرق', '#6fa8ff'], ['وردي', '#ff9cc8'], ['دهبي', '#ffd166']];

@@ -1,7 +1,7 @@
 // The store offer's terms. Every page reads them from here, so they cannot disagree.
 export const OFFER = {
   price: 5000,
-  products: 20,
+  products: 20, // How many we add for the client, not a limit on the store. Say so wherever it appears.
   delivery: '7 أيام عمل',
   followUpDays: 14,
 };
