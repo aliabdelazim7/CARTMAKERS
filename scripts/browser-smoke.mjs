@@ -13,6 +13,8 @@ const routes = [
   { path: '/portfolio/', canonical: '/portfolio' },
   { path: '/projects/velora/', canonical: '/projects/velora' },
 ];
+// The built file writes an apostrophe as &#39; and the browser writes it plain: same title.
+const decode = (text) => text.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const titleOf = (html) => html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
 
 // Started directly, not through npm, so that stopping it leaves no server behind.
@@ -62,7 +64,7 @@ try {
     const h1Count = [...html.matchAll(/<h1\b/g)].length;
     const schemaCount = [...html.matchAll(/<script id="cartmakers-schema"/g)].length;
     const expectedCanonical = `https://www.cart-makers.com${route.canonical}`;
-    if (!title || title !== builtTitle) failures.push(`${route.path}: title changed after loading (${builtTitle} -> ${title})`);
+    if (!title || decode(title) !== decode(builtTitle)) failures.push(`${route.path}: title changed after loading (${builtTitle} -> ${title})`);
     if (canonical !== expectedCanonical) failures.push(`${route.path}: canonical mismatch (${canonical})`);
     if (h1Count !== 1) failures.push(`${route.path}: expected 1 H1, found ${h1Count}`);
     if (schemaCount !== 1) failures.push(`${route.path}: expected 1 JSON-LD block, found ${schemaCount}`);
