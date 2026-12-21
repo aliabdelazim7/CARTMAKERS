@@ -5,3 +5,6 @@ export const OFFER = {
   delivery: '7 أيام عمل',
   followUpDays: 14,
 };
+
+// Hosting and domain together: in the package price for the first year, then this much a year, in Egyptian pounds.
+export const RENEWAL = (1200).toLocaleString('en-US');
