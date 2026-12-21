@@ -1,4 +1,4 @@
-import { OFFER } from './offer.js';
+import { OFFER, RENEWAL } from './offer.js';
 
 export const DETAILED_PACKAGES = [
   {
@@ -297,7 +297,7 @@ export const PACKAGE_IMPORTANT_NOTES = [
   'المحتوى والصور واللوجو يتم توفيرها من العميل، ما لم يتم الاتفاق على خدمة إضافية.',
   'أي صفحات أو وظائف خارج النطاق المحدد يتم تسعيرها بشكل منفصل.',
   'التراخيص المدفوعة والإضافات الخارجية لا تدخل ضمن السعر إلا إذا تم ذكرها صراحة في العرض.',
-  'الدومين والاستضافة مشمولان لأول سنة، والتجديد بعد ذلك يكون برسوم مستقلة.',
+  `الدومين والاستضافة مشمولان لأول سنة، والتجديد بعد ذلك ${RENEWAL} جنيه سنويًا.`,
   'خدمات الصيانة والتحديثات المستمرة بعد التسليم ليست ضمن الباقات إلا باتفاق منفصل.',
 ];
 
@@ -893,11 +893,13 @@ export const CLINIC_PACKAGES = [
   }),
 ];
 
+const HOSTING_NOTE = `السعر شامل الدومين والاستضافة أول سنة. من تاني سنة، تجديد الاتنين ${RENEWAL} جنيه في السنة.`;
+
 export const PACKAGE_CATEGORIES = [
-  { id: 'stores', label: 'متجر إلكتروني', list: ECOMMERCE_PACKAGES, note: 'باقات المتاجر دي على WooCommerce. متاجر Shopify وقُمرة وسلة وزد بتتسعر حسب المشروع.' },
-  { id: 'sites', label: 'موقع شركة', list: DETAILED_PACKAGES },
-  { id: 'clinics', label: 'موقع عيادة', list: CLINIC_PACKAGES },
-  { id: 'travel', label: 'موقع رحلات', list: TRAVEL_PACKAGES },
+  { id: 'stores', label: 'متجر إلكتروني', list: ECOMMERCE_PACKAGES, note: `${HOSTING_NOTE} باقات المتاجر دي على WooCommerce. متاجر Shopify وقُمرة وسلة وزد بتتسعر حسب المشروع.` },
+  { id: 'sites', label: 'موقع شركة', list: DETAILED_PACKAGES, note: HOSTING_NOTE },
+  { id: 'clinics', label: 'موقع عيادة', list: CLINIC_PACKAGES, note: HOSTING_NOTE },
+  { id: 'travel', label: 'موقع رحلات', list: TRAVEL_PACKAGES, note: HOSTING_NOTE },
   { id: 'academies', label: 'منصة كورسات', list: COURSE_PACKAGES, note: COURSE_PACKAGE_NOTE },
 ];
 export const ALL_PACKAGES = PACKAGE_CATEGORIES.flatMap((c) => c.list);
