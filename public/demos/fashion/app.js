@@ -3,6 +3,7 @@
 var S = window.STORE, PAGE = document.body.getAttribute('data-page');
 var CART_KEY = 'cm_cart_' + S.key, ORD_KEY = 'cm_orders_' + S.key;
 function money(n){ return (Number(n)||0).toLocaleString('en-US') + ' ج.م'; }
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function read(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?d:v }catch(e){ return d } }
 function write(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
 function cart(){ var a=read(CART_KEY,[]); return Array.isArray(a)?a:[] }
@@ -100,10 +101,10 @@ function renderCart(){
     var p=byId(l.id); if(!p) return '';
     return '<div class="citem"><img src="img/'+p.img+'" alt="'+p.name+'">'+
       '<div class="ci"><div class="cn">'+p.name+'</div>'+
-      '<div class="cm">المقاس: '+l.size+' · اللون: '+l.color+'</div>'+
+      '<div class="cm">المقاس: '+esc(l.size)+' · اللون: '+esc(l.color)+'</div>'+
       '<div class="cbot"><div class="cprice">'+money(p.price*l.qty)+'<small style="font-weight:400;color:var(--slate);font-size:10.5px"> · سعر تجريبي</small></div>'+
       '<div style="display:flex;align-items:center;gap:6px">'+
-        '<button class="rm" data-minus="'+i+'" type="button" style="color:var(--ink)">−</button><span style="font:600 12.5px sans-serif">'+l.qty+'</span>'+
+        '<button class="rm" data-minus="'+i+'" type="button" style="color:var(--ink)">−</button><span style="font:600 12.5px sans-serif">'+esc(l.qty)+'</span>'+
         '<button class="rm" data-plus="'+i+'" type="button" style="color:var(--ink)">+</button>'+
         '<button class="rm" data-rm="'+i+'" type="button">حذف</button></div></div></div></div>';
   }).join('');
@@ -138,11 +139,11 @@ function renderCart(){
     var all=orders(); all.push(o); saveOrders(all); saveCart([]);
     document.getElementById('ordNo').textContent=no;
     document.getElementById('ordSum').innerHTML=
-      items.map(function(it){ return '<div class="oline"><span>'+it.name+' ('+it.size+' · '+it.color+') × '+it.qty+'</span><b>'+money(it.price*it.qty)+'</b></div>' }).join('')+
+      items.map(function(it){ return '<div class="oline"><span>'+esc(it.name)+' ('+esc(it.size)+' · '+esc(it.color)+') × '+esc(it.qty)+'</span><b>'+money(it.price*it.qty)+'</b></div>' }).join('')+
       '<div class="oline"><span>الإجمالي</span><b>'+money(o.total)+'</b></div>'+
-      '<div class="oline"><span>الاسم</span><b>'+o.name+'</b></div>'+
-      '<div class="oline"><span>الموبايل</span><b dir="ltr">'+o.phone+'</b></div>'+
-      '<div class="oline"><span>العنوان</span><b>'+o.city+' — '+o.address+'</b></div>'+
+      '<div class="oline"><span>الاسم</span><b>'+esc(o.name)+'</b></div>'+
+      '<div class="oline"><span>الموبايل</span><b dir="ltr">'+esc(o.phone)+'</b></div>'+
+      '<div class="oline"><span>العنوان</span><b>'+esc(o.city)+' — '+esc(o.address)+'</b></div>'+
       '<div class="oline"><span>الحالة</span><b>طلب جديد</b></div>';
     document.getElementById('cWrap').style.display='none';
     document.getElementById('cDone').style.display='block';
@@ -165,14 +166,14 @@ function renderAdmin(){
   if(!rows.length){ box.innerHTML='<div class="empty2">مفيش طلبات '+(tab==='all'?'لسه':'في الحالة دي')+'.<br>اعمل طلب من المتجر وهتلاقيه هنا على طول.</div>'; return }
   var badge=function(s){ return '<span class="badge2 '+(s==='new'?'new':s==='confirmed'?'confirmed':'cancelled')+'">'+(s==='new'?'طلب جديد':s==='confirmed'?'مؤكد':'ملغي')+'</span>' };
   box.innerHTML=rows.map(function(o){
-    return '<div class="ocard"><div class="oh"><div><div class="onum">'+o.no+'</div>'+
-      '<div style="font-size:14px;font-weight:600;margin-top:4px">'+o.name+'</div>'+
-      '<div class="onum" style="font-size:12px;color:var(--slate)">'+o.phone+'</div></div>'+badge(o.status)+'</div>'+
-      '<div class="om">'+o.city+' — '+o.address+(o.notes?'<br>ملاحظات: '+o.notes:'')+'</div>'+
-      '<div class="oitems">'+o.items.map(function(it){ return it.name+' ('+it.size+' · '+it.color+') × '+it.qty+' — '+money(it.price*it.qty) }).join('<br>')+
+    return '<div class="ocard"><div class="oh"><div><div class="onum">'+esc(o.no)+'</div>'+
+      '<div style="font-size:14px;font-weight:600;margin-top:4px">'+esc(o.name)+'</div>'+
+      '<div class="onum" style="font-size:12px;color:var(--slate)">'+esc(o.phone)+'</div></div>'+badge(o.status)+'</div>'+
+      '<div class="om">'+esc(o.city)+' — '+esc(o.address)+(o.notes?'<br>ملاحظات: '+esc(o.notes):'')+'</div>'+
+      '<div class="oitems">'+o.items.map(function(it){ return esc(it.name)+' ('+esc(it.size)+' · '+esc(it.color)+') × '+esc(it.qty)+' — '+money(it.price*it.qty) }).join('<br>')+
       '<br><b>الإجمالي: '+money(o.total)+'</b></div>'+
-      '<div class="acts">'+(o.status!=='confirmed'?'<button class="ok" data-ok="'+o.no+'">تأكيد</button>':'')+
-      (o.status!=='cancelled'?'<button class="no" data-no="'+o.no+'">إلغاء</button>':'')+'</div></div>';
+      '<div class="acts">'+(o.status!=='confirmed'?'<button class="ok" data-ok="'+esc(o.no)+'">تأكيد</button>':'')+
+      (o.status!=='cancelled'?'<button class="no" data-no="'+esc(o.no)+'">إلغاء</button>':'')+'</div></div>';
   }).join('');
   [].forEach.call(box.querySelectorAll('[data-ok]'),function(b){ b.addEventListener('click',function(){
     var a=orders(); a.forEach(function(o){ if(o.no===b.getAttribute('data-ok')) o.status='confirmed' }); saveOrders(a); renderAdmin(); }) });
