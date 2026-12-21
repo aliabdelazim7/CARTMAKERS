@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpLeft } from 'lucide-react';
+import { projects } from '../data/projects.js';
 import { DEMOS } from '../data/services.js';
 
 export function WorkCard({ project, eager }) {
@@ -14,12 +15,16 @@ export function WorkCard({ project, eager }) {
 export function DemoRow({ keys }) {
   return (
     <div className="demos">
-      {keys.map((k) => DEMOS[k]).map((d) => (
-        <a className="demo" key={d.path} href={d.path}>
-          <img src={d.image} alt="" width="1400" height="875" loading="lazy" decoding="async" />
-          <span>{d.title}<small>جرّبه <ArrowLeft size={16} aria-hidden="true" /></small></span>
-        </a>
-      ))}
+      {keys.map((k) => DEMOS[k]).map((d) => {
+        const project = d.project && projects.find((p) => p.slug === d.project);
+        return (
+          <a className="demo" key={d.title} {...(project ? { href: `/projects/${project.slug}` } : { href: d.href, target: '_blank', rel: 'noopener noreferrer' })}>
+            <img src={project ? project.image : d.image} alt="" width="1000" height="625" loading="lazy" decoding="async" />
+            <span>{d.title}<small>{project ? 'شوف المشروع' : 'افتح القالب'} {project ? <ArrowLeft size={16} aria-hidden="true" /> : <ArrowUpLeft size={16} aria-hidden="true" />}</small></span>
+            <em>{project ? <>شغلنا: <bdi>{project.title}</bdi></> : 'قالب جاهز نقدر نبني عليه'}</em>
+          </a>
+        );
+      })}
     </div>
   );
 }

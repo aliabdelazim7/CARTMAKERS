@@ -5,7 +5,7 @@ const PRICE_ON_SCOPE = 'السعر بيتحدد على عدد المنتجات �
 
 const PLATFORM_AND_CORE = [
   {
-    slug: 'ecommerce', path: '/services/ecommerce', shop: 'ecommerce', nav: 'المتاجر الإلكترونية', category: 'stores', demos: ['fashion', 'shoes'], templates: 'ecommerce',
+    slug: 'ecommerce', path: '/services/ecommerce', shop: 'ecommerce', nav: 'المتاجر الإلكترونية', category: 'stores', demos: ['shoes', 'skincare'], templates: 'ecommerce',
     metaTitle: 'تصميم متجر إلكتروني في مصر | CartMakers',
     metaDescription: 'تصميم متجر إلكتروني في مصر على WooCommerce أو Shopify أو سلة أو زد: منتجاتك مرفوعة، الدفع والشحن جاهزين، وأوردر تجريبي قبل التسليم.',
     title: 'تصميم متجر إلكتروني في مصر بيستقبل أوردرات من أول يوم',
@@ -230,7 +230,7 @@ const PLATFORM_AND_CORE = [
 
 const NICHE_NAV = { clinics: 'مواقع العيادات', 'real-estate': 'مواقع العقارات', courses: 'منصات الكورسات', tourism: 'مواقع السياحة والرحلات' };
 const NICHE_CATEGORY = { clinics: 'clinics', 'real-estate': 'sites', courses: 'academies', tourism: 'travel' };
-const NICHE_DEMOS = { clinics: ['dental', 'derma', 'lab'], tourism: ['travel'] };
+const NICHE_DEMOS = { clinics: ['dental'], tourism: ['travel'] };
 
 const NICHE_SHOP = { clinics: 'clinics', 'real-estate': 'realestate', courses: 'academies', tourism: 'travel' };
 
@@ -253,11 +253,11 @@ export const SERVICE_GROUPS = [
   { title: 'عندك متجر شغال؟', items: pick('checkout', 'tracking') },
 ];
 
+// What a visitor can look at: our own client work (`project`), or a live Envato theme we can build on (`href`).
+// A theme is never presented as our work.
 export const DEMOS = {
-  fashion: { title: 'متجر أزياء', path: '/demos/fashion/', image: '/demos/fashion/img/hero-f.webp' },
-  shoes: { title: 'متجر أحذية', path: '/demos/shoes/', image: '/demos/shoes/img/hero-s.webp' },
-  dental: { title: 'عيادة أسنان', path: '/demos/dental/', image: '/demos/dental/img/d-hero.webp' },
-  derma: { title: 'عيادة جلدية', path: '/demos/derma/', image: '/demos/derma/img/s-hero4.webp' },
-  lab: { title: 'معمل تحاليل', path: '/demos/lab/', image: '/demos/lab/img/l-hero.webp' },
-  travel: { title: 'شركة رحلات', path: '/demos/travel/', image: '/demos/travel/img/hero.webp' },
+  shoes: { title: 'متجر أحذية', project: '9ten' },
+  skincare: { title: 'متجر عناية بالبشرة', project: 'opreva' },
+  dental: { title: 'عيادة أسنان', href: 'https://templates.sparklethings.com/dentra/template-kit/home/', image: '/previews/dental.webp' },
+  travel: { title: 'شركة رحلات', href: 'https://demo.deverust.com/sandtrail/template-kit/home/', image: '/previews/travel.webp' },
 };

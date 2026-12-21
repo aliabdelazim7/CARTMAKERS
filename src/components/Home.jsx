@@ -41,8 +41,8 @@ export function HomePage({ path }) {
 
       <section className="band" id="work">
         <div className="wrap">
-          <div className="split-head"><h2>جرّب محلات شغالة بإيدك</h2><p>افتحها من موبايلك، وضيف للسلة، واطلب. دي نماذج عرض من تصميمنا، مش متاجر عملاء.</p></div>
-          <DemoRow keys={['fashion', 'shoes', 'dental', 'travel']} />
+          <div className="split-head"><h2>محلك ممكن يبقى كده</h2><p>متاجر سلمناها لعملاء، وقوالب Envato نقدر نبني عليها موقعك بألوانك وكلامك.</p></div>
+          <DemoRow keys={['shoes', 'skincare', 'dental', 'travel']} />
         </div>
       </section>
 

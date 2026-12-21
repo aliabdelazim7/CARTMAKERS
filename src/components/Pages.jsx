@@ -35,7 +35,7 @@ function Qumra() {
 export function ServicePage({ service: s, path }) {
   const wa = s.whatsapp || `أهلًا CartMakers، محتاج تفاصيل عن: ${s.nav}`;
   const contactHref = s.platform ? `/contact?platform=${s.platform}` : '/contact';
-  const templates = s.demos?.length ? null : TEMPLATES[s.templates];
+  const templates = s.demos?.length > 1 ? null : TEMPLATES[s.templates];
   return (
     <Layout path={path} whatsapp={wa}>
       <PageHero title={s.title} lede={s.lede} shop={s.shop} crumb={['/services', 'كل الخدمات']}>
@@ -56,7 +56,7 @@ export function ServicePage({ service: s, path }) {
       </section>
       {s.demos?.length > 0 && (
         <section className="band"><div className="wrap">
-          <div className="split-head"><h2>جرّب نموذج شغال</h2><p>نماذج عرض من تصميمنا تقدر تفتحها وتستخدمها. الأسماء والأسعار فيها تجريبية.</p></div>
+          <div className="split-head"><h2>{s.demos.some((k) => DEMOS[k].project) ? 'متاجر سلمناها' : 'قالب تقدر تفتحه دلوقتي'}</h2><p>{s.demos.some((k) => DEMOS[k].project) ? 'شغل لعملاء حقيقيين. افتح المشروع وشوف اتبنى على أنهي فكرة.' : 'قالب من Envato، مش مشروع لعميل عندنا. نقدر نبني عليه موقعك بألوانك وكلامك وبالعربي.'}</p></div>
           <DemoRow keys={s.demos} />
         </div></section>
       )}
@@ -121,8 +121,8 @@ export function PortfolioPage({ path }) {
       <PageHero shop="portfolio" title="شغل نفذناه بنفسنا" lede="متاجر ومواقع لعملاء في مصر والخليج. افتح أي مشروع وشوف اتبنى على أنهي فكرة." />
       <section className="band work-band"><div className="wrap work-grid">{ownWork.map((p, i) => <WorkCard key={p.slug} project={p} eager={i < 2} />)}</div></section>
       <section className="band white"><div className="wrap">
-        <div className="split-head"><h2>نماذج شغالة، جرّبها بإيدك</h2><p>نماذج عرض من تصميمنا، مش مواقع عملاء. ضيف للسلة، واحجز ميعاد، وشوف التجربة كاملة.</p></div>
-        <DemoRow keys={Object.keys(DEMOS)} />
+        <div className="split-head"><h2>قوالب نقدر نبني عليها</h2><p>قوالب من Envato، مش مواقع عملاء. افتحها، ولو عجبك شكل نعمله بهويتك وبالعربي.</p></div>
+        <DemoRow keys={Object.keys(DEMOS).filter((k) => DEMOS[k].href)} />
       </div></section>
       <section className="band" id="qumra-stores"><div className="wrap">
         <div className="split-head"><h2>متاجر شغالة على منصة قُمرة</h2><p>إحنا شريك قُمرة. المتاجر دي أمثلة على المنصة، ومش من تنفيذنا.</p></div>
