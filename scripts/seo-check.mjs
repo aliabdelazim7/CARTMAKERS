@@ -5,9 +5,12 @@ const origin = 'https://www.cart-makers.com';
 const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const failures = [];
+const { redirects = [] } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+const redirected = new Set(redirects.filter(r => !r.has).map(r => r.source));
 
 for (const url of urls) {
   const pathname = new URL(url).pathname;
+  if (redirected.has(pathname)) failures.push(`${pathname}: in the sitemap, but vercel.json redirects it`);
   const file = pathname === '/' ? 'dist/index.html' : `dist${pathname}/index.html`;
   let html;
   try {

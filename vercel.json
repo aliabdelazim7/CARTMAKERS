@@ -134,17 +134,7 @@
       "permanent": true
     },
     {
-      "source": "/projects/ufuqar",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
       "source": "/projects/selim-marketing",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/black-horses",
       "destination": "/portfolio",
       "permanent": true
     },
@@ -159,17 +149,7 @@
       "permanent": true
     },
     {
-      "source": "/projects/opreva",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
       "source": "/projects/ms-uniforms",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/quran-academy",
       "destination": "/portfolio",
       "permanent": true
     },
