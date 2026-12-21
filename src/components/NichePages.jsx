@@ -33,7 +33,7 @@ export function NichePage({ slug, SiteHeader }) {
               <a className="button primary niche-wa" href={wa} target="_blank" rel="noopener noreferrer" onClick={onWa('hero')}>
                 <MessageCircle size={18} /> اعرف سعر مشروعك على واتساب
               </a>
-              <a className="text-link" href="/#contact" onClick={() => trackEvent('service_cta_clicked', { service: n.slug })}>
+              <a className="text-link" href="/contact" onClick={() => trackEvent('service_cta_clicked', { service: n.slug })}>
                 أو اطلب مكالمة <ArrowLeft size={17} />
               </a>
             </div>

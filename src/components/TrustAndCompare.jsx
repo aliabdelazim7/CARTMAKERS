@@ -294,7 +294,7 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
                       .join(' ')}
                   >
                     <a
-                      href="/#contact"
+                      href="/contact"
                       className={isSelected ? 'tc-compare-cta selected' : 'tc-compare-cta'}
                       onClick={(e) => handleSelect(e, pkg.id)}
                     >
@@ -362,7 +362,7 @@ export function PackageComparisonMatrix({ selectedSite, onSelectSite }) {
           </ul>
 
           <a
-            href="/#contact"
+            href="/contact"
             className={isMobileSelected ? 'tc-compare-cta selected' : 'tc-compare-cta'}
             onClick={(e) => handleSelect(e, activeMobilePkg.id)}
           >
