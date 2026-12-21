@@ -133,9 +133,10 @@ main:focus{outline:0}
 .work-shot{display:block;height:clamp(230px,29vw,400px)}
 .work-shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px 8px 0 0;box-shadow:0 20px 50px #0a0f1a59;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .single{grid-template-columns:1fr}
-.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
 .demo{color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}
-.demo img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:var(--r)}
+.demo img{width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:var(--r);box-shadow:0 0 0 1px #0f172a1a}
+.demo em{display:block;font-style:normal;font-weight:400;font-size:16px}
 .demo>span{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
 .demo small{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--olive)}
 @media(hover:hover){.work:hover .work-shot img{transform:translateY(-10px)}.demo:hover small{text-decoration:underline;text-underline-offset:6px}}
