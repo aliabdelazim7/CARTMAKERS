@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { SHOPS, SIGN_COLORS } from '../data/street.js';
 import { track } from '../lib/contact.js';
+import { Keepsake } from './Keepsake.jsx';
 
 const STOPS = [['mine', 'محلك'], ['work', 'شغلنا'], ['platforms', 'المنصات'], ['offer', 'العرض']].map(([group, label]) => [Math.max(0, SHOPS.findIndex((s) => s.group === group)), label]);
 const INTRO = { work: 'محل إحنا فتحناه', platforms: 'محل ممكن يبقى محلك', offer: 'وده أول محل ليك' };
@@ -13,7 +14,8 @@ export function Street({ brand, onBrand, title, lede }) {
   const [mode, setMode] = useState('waiting'); // waiting, live, or flat (pictures only)
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
-  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null);
+  const [keeping, setKeeping] = useState(false);
+  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {});
   const name = brand.name.trim();
   const color = SIGN_COLORS[brand.color][1];
 
@@ -31,7 +33,8 @@ export function Street({ brand, onBrand, title, lede }) {
       street.current?.setPlace(restful(p));
       setAt(Math.round(restful(p)));
     };
-    const run = () => street.current?.run(visible && !document.hidden);
+    const run = () => street.current?.run(visible && !document.hidden && !covered.current);
+    rerun.current = run;
     const pointer = (e) => { if (e.pointerType === 'mouse') street.current?.setPointer(e.clientX / window.innerWidth - 0.5); };
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
     import('../street/engine.js').then(({ createStreet }) => createStreet(canvas.current, { shops: SHOPS, reducedMotion, onSlow: flat })).then((s) => {
@@ -96,6 +99,8 @@ export function Street({ brand, onBrand, title, lede }) {
     return () => { clearTimeout(plain); clearTimeout(lit); };
   }, [mode, name, color, open]);
 
+  // The street stops while the visitor's picture and film are made over it.
+  const keep = (on) => { covered.current = on; rerun.current(); setKeeping(on); if (on) track('shop_kept'); };
   const goTo = (i) => {
     if (mode === 'flat') { root.current.querySelectorAll('.stop')[i].scrollIntoView(); return; }
     const box = root.current.getBoundingClientRect();
@@ -140,7 +145,7 @@ export function Street({ brand, onBrand, title, lede }) {
                 <fieldset><legend>لون اليافطة</legend>
                   <div className="swatches">{SIGN_COLORS.map(([label, value], i) => <label key={value} title={label}><input type="radio" name="sign-color" checked={brand.color === i} onChange={() => onBrand({ color: i })} /><span style={{ background: value }} /><span className="sr">{label}</span></label>)}</div>
                 </fieldset>
-                <div className="actions"><a className="btn btn-lime" href="#contact">ابنوهولي بجد</a><button type="button" className="btn btn-ghost" onClick={() => goTo(1)}>اتمشى في الشارع</button></div>
+                <div className="actions"><a className="btn btn-lime" href="#contact">ابنوهولي بجد</a><button type="button" className="btn btn-ghost" onClick={() => keep(true)}>خد محلك معاك</button><button type="button" className="after-walk" onClick={() => goTo(1)}>اتمشى في الشارع</button></div>
               </div>
             )}
           </div>
@@ -158,6 +163,7 @@ export function Street({ brand, onBrand, title, lede }) {
         ))}
         {at === 0 && !open && <button type="button" className="street-down" onClick={() => goTo(1)}>اتمشى في الشارع <ChevronDown size={18} aria-hidden="true" /></button>}
       </div>
+      {keeping && <Keepsake name={name} color={color} onClose={() => keep(false)} />}
     </section>
   );
 }

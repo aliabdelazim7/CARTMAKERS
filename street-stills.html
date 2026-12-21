@@ -2,6 +2,14 @@
 <script type="module">
 import { createStreet } from '/src/street/engine.js';
 import { STOREFRONTS, SHOPS } from '/src/data/street.js';
+// ?mine: the visitor's shop with a blank sign, for the picture and the film they take away (src/street/keepsake.js).
+if (new URLSearchParams(location.search).has('mine')) {
+  const street = await createStreet(document.getElementById('c'), { shops: [{ id: 'mine', sign: '', color: '#fff' }, { id: 'gap', sign: 'للإيجار', color: '#fff', shut: true }], still: true, reducedMotion: true });
+  await street.loaded();
+  window.showMine = (open) => { street.show(0, { neon: 0, open }); for (let n = 0; n < 8; n++) street.step(0.05); };
+  window.ready = true;
+  await new Promise(() => {});
+}
 const list = Object.entries({ ...Object.fromEntries(SHOPS.slice(1).map((s) => [s.id, s])), ...STOREFRONTS });
 // Two copies of a neutral neighbour on each side keep other pages' signs out of the picture.
 const shops = [{ id: 'gap0', sign: 'للإيجار', color: '#fff', shut: true }, ...list.flatMap(([id, s]) => [{ ...s, id }, { id: `${id}-gap`, sign: 'للإيجار', color: '#fff', shut: true }])];
