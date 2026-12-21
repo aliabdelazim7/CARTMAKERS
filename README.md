@@ -36,4 +36,12 @@ The site updates title, description, canonical, Open Graph, Twitter, and JSON-LD
 `/services/clinics` and `/services/real-estate` are driven by `src/data/niches.js` (copy) and `src/components/NichePages.jsx`. They use "نموذج مقترح" labels; do not add client names, results or prices that are not real.
 
 ## Contact endpoint
-`api/contact.php` computes package/add-on prices server-side from ids, rate-limits per IP (best effort, add a Vercel WAF rule too) and forwards the message to Telegram. Env vars: see `.env.example`.
+`api/contact.js` validates the lead, takes package names and prices from `src/data/packages.js` (the same catalogue the pages use), and sends it to Telegram with one retry. Env vars: see `.env.example`. Leads sent from a Vercel preview are labelled as tests.
+
+The built-in limit (5 requests per IP in 10 minutes) is kept per server instance, so it is best effort. The hard limit is a Vercel Firewall rate limiting rule on `/api/contact`.
+
+## Security policy
+`vercel.json` blocks inline scripts, except the Meta Pixel snippet in `index.html`, which is allowed by its hash. Editing that snippet changes the hash. Put JavaScript in a file or module; `npm run test:csp` fails on other inline scripts and `onclick`-style attributes. A new third-party script or analytics tool needs its domains added to the policy.
+
+## Checks
+`npm test` (contact endpoint), then `npm run build`, `npm run test:seo`, `npm run test:csp` and `npm run test:browser`. GitHub Actions runs them on every pull request.
