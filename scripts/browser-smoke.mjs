@@ -1,25 +1,19 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
+import { readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const baseUrl = 'http://127.0.0.1:4175';
 const chromium = process.env.CHROMIUM_PATH || '/usr/bin/chromium';
+// Every page in the built sitemap, plus two with a trailing slash.
+const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+const paths = [...sitemap.matchAll(/<loc>https:\/\/www\.cart-makers\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
 const routes = [
-  { path: '/', title: 'شركة تصميم مواقع في مصر | متاجر إلكترونية وعيادات | CartMakers', canonical: '/' },
-  { path: '/portfolio', title: 'نماذج مرجعية | CartMakers', canonical: '/portfolio' },
-  { path: '/portfolio/', title: 'نماذج مرجعية | CartMakers', canonical: '/portfolio' },
-  { path: '/about', title: 'عن CartMakers', canonical: '/about' },
-  { path: '/projects/velora', title: 'Velora Flowers', canonical: '/projects/velora' },
-  { path: '/projects/velora/', title: 'Velora Flowers', canonical: '/projects/velora' },
-  { path: '/services/ecommerce', title: 'تصميم متجر إلكتروني في مصر | CartMakers', canonical: '/services/ecommerce' },
-  { path: '/services/wordpress', title: 'WORDPRESS DEVELOPMENT', canonical: '/services/wordpress' },
-  { path: '/services/checkout', title: 'CHECKOUT', canonical: '/services/checkout' },
-  { path: '/services/tracking', title: 'TRACKING', canonical: '/services/tracking' },
-  { path: '/services/website', title: 'BUSINESS WEBSITE', canonical: '/services/website' },
-  { path: '/insights', title: 'CartMakers Insights', canonical: '/insights' },
-  { path: '/insights/checkout-audit', title: 'كيف تعرف', canonical: '/insights/checkout-audit' },
-  { path: '/insights/launch-checklist', title: '7 نقاط', canonical: '/insights/launch-checklist' },
-  { path: '/insights/why-visits-dont-convert', title: 'لماذا لا تتحول', canonical: '/insights/why-visits-dont-convert' },
+  ...paths.map((path) => ({ path, canonical: path })),
+  { path: '/portfolio/', canonical: '/portfolio' },
+  { path: '/projects/velora/', canonical: '/projects/velora' },
 ];
+const titleOf = (html) => html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
 
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4175'], {
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -40,32 +34,41 @@ async function waitForServer() {
   throw new Error(`Preview server did not start.\n${serverOutput}`);
 }
 
-function inspect(path) {
-  const result = spawnSync(chromium, [
+const run = promisify(execFile);
+async function inspect(path) {
+  const { stdout } = await run(chromium, [
     '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
     '--disable-dev-shm-usage', '--virtual-time-budget=1600', '--dump-dom', `${baseUrl}${path}`,
-  ], { encoding: 'utf8', maxBuffer: 12 * 1024 * 1024, timeout: 12000 });
-  if (result.error?.code === 'ETIMEDOUT') throw new Error(`${path}: Chromium timed out`);
-  if (result.status !== 0) throw new Error(`${path}: Chromium exited with ${result.status}\n${result.stderr}`);
-  return result.stdout;
+  ], { encoding: 'utf8', maxBuffer: 12 * 1024 * 1024, timeout: 20000 });
+  return stdout;
 }
 
 try {
   await waitForServer();
   const failures = [];
-  for (const route of routes) {
-    console.log(`Checking ${route.path}`);
-    const html = inspect(route.path);
-    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
+  if (!paths.length) failures.push('The sitemap lists no pages.');
+  const check = async (route) => {
+    let html;
+    try {
+      html = await inspect(route.path);
+    } catch (error) {
+      failures.push(`${route.path}: ${error.killed ? 'Chromium timed out' : error.message}`);
+      return;
+    }
+    const title = titleOf(html);
+    const builtTitle = titleOf(await (await fetch(`${baseUrl}${route.path}`)).text());
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || '';
     const h1Count = [...html.matchAll(/<h1\b/g)].length;
     const schemaCount = [...html.matchAll(/<script id="cartmakers-schema"/g)].length;
     const expectedCanonical = `https://www.cart-makers.com${route.canonical}`;
-    if (!title.includes(route.title)) failures.push(`${route.path}: title mismatch (${title})`);
+    if (!title || title !== builtTitle) failures.push(`${route.path}: title changed after loading (${builtTitle} -> ${title})`);
     if (canonical !== expectedCanonical) failures.push(`${route.path}: canonical mismatch (${canonical})`);
     if (h1Count !== 1) failures.push(`${route.path}: expected 1 H1, found ${h1Count}`);
     if (schemaCount !== 1) failures.push(`${route.path}: expected 1 JSON-LD block, found ${schemaCount}`);
-  }
+  };
+  // Three browsers at a time.
+  const queue = [...routes];
+  await Promise.all([1, 2, 3].map(async () => { while (queue.length) await check(queue.shift()); }));
   if (failures.length) {
     console.error(failures.join('\n'));
     process.exitCode = 1;

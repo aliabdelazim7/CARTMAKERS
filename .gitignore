@@ -7,3 +7,4 @@ dist/
 
 # Large generated archives (keep locally or in Releases / cloud storage, not git)
 *.zip
+dist-server/

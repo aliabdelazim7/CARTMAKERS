@@ -5,19 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test:seo": "node scripts/seo-check.mjs",
     "test:browser": "node scripts/browser-smoke.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.1.2",
-    "vite": "8.3.2",
+    "lucide-react": "1.52.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "lucide-react": "1.52.0"
+    "three": "0.188.0",
+    "vite": "8.3.2"
   },
-  "devDependencies": {},
   "engines": {
     "node": ">=22"
   }

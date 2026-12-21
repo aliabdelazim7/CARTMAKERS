@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const origin = 'https://www.cart-makers.com';
-const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const failures = [];
 

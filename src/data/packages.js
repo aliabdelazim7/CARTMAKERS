@@ -1,3 +1,5 @@
+import { OFFER } from './offer.js';
+
 export const DETAILED_PACKAGES = [
   {
     id: 'wp-5000',
@@ -311,10 +313,10 @@ export const ECOMMERCE_PACKAGES = [
     summary:
       'متجر WooCommerce على الموبايل أولًا: كتالوج وأقسام، Checkout قصير، دفع عند الاستلام وInstaPay، وشحن للمحافظات — بدل ما كل أوردر يبقى محادثة.',
     featured: false,
-    deliveryDays: '5–7 أيام عمل',
+    deliveryDays: OFFER.delivery,
     bestFor: 'مناسب لـ: البراندات الناشئة والمتاجر اللي بتبدأ بيع أونلاين بكتالوج مركّز',
     shortItems: [
-      'إعداد كتالوج المنتجات والأقسام (حتى 30 منتج)',
+      `إعداد كتالوج المنتجات والأقسام (أول ${OFFER.products} منتج)`,
       'صفحة إتمام طلب سريعة للموبايل (Mobile-First Checkout)',
       'تفعيل الدفع عند الاستلام (COD) + تعليمات InstaPay',
       'إعداد أسعار الشحن حسب المحافظات أو ربط Bosta الأساسي',
@@ -328,7 +330,7 @@ export const ECOMMERCE_PACKAGES = [
           'تصميم واجهة متجر متوافقة مع هوية البراند وألوانه.',
           'تصميم Mobile-First متجاوب وسريع التصفح على الموبايل والتابلت والكمبيوتر.',
           'إعداد صفحات المتجر الأساسية (الرئيسية، المتجر، سلة المشتريات، إتمام الطلب، تواصل معنا).',
-          'إعداد كتالوج المنتجات والتصنيفات وإضافة حتى 30 منتج مبدئيًا.',
+          `إعداد كتالوج المنتجات والتصنيفات وإضافة أول ${OFFER.products} منتج.`,
           'تنظيم صفحات المنتجات بالصور والوصف والأسعار بشكل واضح.',
         ],
       },
@@ -890,3 +892,14 @@ export const CLINIC_PACKAGES = [
     ],
   }),
 ];
+
+export const PACKAGE_CATEGORIES = [
+  { id: 'stores', label: 'متجر إلكتروني', list: ECOMMERCE_PACKAGES, note: 'باقات المتاجر دي على WooCommerce. متاجر Shopify وسلة وزد بتتسعر حسب المشروع.' },
+  { id: 'sites', label: 'موقع شركة', list: DETAILED_PACKAGES },
+  { id: 'clinics', label: 'موقع عيادة', list: CLINIC_PACKAGES },
+  { id: 'travel', label: 'موقع رحلات', list: TRAVEL_PACKAGES },
+  { id: 'academies', label: 'منصة كورسات', list: COURSE_PACKAGES, note: COURSE_PACKAGE_NOTE },
+];
+export const ALL_PACKAGES = PACKAGE_CATEGORIES.flatMap((c) => c.list);
+export const packageById = (id) => ALL_PACKAGES.find((p) => p.id === id);
+export const categoryOfPackage = (id) => PACKAGE_CATEGORIES.find((c) => c.list.some((p) => p.id === id));
