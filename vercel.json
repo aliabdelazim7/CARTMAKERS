@@ -129,46 +129,6 @@
       "permanent": true
     },
     {
-      "source": "/projects/islamisch-akademisch",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/selim-marketing",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/sandy-collection",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/la-maison-francaise",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/ms-uniforms",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/shopping-online-store",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/her-majesty-world",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
-      "source": "/projects/eg-moms-recipes",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
       "source": "/blog",
       "destination": "/insights",
       "permanent": true
