@@ -1,6 +1,6 @@
 // Niche landing pages. Copy rules: no client names, results, testimonials or prices that were not
 // provided by the owner. Anything illustrative is labelled "نموذج مقترح".
-import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES } from './packages.js';
+import { DETAILED_PACKAGES, ECOMMERCE_PACKAGES, HOSTING_NOTE } from './packages.js';
 
 // Lowest listed package price, read from the site's own package data (confirmed correct by the owner).
 export const MIN_PACKAGE_PRICE = Math.min(...[...DETAILED_PACKAGES, ...ECOMMERCE_PACKAGES].map(p => p.price));
@@ -147,7 +147,7 @@ export const NICHES = {
       ['02', 'نبني المنصة', 'هيكل الكورسات، بوابة الدفع، وحسابات الطلبة.'],
       ['03', 'نراجع ونسلّم', 'تجربة شراء وتعلّم كاملة على الموبايل، وبعدها نسلّمك المنصة.'],
     ],
-    pricing: `${FROM_COURSES}.${FROM_COURSES_TIERS} السعر النهائي بيتحدد حسب عدد الكورسات وبوابة الدفع وأي إضافات زي الشهادات أو الاشتراكات. استضافة الفيديو وترقيات التخزين منفصلة. مفيش دفع قبل ما نتفق على النطاق.`,
+    pricing: `${FROM_COURSES}.${FROM_COURSES_TIERS} السعر النهائي بيتحدد حسب عدد الكورسات وبوابة الدفع وأي إضافات زي الشهادات أو الاشتراكات. ${HOSTING_NOTE} مساحة تخزين فيديوهات الكورسات منفصلة: لو على حسابك إنت، زي Google Drive، بتجددها بنفسك. ولو إحنا اللي هنوفرها، بنتفق على سعرها وتجديدها قبل البدء. مفيش دفع قبل ما نتفق على النطاق.`,
     whatsappMsg: 'أهلًا، عندي كورسات أو محتوى تعليمي ومحتاج منصة كورسات أونلاين. ممكن تفاصيل الخطوات والسعر؟',
     faq: [
       ['Tutor LMS ولا LearnPress؟', 'الاتنين إضافات WordPress شائعة للكورسات. بنختار الأنسب حسب احتياجك: طريقة البيع، الكويزات، الشهادات، والميزانية.'],
