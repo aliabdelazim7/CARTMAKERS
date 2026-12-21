@@ -7,13 +7,13 @@ const STOPS = [['mine', 'محلك'], ['work', 'شغلنا'], ['platforms', 'ال
 const INTRO = { work: 'محل إحنا فتحناه', platforms: 'محل ممكن يبقى محلك', offer: 'وده أول محل ليك' };
 
 // The camera rests in front of each shop and moves between them.
-const restful = (p) => { const i = Math.floor(p), f = Math.min(1, Math.max(0, (p - i - 0.22) / 0.56)); return i + f * f * (3 - 2 * f); };
+const restful = (p) => { const i = Math.floor(p), f = Math.min(1, Math.max(0, (p - i - 0.12) / 0.76)); return i + f * f * (3 - 2 * f); };
 
 export function Street({ brand, onBrand, title, lede }) {
   const [mode, setMode] = useState('waiting'); // waiting, live, or flat (pictures only)
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
-  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false);
+  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null);
   const name = brand.name.trim();
   const color = SIGN_COLORS[brand.color][1];
 
@@ -25,6 +25,7 @@ export function Street({ brand, onBrand, title, lede }) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let gone = false, visible = true;
     const place = () => {
+      if (typing.current) return;
       const box = root.current.getBoundingClientRect(), stage = canvas.current.clientHeight;
       const p = Math.min(1, Math.max(0, -(box.top - 76) / Math.max(1, box.height - stage))) * (SHOPS.length - 1);
       street.current?.setPlace(restful(p));
@@ -48,12 +49,52 @@ export function Street({ brand, onBrand, title, lede }) {
     };
   }, []);
 
-  // Drawing neon is the slow part of typing, so it waits for a short pause.
+  // While the name is being typed the visitor stays at their own shop. Phones scroll the page to show the
+  // field above the keyboard, and that must not count as walking down the street.
+  useEffect(() => {
+    if (open || mode === 'flat') return undefined;
+    const input = field.current, text = input.closest('.stop-text'), view = window.visualViewport;
+    let timer = 0;
+    const lift = () => {
+      if (!typing.current) return;
+      const raised = parseFloat(text.style.getPropertyValue('--lift')) || 0;
+      const seen = view ? view.offsetTop + view.height : window.innerHeight;
+      const by = Math.max(0, input.form.getBoundingClientRect().bottom + raised + 12 - seen);
+      text.style.setProperty('--lift', `${by}px`);
+      text.classList.toggle('lifted', by > 0);
+    };
+    const start = () => { clearTimeout(timer); typing.current ??= { y: window.scrollY }; lift(); };
+    const release = () => {
+      typing.current = null;
+      text.style.removeProperty('--lift'); text.classList.remove('lifted');
+      window.dispatchEvent(new Event('scroll'));
+    };
+    // The keyboard closing moves the page as well, so it is put back until that settles.
+    const stopTyping = () => {
+      const back = () => window.scrollTo({ top: typing.current?.y ?? window.scrollY, behavior: 'instant' });
+      back(); clearTimeout(timer); timer = setTimeout(() => { back(); release(); }, 450);
+    };
+    // Unless they scroll on purpose: then the keyboard goes away and the street moves with them.
+    const walk = (e) => { if (!typing.current || (e.type === 'touchmove' && input.form.contains(e.target))) return; input.blur(); clearTimeout(timer); window.scrollTo({ top: typing.current.y, behavior: 'instant' }); release(); };
+    input.addEventListener('focus', start); input.addEventListener('blur', stopTyping);
+    window.addEventListener('wheel', walk, { passive: true }); window.addEventListener('touchmove', walk, { passive: true });
+    window.addEventListener('resize', lift); view?.addEventListener('resize', lift); view?.addEventListener('scroll', lift);
+    if (document.activeElement === input) start();
+    return () => {
+      input.removeEventListener('focus', start); input.removeEventListener('blur', stopTyping);
+      window.removeEventListener('wheel', walk); window.removeEventListener('touchmove', walk);
+      window.removeEventListener('resize', lift); view?.removeEventListener('resize', lift); view?.removeEventListener('scroll', lift);
+    };
+  }, [open, mode]);
+
+  // Drawing neon is the slow part of typing: the unlit sign follows the letters, the lit one waits for a pause.
   useEffect(() => {
     if (mode !== 'live' || (!name && !brand.color)) return undefined;
-    const timer = setTimeout(() => street.current?.setSign(name || SHOPS[0].sign, color), 60);
-    return () => clearTimeout(timer);
-  }, [mode, name, color]);
+    const text = name || SHOPS[0].sign;
+    if (open) { street.current?.setSign(text, color); return undefined; }
+    const plain = setTimeout(() => street.current?.setSign(text, color, false), 60), lit = setTimeout(() => street.current?.setSign(text, color), 400);
+    return () => { clearTimeout(plain); clearTimeout(lit); };
+  }, [mode, name, color, open]);
 
   const goTo = (i) => {
     if (mode === 'flat') { root.current.querySelectorAll('.stop')[i].scrollIntoView(); return; }
@@ -63,7 +104,8 @@ export function Street({ brand, onBrand, title, lede }) {
   const submit = (e) => {
     e.preventDefault();
     if (!name) { field.current.focus(); return; }
-    field.current.blur(); setOpen(true); opened.current = true; goTo(0); street.current?.open();
+    field.current.blur(); setOpen(true); opened.current = true; street.current?.open();
+    if (mode === 'flat' || !typing.current) goTo(0);
     import('../street/sound.js').then((m) => m.openingSound());
     track('shop_opened');
   };
