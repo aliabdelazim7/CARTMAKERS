@@ -24,10 +24,10 @@ const page = (path, title, description, extra = {}) => {
 export function allPages(homeFaq) {
   const own = projects.filter((p) => p.ownWork);
   return [
-    page('/', 'تصميم متاجر ومواقع في مصر: Shopify وسلة وWordPress | CartMakers', 'شركة تصميم متاجر إلكترونية ومواقع في مصر على WordPress وShopify وسلة وزد. أسعار معلنة من 5,000 جنيه، وأوردر تجريبي قبل التسليم.', {
+    page('/', 'تصميم متاجر ومواقع في مصر: Shopify وسلة وWordPress | CartMakers', 'شركة تصميم متاجر إلكترونية ومواقع في مصر على WordPress وShopify وقُمرة وسلة وزد. أسعار معلنة من 5,000 جنيه، وأوردر تجريبي قبل التسليم.', {
       schema: [{ '@context': 'https://schema.org', ...organizationNode() }, { '@context': 'https://schema.org', ...websiteNode() }, faqNode(`${ORIGIN}/`, homeFaq)],
     }),
-    page('/services', 'خدمات تصميم المتاجر والمواقع | CartMakers', 'كل خدمات CartMakers: متاجر WooCommerce وShopify وسلة وزد، مواقع شركات وعيادات وعقارات ورحلات، ومنصات كورسات.', { schemaType: 'CollectionPage' }),
+    page('/services', 'خدمات تصميم المتاجر والمواقع | CartMakers', 'كل خدمات CartMakers: متاجر WooCommerce وShopify وقُمرة وسلة وزد، مواقع شركات وعيادات وعقارات ورحلات، ومنصات كورسات.', { schemaType: 'CollectionPage' }),
     ...SERVICES.map((s) => {
       const url = `${ORIGIN}${s.path}`;
       const service = s.niche ? nicheSchema(s.niche) : [

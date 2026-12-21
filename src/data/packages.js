@@ -894,7 +894,7 @@ export const CLINIC_PACKAGES = [
 ];
 
 export const PACKAGE_CATEGORIES = [
-  { id: 'stores', label: 'متجر إلكتروني', list: ECOMMERCE_PACKAGES, note: 'باقات المتاجر دي على WooCommerce. متاجر Shopify وسلة وزد بتتسعر حسب المشروع.' },
+  { id: 'stores', label: 'متجر إلكتروني', list: ECOMMERCE_PACKAGES, note: 'باقات المتاجر دي على WooCommerce. متاجر Shopify وقُمرة وسلة وزد بتتسعر حسب المشروع.' },
   { id: 'sites', label: 'موقع شركة', list: DETAILED_PACKAGES },
   { id: 'clinics', label: 'موقع عيادة', list: CLINIC_PACKAGES },
   { id: 'travel', label: 'موقع رحلات', list: TRAVEL_PACKAGES },

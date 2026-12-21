@@ -14,8 +14,16 @@ import { PackagePicker } from './Packages.jsx';
 import { Platforms } from './Platforms.jsx';
 import { DemoRow, WorkCard } from './Work.jsx';
 
-const QUMRA_URL = 'https://qumra.cloud/';
 const ownWork = projects.filter((p) => p.ownWork);
+
+function QumraStores() {
+  return (
+      <section className="band" id="qumra-stores"><div className="wrap">
+        <div className="split-head"><h2>متاجر شغالة على منصة قُمرة</h2><p>إحنا شريك قُمرة. المتاجر دي أمثلة على المنصة، ومش من تنفيذنا.</p></div>
+        <ul className="store-links">{qumraStores.map((s) => <li key={s.slug}><a href={s.url} target="_blank" rel="noopener noreferrer"><img src={s.image} alt="" width="893" height="768" loading="lazy" /><strong>{s.title}</strong><span>{s.category}</span></a></li>)}</ul>
+      </div></section>
+  );
+}
 
 function Qumra() {
   return (
@@ -23,9 +31,9 @@ function Qumra() {
       <div className="wrap qumra">
         <img src="/assets/qumra-logo-color.webp" alt="قُمرة" width="246" height="100" loading="lazy" />
         <div>
-          <h2>وكمان شريك قُمرة</h2>
+          <h2>إحنا شريك قُمرة</h2>
           <p>منصة مصرية للمتاجر باشتراك شهري بالجنيه، ومن غير عمولة على المبيعات. بنصمم المتجر عليها ونشغله معاك، والاشتراك بتدفعه لقُمرة مباشرة.</p>
-          <a className="text-link" href={QUMRA_URL} target="_blank" rel="noopener noreferrer">اعرف قُمرة <ArrowLeft size={18} aria-hidden="true" /></a>
+          <a className="text-link" href="/services/qumra">متجرك على قُمرة <ArrowLeft size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
@@ -77,6 +85,7 @@ export function ServicePage({ service: s, path }) {
         </div></section>
       )}
       {s.qumra && <Qumra />}
+      {s.stores && <QumraStores />}
       <Faq items={s.faq} />
       <Closing whatsapp={wa} contactHref={contactHref} />
     </Layout>
@@ -106,9 +115,9 @@ export function PackagesPage({ path }) {
       <PageHero shop="packages" title="أسعار معلنة، ونطاق مكتوب قبل ما تدفع" lede="الأسعار بالجنيه المصري. اختار نوع مشروعك وقارن بين الباقات." />
       <section className="band"><div className="wrap"><PackagePicker details /></div></section>
       <section className="band white"><div className="wrap split-head">
-        <h2>عايز Shopify أو سلة أو زد؟</h2>
+        <h2>عايز Shopify أو قُمرة أو سلة أو زد؟</h2>
         <div><p>السعر بيتحدد على عدد المنتجات والربط المطلوب. احكيلنا وهنبعتلك رقم واحد مكتوب، واشتراك المنصة بتدفعه لها مباشرة.</p>
-          <div className="link-row"><a className="text-link" href="/services/shopify">متاجر Shopify</a><a className="text-link" href="/services/salla">متاجر سلة</a><a className="text-link" href="/services/zid">متاجر زد</a></div></div>
+          <div className="link-row"><a className="text-link" href="/services/shopify">متاجر Shopify</a><a className="text-link" href="/services/qumra">متاجر قُمرة</a><a className="text-link" href="/services/salla">متاجر سلة</a><a className="text-link" href="/services/zid">متاجر زد</a></div></div>
       </div></section>
       <Closing title="محتار بين باقتين؟" text="ابعتلنا بتبيع إيه وعندك كام منتج، وهنقولك الأوفر ليك." />
     </Layout>
@@ -124,10 +133,7 @@ export function PortfolioPage({ path }) {
         <div className="split-head"><h2>قوالب نقدر نبني عليها</h2><p>قوالب من Envato، مش مواقع عملاء. افتحها، ولو عجبك شكل نعمله بهويتك وبالعربي.</p></div>
         <DemoRow keys={Object.keys(DEMOS).filter((k) => DEMOS[k].href)} />
       </div></section>
-      <section className="band" id="qumra-stores"><div className="wrap">
-        <div className="split-head"><h2>متاجر شغالة على منصة قُمرة</h2><p>إحنا شريك قُمرة. المتاجر دي أمثلة على المنصة، ومش من تنفيذنا.</p></div>
-        <ul className="store-links">{qumraStores.map((s) => <li key={s.slug}><a href={s.url} target="_blank" rel="noopener noreferrer"><img src={s.image} alt="" width="893" height="768" loading="lazy" /><strong>{s.title}</strong><span>{s.category}</span></a></li>)}</ul>
-      </div></section>
+      <QumraStores />
       <Closing title="مشروعك الجاي هنا" />
     </Layout>
   );
