@@ -41,7 +41,7 @@ export function QumraBand() {
             <a className="button primary" href={QUMRA_URL} target="_blank" rel="noreferrer">
               اعرف قُمرة <ArrowLeft size={18} />
             </a>
-            <a className="under-link" href="/#contact">
+            <a className="under-link" href="/contact">
               كلّمنا نقولك الأنسب لمشروعك <ArrowLeft size={16} />
             </a>
           </div>
