@@ -1,5 +1,7 @@
 import { OFFER, RENEWAL } from './offer.js';
 
+export const HOSTING_NOTE = `السعر شامل الدومين والاستضافة أول سنة. من تاني سنة، تجديد الاتنين ${RENEWAL} جنيه في السنة.`;
+
 export const DETAILED_PACKAGES = [
   {
     id: 'wp-5000',
@@ -631,7 +633,7 @@ export const COURSE_PACKAGES = [
           'تدريب للفريق + فيديوهات إرشادية لإدارة المنصة.',
           'مراجعة تجربة الشراء والتعلّم على الموبايل قبل التسليم.',
           'ملاحظة: استضافة الفيديو وأي ترقيات تخزين تُحسب منفصلة حسب حجم المحتوى.',
-          'الدومين والاستضافة: بنحددهم معاك حسب حجم المنصة قبل ما نبدأ.',
+          `الدومين واستضافة المنصة: أول سنة داخلة في السعر، ومن تاني سنة ${RENEWAL} جنيه في السنة للاتنين.`,
         ],
       },
     ],
@@ -644,7 +646,7 @@ export const COURSE_PACKAGES = [
 ];
 
 export const COURSE_PACKAGE_NOTE =
-  'باقات منصات الكورسات بالجنيه المصري. استضافة الفيديو وترقيات التخزين تُحسب منفصلة حسب حجم المحتوى، والدومين والاستضافة بنحددهم معاك قبل البدء.';
+  `${HOSTING_NOTE} مساحة تخزين فيديوهات الكورسات منفصلة: لو على حسابك إنت، زي Google Drive، بتجددها بنفسك. ولو إحنا اللي هنوفرها، بنتفق على سعرها وتجديدها قبل البدء.`;
 
 // Category-specific tiers for travel and clinics. Copy is limited to what the
 // published service pages (/services/tourism and /services/clinics) already state;
@@ -892,8 +894,6 @@ export const CLINIC_PACKAGES = [
     ],
   }),
 ];
-
-const HOSTING_NOTE = `السعر شامل الدومين والاستضافة أول سنة. من تاني سنة، تجديد الاتنين ${RENEWAL} جنيه في السنة.`;
 
 export const PACKAGE_CATEGORIES = [
   { id: 'stores', label: 'متجر إلكتروني', list: ECOMMERCE_PACKAGES, note: `${HOSTING_NOTE} باقات المتاجر دي على WooCommerce. متاجر Shopify وقُمرة وسلة وزد بتتسعر حسب المشروع.` },
