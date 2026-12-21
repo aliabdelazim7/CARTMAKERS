@@ -15,7 +15,8 @@ const routes = [
 ];
 const titleOf = (html) => html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
 
-const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4175'], {
+// Started directly, not through npm, so that stopping it leaves no server behind.
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4175', '--strictPort'], {
   stdio: ['ignore', 'pipe', 'pipe'],
   env: { ...process.env, BROWSER: 'none' },
 });
