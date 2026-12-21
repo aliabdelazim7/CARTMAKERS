@@ -274,7 +274,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
     for (const u of units) {
       const away = Math.abs(u.x - x);
       if (away < Math.abs(close.x - x)) close = u;
-      if (u !== mine && !still && away < 6.4) u.t += dt;
+      if (u !== mine && !still && away < 8.4) u.t += dt;
       const t = reducedMotion && u.t > 0 ? 9 : u.t;
       if (!still) { u.neon = u === mine ? neonAt(t) : neonAt(t * 1.4); u.open = u === mine ? span(t, 1.3, 3.2) : span(t, 0.45, 1.6); }
       u.door.parent.visible = away < 22;
