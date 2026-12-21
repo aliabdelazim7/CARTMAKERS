@@ -104,6 +104,91 @@
   ],
   "redirects": [
     {
+      "source": "/compare",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/insights/woocommerce-or-shopify",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/demos/:name",
+      "destination": "/demos/:name/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/:name/admin",
+      "destination": "/demos/:name/admin/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/islamisch-akademisch",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ufuqar",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/selim-marketing",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/black-horses",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/sandy-collection",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/la-maison-francaise",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/opreva",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ms-uniforms",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/quran-academy",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/shopping-online-store",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/her-majesty-world",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/projects/eg-moms-recipes",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/insights",
       "permanent": true
@@ -126,26 +211,6 @@
     {
       "source": "/services/ecommerce/",
       "destination": "/services/ecommerce",
-      "permanent": true
-    },
-    {
-      "source": "/services/shopify",
-      "destination": "/services/wordpress",
-      "permanent": true
-    },
-    {
-      "source": "/services/shopify/",
-      "destination": "/services/wordpress",
-      "permanent": true
-    },
-    {
-      "source": "/insights/woocommerce-or-shopify",
-      "destination": "/services/wordpress",
-      "permanent": true
-    },
-    {
-      "source": "/insights/woocommerce-or-shopify/",
-      "destination": "/services/wordpress",
       "permanent": true
     },
     {

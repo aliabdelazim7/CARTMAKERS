@@ -1,0 +1,115 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { CircleCheck, MessageCircle } from 'lucide-react';
+import { PACKAGE_CATEGORIES, categoryOfPackage, packageById } from '../data/packages.js';
+import { PLATFORMS } from '../data/platforms.js';
+import { cleanPhone, track, waLink } from '../lib/contact.js';
+
+const PLATFORM_CHOICES = [...PLATFORMS.map((p) => [p.id, p.name]), ['unsure', 'لسه مش عارف']];
+
+export function LeadForm({ path, full = false, preview = '' }) {
+  const [packageId, setPackageId] = useState('');
+  const [platform, setPlatform] = useState('unsure');
+  const [values, setValues] = useState({ name: '', phone: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle');
+  const [serverError, setServerError] = useState('');
+  const form = useRef(null);
+  const done = useRef(null);
+
+  // Links such as /contact?package=wc-7000 or ?platform=shopify arrive with the choice made.
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    if (packageById(query.get('package'))) setPackageId(query.get('package'));
+    if (PLATFORM_CHOICES.some(([id]) => id === query.get('platform'))) setPlatform(query.get('platform'));
+  }, []);
+  useEffect(() => { if (status === 'sent') done.current?.focus(); }, [status]);
+
+  const chosen = packageById(packageId);
+  const platformName = PLATFORM_CHOICES.find(([id]) => id === platform)[1];
+  const projectType = [categoryOfPackage(packageId)?.label, platform === 'unsure' ? (chosen ? '' : 'المنصة لسه مش محددة') : platformName].filter(Boolean).join('، ');
+  const set = (key) => (e) => { setValues({ ...values, [key]: e.target.value }); setErrors({ ...errors, [key]: undefined }); };
+  const summary = ['أهلًا CartMakers،', values.name && `أنا ${values.name}`, chosen && `الباقة: ${chosen.name} (${chosen.price.toLocaleString('en-US')} جنيه)`, projectType && `المشروع: ${projectType}`, preview, values.message].filter(Boolean).join('\n');
+
+  async function submit(e) {
+    e.preventDefault();
+    const phone = cleanPhone(values.phone);
+    const found = {};
+    if (values.name.trim().length < 2) found.name = 'اكتب اسمك عشان نعرف نكلم مين.';
+    if (!phone) found.phone = 'الرقم ده مش مظبوط. اكتبه كده: 01012345678، أو بكود البلد: ‎+966…';
+    setErrors(found);
+    if (Object.keys(found).length) { form.current.elements[Object.keys(found)[0]].focus(); return; }
+    setStatus('busy');
+    setServerError('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: values.name.trim(), phone, package_id: packageId, project_type: projectType, message: [preview, values.message.trim()].filter(Boolean).join('\n'), source: path, website: form.current.elements.website.value }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(/[ء-ي]/.test(result.message || '') ? result.message : '');
+      track('brief_submitted', { package: chosen?.name || 'none' }, 'Lead');
+      setStatus('sent');
+    } catch (error) {
+      setServerError(error instanceof TypeError || !error.message ? 'الطلب ماوصلش. جرب تاني، أو ابعته لنا على واتساب.' : error.message);
+      setStatus('idle');
+    }
+  }
+
+  if (status === 'sent') {
+    return (
+      <div className="lead lead-done" data-hide-whatsapp role="status" tabIndex={-1} ref={done}>
+        <CircleCheck size={44} aria-hidden="true" />
+        <h3>وصلنا طلبك يا {values.name.trim()}</h3>
+        <p>هنكلمك على <bdi dir="ltr">{values.phone}</bdi>. لو مستعجل، ابدأ معانا على واتساب دلوقتي.</p>
+        <a className="btn btn-lime" href={waLink(summary)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /> كمل على واتساب</a>
+      </div>
+    );
+  }
+  const field = (key) => ({ id: `lead-${key}`, name: key, value: values[key], onChange: set(key), 'aria-invalid': errors[key] ? true : undefined, 'aria-describedby': errors[key] ? `lead-${key}-error` : undefined });
+  return (
+    <form className="lead" ref={form} onSubmit={submit} noValidate data-hide-whatsapp>
+      <div className="field">
+        <label htmlFor="lead-name">اسمك</label>
+        <input {...field('name')} autoComplete="name" maxLength={100} />
+        {errors.name && <p className="error" id="lead-name-error">{errors.name}</p>}
+      </div>
+      <div className="field">
+        <label htmlFor="lead-phone">رقم الموبايل أو الواتساب</label>
+        <input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" maxLength={40} placeholder="01xxxxxxxxx" />
+        {errors.phone && <p className="error" id="lead-phone-error">{errors.phone}</p>}
+      </div>
+      {(full || chosen) && (
+        <div className="field">
+          <label htmlFor="lead-package">الباقة</label>
+          <select id="lead-package" value={packageId} onChange={(e) => setPackageId(e.target.value)}>
+            <option value="">لسه مش محدد</option>
+            {PACKAGE_CATEGORIES.map((c) => (
+              <optgroup key={c.id} label={c.label}>{c.list.map((p) => <option key={p.id} value={p.id}>{p.name}، {p.price.toLocaleString('en-US')} جنيه</option>)}</optgroup>
+            ))}
+          </select>
+        </div>
+      )}
+      {full && (
+        <>
+          <fieldset className="field">
+            <legend>المنصة</legend>
+            <div className="chips">
+              {PLATFORM_CHOICES.map(([id, label]) => (
+                <label key={id} className="chip"><input type="radio" name="platform" value={id} checked={platform === id} onChange={() => setPlatform(id)} /><span>{label}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="field">
+            <label htmlFor="lead-message">حاجة تحب نعرفها؟ <span>اختياري</span></label>
+            <textarea {...field('message')} rows={3} maxLength={1000} />
+          </div>
+        </>
+      )}
+      <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      {serverError && <div className="error" role="alert"><p>{serverError}</p><a href={waLink(summary)} target="_blank" rel="noopener noreferrer">ابعت نفس البيانات على واتساب</a></div>}
+      <button className="btn btn-lime" disabled={status === 'busy'}>{status === 'busy' ? 'بنبعت طلبك…' : 'اطلب مكالمة'}</button>
+      <p className="fine">مفيش دفع دلوقتي. بنستخدم رقمك عشان نكلمك عن مشروعك بس.</p>
+    </form>
+  );
+}

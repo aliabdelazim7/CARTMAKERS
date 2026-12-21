@@ -61,7 +61,7 @@ function renderProduct(){
     '<div class="acts"><button class="btn btn-lime" id="pAdd" type="button">أضف للسلة</button><a class="btn btn-ghost" href="cart.html">السلة</a></div>'+
     '<div class="pd-acc"><div class="acc"><h4>الوصف</h4><p>'+p.desc+'</p></div>'+
       '<div class="acc"><h4>المقاسات المتاحة</h4><p>'+p.sizes.join(' · ')+' — لو بين مقاسين اختار الأكبر.</p></div>'+
-      '<div class="acc"><h4>التوصيل والاستبدال</h4><p>الشحن بيتحدد بعد تأكيد الطلب حسب المحافظة. الاستبدال متاح خلال [مدة الاستبدال] بشرط إن المنتج متستخدمش.</p></div></div>'+
+      '<div class="acc"><h4>التوصيل والاستبدال</h4><p>الشحن بيتحدد بعد تأكيد الطلب حسب المحافظة. الاستبدال متاح خلال 14 يوم بشرط إن المنتج متستخدمش.</p></div></div>'+
     '</div></div>';
   st.color=p.colors[0];
   function bind(sel,attr,key){
