@@ -21,7 +21,7 @@ const page = (path, title, description, extra = {}) => {
   };
 };
 
-export function allPages(homeFaq) {
+export function allPages(homeFaq, checkupFaq) {
   const own = projects.filter((p) => p.ownWork);
   return [
     page('/', 'تصميم متاجر ومواقع في مصر: Shopify وسلة وWordPress | CartMakers', 'شركة تصميم متاجر إلكترونية ومواقع في مصر على WordPress وShopify وقُمرة وسلة وزد. أسعار معلنة من 5,000 جنيه، وأوردر تجريبي قبل التسليم.', {
@@ -40,6 +40,7 @@ export function allPages(homeFaq) {
     page('/portfolio', 'أعمالنا: متاجر ومواقع نفذناها | CartMakers', 'متاجر ومواقع من تنفيذ CartMakers: 9TEN وVelora وPharaohs Stone وVervac، ونماذج شغالة تقدر تجربها من موبايلك.', { schemaType: 'CollectionPage' }),
     ...own.map((p) => page(`/projects/${p.slug}`, `${p.title}: ${p.tag} | أعمال CartMakers`, `${p.summary} مشروع من تنفيذ CartMakers.`, { type: 'article', image: `${ORIGIN}${p.image}`, schemaType: 'CreativeWork' })),
     page('/about', 'عن CartMakers | كارت ميكرز لتصميم المواقع', 'CartMakers، أو كارت ميكرز، شركة تصميم متاجر إلكترونية ومواقع من المنصورة بتشتغل مع عملاء في كل محافظات مصر والخليج.', { schemaType: 'AboutPage' }),
+    page('/checkup', 'افحص متجرك ببلاش: السرعة والموبايل والـ Pixel | CartMakers', 'حط لينك متجرك، وشوف في أقل من نص دقيقة سرعته ووزن صفحته، وهل متظبط على الموبايل، وهل Meta Pixel متركب. مجاني ومن غير تسجيل.', { schema: [faqNode(`${ORIGIN}/checkup`, checkupFaq)] }),
     page('/contact', 'تواصل معنا واحكي عن مشروعك | CartMakers', 'اطلب مكالمة أو كلمنا على واتساب. هنقولك المنصة المناسبة لمتجرك أو موقعك، والسعر، وميعاد التسليم.', { schemaType: 'ContactPage' }),
     page('/insights', 'مدونة CartMakers: نصايح للمتاجر الإلكترونية', 'مقالات عملية عن المتاجر الإلكترونية في مصر: الدفع عند الاستلام، الشحن، سرعة الموبايل، وقياس الإعلانات.', { schemaType: 'CollectionPage' }),
     ...Object.values(insightArticles).map((a) => {

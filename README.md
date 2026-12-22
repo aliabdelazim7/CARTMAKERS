@@ -37,7 +37,14 @@ The site updates title, description, canonical, Open Graph, Twitter, and JSON-LD
 ## Contact endpoint
 `api/contact.js` validates the lead, takes package names and prices from `src/data/packages.js` (the same catalogue the pages use), and sends it to Telegram with one retry. Env vars: see `.env.example`. Leads sent from a Vercel preview are labelled as tests.
 
-The built-in limit (5 requests per IP in 10 minutes) is kept per server instance, so it is best effort. The hard limit is a Vercel Firewall rate limiting rule on `/api/contact`.
+The built-in limit (5 requests per IP in 10 minutes) is kept per server instance, so it is best effort. The hard limit is a Vercel Firewall rate limiting rule on `/api/`.
+
+## Store checkup
+`/checkup` and the homepage band send the visitor's link to `api/checkup.js`, which opens the store as a phone would (`server/inspect-store.js`) and returns what it measured. `src/data/checkup.js` grades it and words the report. Only state what was measured: page weight is a minimum, because backgrounds in style sheets and files added by scripts are not seen. The full report opens after the visitor leaves a number, which goes through `/api/contact` like any other lead.
+
+Visitors choose the address the server opens, so every fetch must go through `server/safe-fetch.js`: public addresses only, checked when connecting, ports 80 and 443, redirects checked one by one, sizes and times capped. Limits are 8 checks per visitor and 4 per store in 10 minutes, kept per server instance.
+
+With `PAGESPEED_API_KEY` set, `api/pagespeed.js` adds Google's mobile speed test to the report. Without it the report uses the server's own measurements.
 
 ## Security policy
 `vercel.json` blocks inline scripts, except the Meta Pixel snippet in `index.html`, which is allowed by its hash. Editing that snippet changes the hash. Put JavaScript in a file or module; `npm run test:csp` fails on other inline scripts and `onclick`-style attributes. A new third-party script or analytics tool needs its domains added to the policy.
@@ -51,10 +58,12 @@ The built-in limit (5 requests per IP in 10 minutes) is kept per server instance
 | `shop_opened`, `shop_kept`, `shop_shared` | They open their shop, make its picture or film, share it |
 | `form_started`, `form_failed` | They enter the request form; sending it fails |
 | `generate_lead` | The request is accepted |
+| `checkup_started`, `checkup_done` (`platform`, `speed`, `pixel`), `checkup_failed` (`reason`) | The store checkup runs, answers, or could not open the store |
+| `checkup_lead` | They leave a number for the full report (also counted in `generate_lead`) |
 | `whatsapp_clicked`, `phone_clicked` | They choose to message or call |
 
 ## Checks
-`npm test` (contact endpoint), then `npm run build`, `npm run test:seo`, `npm run test:csp` and `npm run test:browser`. GitHub Actions runs them on every pull request.
+`npm test` (contact and checkup endpoints), then `npm run build`, `npm run test:seo`, `npm run test:csp` and `npm run test:browser`. GitHub Actions runs them on every pull request.
 
 ## The street
 

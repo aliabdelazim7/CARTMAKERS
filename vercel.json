@@ -1,9 +1,16 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "regions": ["fra1"],
   "functions": {
     "api/contact.js": {
       "maxDuration": 15
+    },
+    "api/checkup.js": {
+      "maxDuration": 45
+    },
+    "api/pagespeed.js": {
+      "maxDuration": 90
     }
   },
   "headers": [
