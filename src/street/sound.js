@@ -1,14 +1,16 @@
-// The street's sound, made in the browser: rain, shutters and neon. Silent until the visitor presses the button.
+// The street's sound, made in the browser: rain, shutters and neon. Quiet and dull, as if from far down the street:
+// it should be felt more than noticed.
+const RATE = 22050; // enough for a sound this dull, and half the work inside the visitor's tap
 const noise = (audio, seconds, shape) => {
-  const buffer = audio.createBuffer(1, Math.round(audio.sampleRate * seconds), audio.sampleRate), data = buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = shape(Math.random() * 2 - 1, i / audio.sampleRate);
+  const buffer = audio.createBuffer(1, Math.round(RATE * seconds), RATE), data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = shape(Math.random() * 2 - 1, i / RATE);
   return buffer;
 };
 
 // Steady rain with single drops in it. The end is faded into the start, so the loop has no seam.
 function rainBuffer(audio) {
   const length = 7, seam = 1, raw = noise(audio, length + seam, (() => { let low = 0; return (n) => { low = low * 0.86 + n * 0.14; return low * 1.7 + n * 0.1; }; })());
-  const rate = audio.sampleRate, from = raw.getChannelData(0), out = audio.createBuffer(1, length * rate, rate), to = out.getChannelData(0);
+  const rate = RATE, from = raw.getChannelData(0), out = audio.createBuffer(1, length * rate, rate), to = out.getChannelData(0);
   for (let i = 0; i < 150; i++) {
     const at = Math.floor(Math.random() * (length + seam - 0.05) * rate), pitch = 1800 + Math.random() * 3200, level = 0.05 + Math.random() * 0.2;
     for (let k = 0; k < rate * 0.03; k++) from[at + k] += Math.sin((k / rate) * pitch * 6.283) * Math.exp(-k / rate / 0.005) * level;
@@ -17,16 +19,20 @@ function rainBuffer(audio) {
   return out;
 }
 
+const LEVEL = 0.24;
+
 export function createSound(audio = new AudioContext()) {
-  const master = audio.createGain(), street = audio.createBiquadFilter(), rain = audio.createBufferSource(), rainLevel = audio.createGain();
-  master.gain.value = 0; master.connect(audio.destination);
+  // On iPhones, play along with the visitor's own music instead of stopping it.
+  if (navigator.audioSession) navigator.audioSession.type = 'ambient';
+  const master = audio.createGain(), far = audio.createBiquadFilter(), street = audio.createBiquadFilter(), rain = audio.createBufferSource(), rainLevel = audio.createGain();
+  master.gain.value = 0; far.type = 'lowpass'; far.frequency.value = 1800; master.connect(far).connect(audio.destination);
   street.type = 'lowpass'; street.frequency.value = 9000; street.connect(master);
   rain.buffer = rainBuffer(audio); rain.loop = true; rainLevel.gain.value = 0.2;
   rain.connect(rainLevel).connect(street); rain.start();
   const rattle = noise(audio, 1, (n, s) => n * Math.exp(-((s * 17) % 1) * 9));
   const smooth = (param, value, time = 0.25) => param.setTargetAtTime(value, audio.currentTime, time);
   let on = false, going = true;
-  const apply = () => { if (on && going) { audio.resume(); smooth(master.gain, 0.8); } else { smooth(master.gain, 0, 0.08); setTimeout(() => { if (!(on && going) && audio.state === 'running') audio.suspend(); }, 500); } };
+  const apply = () => { if (on && going) { audio.resume(); smooth(master.gain, LEVEL, 1.2); } else { smooth(master.gain, 0, 0.08); setTimeout(() => { if (!(on && going) && audio.state === 'running') audio.suspend(); }, 500); } };
 
   // Metal slats rolling up for `time` seconds, and a thud when they stop.
   function shutter(start, time, level, weight) {
@@ -48,10 +54,11 @@ export function createSound(audio = new AudioContext()) {
     buzz.connect(soft).connect(gain).connect(master); buzz.start(now); buzz.stop(now + 3.6);
   }
   return {
+    ready: () => audio.resume(),
     turn(value) { on = value; apply(); },
     run(value) { going = value; apply(); }, // off while the street is out of sight
     // The times match the street's own: neon first, then the shutter.
-    shop(mine) { if (!on || !going) return; if (mine) { neon(0.13, 1); shutter(1.3, 1.9, 2.1, 0.5); } else { neon(0.05, 1.4); shutter(0.45, 1.15, 1, 0.18); } },
+    shop(mine) { if (!on || !going) return; if (mine) { neon(0.06, 1); shutter(1.3, 1.9, 1, 0.22); } else { neon(0.025, 1.4); shutter(0.45, 1.15, 0.5, 0.08); } },
     indoors(value) { smooth(street.frequency, value ? 700 : 9000, 0.6); smooth(rainLevel.gain, value ? 0.12 : 0.2, 0.6); },
     close() { audio.close().catch(() => {}); },
   };

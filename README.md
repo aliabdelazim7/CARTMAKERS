@@ -64,7 +64,7 @@ The shopfront pictures at the top of inner pages live in `public/street/shop-*.w
 
 The client shops play a silent recording of the real store being browsed (`film` in `src/data/projects.js`, files in `public/films`, 960x594 H.264). A film is fetched only when the visitor stops at that shop, and not on 2G/3G. Its first frame is the picture in the window, `public/street/<slug>.webp`.
 
-The sound (`src/street/sound.js`) is made in the browser, off until the visitor presses the button, and stops when the street is out of sight.
+The sound (`src/street/sound.js`) is made in the browser and kept quiet, as if far away. It starts with the visitor's first tap, because browsers block it before that. The button turns it off, which is remembered for the next visit. It stops when the street is out of sight.
 
 After opening their shop, visitors can take it away as a picture and a 7 second MP4 (`src/street/keepsake.js`). Both are painted in the browser over `public/street/mine-*.webp`; nothing is uploaded. Browsers without an H.264 encoder offer the picture only. Redraw the two pictures with `node scripts/render-street.mjs mine`.
 
