@@ -12,8 +12,8 @@ const INTRO = { work: 'متجر حقيقي إحنا عملناه', platforms: '�
 const restful = (p) => { const i = Math.floor(p), f = Math.min(1, Math.max(0, (p - i - 0.12) / 0.76)); return i + f * f * (3 - 2 * f); };
 
 // Whether the visitor turned the sound off, kept for their next visit. Storage can be blocked.
-const quiet = () => { try { return localStorage.getItem('street-sound') === 'off'; } catch { return false; } };
-const remember = (choice) => { try { localStorage.setItem('street-sound', choice); } catch { /* it lasts for this visit only */ } };
+const quiet = () => { try { return localStorage.getItem('street-muted') === 'yes'; } catch { return false; } };
+const remember = (muted) => { try { localStorage.setItem('street-muted', muted ? 'yes' : 'no'); } catch { /* it lasts for this visit only */ } };
 
 export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
   const [mode, setMode] = useState('waiting'); // waiting, live, or flat (pictures only)
@@ -22,6 +22,7 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
   const [over, setOver] = useState(''); // what is open over the street: keepsake or estimate
   const [loud, setLoud] = useState(false);
   const [audible, setAudible] = useState(false);
+  const [muted, setMuted] = useState(false);
   const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {}), sound = useRef(null), play = useRef(null), visited = useRef(new Set());
   const name = brand.name.trim();
   const color = SIGN_COLORS[brand.color][1];
@@ -125,12 +126,12 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
     }, 1500);
     return () => clearTimeout(wait);
   }, [mode, at]);
-  // Browsers only let a tap or a key start sound, so the street's starts with the visitor's first one,
-  // unless they turned it off before.
+  // The sound is on unless the visitor turned it off. It is tried as soon as the street is up. Most browsers
+  // block sound until a first tap, click or key, and then it starts with that, wherever on the page it is.
   useEffect(() => {
     if (mode !== 'live') return undefined;
     let gone = false;
-    const taps = ['pointerup', 'touchend', 'click', 'keydown'];
+    const taps = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
     const stop = () => taps.forEach((tap) => window.removeEventListener(tap, start, true));
     function start(e) {
       // Letting go after a scroll is not a tap. The button does its own work.
@@ -145,14 +146,16 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
         sound.current.turn(true);
         return sound.current.ready().then(() => { if (!gone) setLoud(true); });
       };
-      setAudible(true);
+      setAudible(true); setMuted(quiet());
+      if (quiet()) return;
       taps.forEach((tap) => window.addEventListener(tap, start, true));
+      play.current().then(stop);
     }).catch(() => {});
     return () => { gone = true; stop(); };
   }, [mode]);
   const listen = () => {
     track(loud ? 'sound_off' : 'sound_on');
-    remember(loud ? 'off' : 'on');
+    remember(loud); setMuted(loud);
     if (loud) { sound.current.turn(false); setLoud(false); } else play.current();
   };
   const goTo = (i) => {
@@ -181,7 +184,7 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
         <nav className="street-nav" aria-label="محلات الشارع">
           {STOPS.map(([i, label], n) => <button key={label} type="button" aria-current={at >= i && (n === STOPS.length - 1 || at < STOPS[n + 1][0]) ? 'true' : undefined} onClick={() => goTo(i)}>{label}</button>)}
         </nav>
-        {mode === 'live' && audible && <button type="button" className="street-sound" aria-pressed={loud} aria-label="صوت الشارع" title={loud ? 'اقفل صوت الشارع' : 'شغّل صوت الشارع'} onClick={listen}>{loud ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}<span>{loud ? 'الصوت شغال' : 'شغّل الصوت'}</span></button>}
+        {mode === 'live' && audible && <button type="button" className="street-sound" aria-pressed={!muted} aria-label="صوت الشارع" title={!muted ? 'اقفل صوت الشارع' : 'شغّل صوت الشارع'} onClick={listen}>{muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}<span>{muted ? 'شغّل الصوت' : 'الصوت شغال'}</span></button>}
         <div {...stop(0)}>
           {picture('street', true)}
           <div className="stop-text">
