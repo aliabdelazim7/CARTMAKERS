@@ -54,11 +54,14 @@ export function createSound(audio = new AudioContext()) {
     buzz.connect(soft).connect(gain).connect(master); buzz.start(now); buzz.stop(now + 3.6);
   }
   return {
-    ready: () => audio.resume(),
+    ready: () => audio.resume().then(apply), // settles once the browser lets the sound play
     turn(value) { on = value; apply(); },
     run(value) { going = value; apply(); }, // off while the street is out of sight
     // The times match the street's own: neon first, then the shutter.
-    shop(mine) { if (!on || !going) return; if (mine) { neon(0.06, 1); shutter(1.3, 1.9, 1, 0.22); } else { neon(0.025, 1.4); shutter(0.45, 1.15, 0.5, 0.08); } },
+    shop(mine) {
+      // Nothing may queue up while the browser still blocks sound, or it would all play at once later.
+      if (!on || !going || (audio.state !== 'running' && !navigator.userActivation?.isActive)) return;
+      if (mine) { neon(0.06, 1); shutter(1.3, 1.9, 1, 0.22); } else { neon(0.025, 1.4); shutter(0.45, 1.15, 0.5, 0.08); } },
     indoors(value) { smooth(street.frequency, value ? 700 : 9000, 0.6); smooth(rainLevel.gain, value ? 0.12 : 0.2, 0.6); },
     close() { audio.close().catch(() => {}); },
   };
