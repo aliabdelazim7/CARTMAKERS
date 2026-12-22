@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CircleCheck, MessageCircle } from 'lucide-react';
 import { PACKAGE_CATEGORIES, categoryOfPackage, packageById } from '../data/packages.js';
 import { PLATFORMS } from '../data/platforms.js';
-import { cleanPhone, track, waLink } from '../lib/contact.js';
+import { cleanPhone, measure, track, waLink } from '../lib/contact.js';
 
 const PLATFORM_CHOICES = [...PLATFORMS.map((p) => [p.id, p.name]), ['unsure', 'لسه مش عارف']];
 
@@ -15,6 +15,7 @@ export function LeadForm({ path, full = false, preview = '' }) {
   const [serverError, setServerError] = useState('');
   const form = useRef(null);
   const done = useRef(null);
+  const started = useRef(false);
 
   // Links such as /contact?package=wc-7000 or ?platform=shopify arrive with the choice made.
   useEffect(() => {
@@ -51,6 +52,7 @@ export function LeadForm({ path, full = false, preview = '' }) {
       track('brief_submitted', { package: chosen?.name || 'none' }, 'Lead');
       setStatus('sent');
     } catch (error) {
+      measure('form_failed', { page: path });
       setServerError(error instanceof TypeError || !error.message ? 'الطلب ماوصلش. جرب تاني، أو ابعته لنا على واتساب.' : error.message);
       setStatus('idle');
     }
@@ -68,7 +70,7 @@ export function LeadForm({ path, full = false, preview = '' }) {
   }
   const field = (key) => ({ id: `lead-${key}`, name: key, value: values[key], onChange: set(key), 'aria-invalid': errors[key] ? true : undefined, 'aria-describedby': errors[key] ? `lead-${key}-error` : undefined });
   return (
-    <form className="lead" ref={form} onSubmit={submit} noValidate data-hide-whatsapp>
+    <form className="lead" ref={form} onSubmit={submit} onFocus={() => { if (!started.current) { started.current = true; measure('form_started', { page: path }); } }} noValidate data-hide-whatsapp>
       <div className="field">
         <label htmlFor="lead-name">اسمك</label>
         <input {...field('name')} autoComplete="name" maxLength={100} />

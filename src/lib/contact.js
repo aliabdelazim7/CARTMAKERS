@@ -6,7 +6,14 @@ export const EMAIL_HREF = `mailto:${SITE_CONFIG.email}`;
 export const TEL_HREF = `tel:+${SITE_CONFIG.whatsapp}`;
 export const PHONE_DISPLAY = '+20 155 833 4626';
 
+// Google Analytics only. Never pass anything the visitor typed.
+export function measure(name, params = {}) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') window.gtag('event', name, params);
+}
+
+// Meta Pixel and Google Analytics. A request sent is `generate_lead` in Google, the name its reports know.
 export function track(name, params = {}, standardEvent) {
+  measure(standardEvent === 'Lead' ? 'generate_lead' : name, params);
   if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
   if (standardEvent) window.fbq('track', standardEvent, params);
   window.fbq('trackCustom', name, params);
