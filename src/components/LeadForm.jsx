@@ -7,7 +7,7 @@ import { cleanPhone, measure, track, waLink } from '../lib/contact.js';
 const PLATFORM_CHOICES = [...PLATFORMS.map((p) => [p.id, p.name]), ['unsure', 'لسه مش عارف']];
 
 // `id` keeps the fields apart when a page has two forms.
-export function LeadForm({ path, full = false, preview = '', id = 'lead', service = '', submitLabel = 'اطلب مكالمة', note = 'مفيش دفع دلوقتي. بنستخدم رقمك عشان نكلمك عن مشروعك بس.', onSent }) {
+export function LeadForm({ path, full = false, preview = '', pick = null, id = 'lead', service = '', submitLabel = 'اطلب مكالمة', note = 'مفيش دفع دلوقتي. بنستخدم رقمك عشان نكلمك عن مشروعك بس.', onSent }) {
   const [packageId, setPackageId] = useState('');
   const [platform, setPlatform] = useState('unsure');
   const [values, setValues] = useState({ name: '', phone: '', message: '' });
@@ -24,6 +24,8 @@ export function LeadForm({ path, full = false, preview = '', id = 'lead', servic
     if (packageById(query.get('package'))) setPackageId(query.get('package'));
     if (PLATFORM_CHOICES.some(([id]) => id === query.get('platform'))) setPlatform(query.get('platform'));
   }, []);
+  // The shop estimate on the homepage makes the choice too.
+  useEffect(() => { if (pick) { setPackageId(pick.packageId); setPlatform(pick.platform); } }, [pick?.packageId, pick?.platform]);
   useEffect(() => { if (status === 'sent') done.current?.focus(); }, [status]);
 
   const chosen = packageById(packageId);

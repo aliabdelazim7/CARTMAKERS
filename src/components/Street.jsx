@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { SHOPS, SIGN_COLORS } from '../data/street.js';
 import { measure, track } from '../lib/contact.js';
+import { Estimate } from './Estimate.jsx';
 import { Keepsake } from './Keepsake.jsx';
 
 const STOPS = [['mine', 'محلك'], ['work', 'شغلنا'], ['platforms', 'المنصات'], ['offer', 'العرض']].map(([group, label]) => [Math.max(0, SHOPS.findIndex((s) => s.group === group)), label]);
@@ -14,11 +15,11 @@ const restful = (p) => { const i = Math.floor(p), f = Math.min(1, Math.max(0, (p
 const quiet = () => { try { return localStorage.getItem('street-sound') === 'off'; } catch { return false; } };
 const remember = (choice) => { try { localStorage.setItem('street-sound', choice); } catch { /* it lasts for this visit only */ } };
 
-export function Street({ brand, onBrand, title, lede }) {
+export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
   const [mode, setMode] = useState('waiting'); // waiting, live, or flat (pictures only)
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
-  const [keeping, setKeeping] = useState(false);
+  const [over, setOver] = useState(''); // what is open over the street: keepsake or estimate
   const [loud, setLoud] = useState(false);
   const [audible, setAudible] = useState(false);
   const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {}), sound = useRef(null), play = useRef(null), visited = useRef(new Set());
@@ -105,8 +106,8 @@ export function Street({ brand, onBrand, title, lede }) {
     return () => { clearTimeout(plain); clearTimeout(lit); };
   }, [mode, name, color, open]);
 
-  // The street stops while the visitor's picture and film are made over it.
-  const keep = (on) => { covered.current = on; rerun.current(); setKeeping(on); if (on) track('shop_kept'); };
+  // The street stops while something is open over it.
+  const cover = (what) => { covered.current = !!what; rerun.current(); setOver(what); };
   // A store's film starts once the visitor has stopped there, not while they walk past.
   useEffect(() => {
     if (mode !== 'live' || /2g|3g/.test(navigator.connection?.effectiveType) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -198,7 +199,7 @@ export function Street({ brand, onBrand, title, lede }) {
                 <fieldset><legend>لون اليافطة</legend>
                   <div className="swatches">{SIGN_COLORS.map(([label, value], i) => <label key={value} title={label}><input type="radio" name="sign-color" checked={brand.color === i} onChange={() => onBrand({ color: i })} /><span style={{ background: value }} /><span className="sr">{label}</span></label>)}</div>
                 </fieldset>
-                <div className="actions"><a className="btn btn-lime" href="#contact">ابنوهولي بجد</a><button type="button" className="btn btn-ghost" onClick={() => keep(true)}>خد محلك معاك</button><button type="button" className="after-walk" onClick={() => goTo(1)}>اتمشى في الشارع</button></div>
+                <div className="actions"><button type="button" className="btn btn-lime" onClick={() => { cover('estimate'); measure('estimate_opened'); }}>محلي بكام؟</button><button type="button" className="btn btn-ghost" onClick={() => { cover('keepsake'); track('shop_kept'); }}>خد محلك معاك</button><button type="button" className="after-walk" onClick={() => goTo(1)}>اتمشى في الشارع</button></div>
               </div>
             )}
           </div>
@@ -216,7 +217,8 @@ export function Street({ brand, onBrand, title, lede }) {
         ))}
         {at === 0 && !open && <button type="button" className="street-down" onClick={() => goTo(1)}>اتمشى في الشارع <ChevronDown size={18} aria-hidden="true" /></button>}
       </div>
-      {keeping && <Keepsake name={name} color={color} onClose={() => keep(false)} />}
+      {over === 'keepsake' && <Keepsake name={name} color={color} onClose={() => cover('')} />}
+      {over === 'estimate' && <Estimate shop={name} answers={answers} onAnswers={onAnswers} onClose={() => cover('')} />}
     </section>
   );
 }

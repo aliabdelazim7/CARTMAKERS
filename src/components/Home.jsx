@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { estimate } from '../data/estimate.js';
 import { OFFER, RENEWAL } from '../data/offer.js';
 import { SIGN_COLORS } from '../data/street.js';
 import { CheckupBand } from './Checkup.jsx';
@@ -36,9 +37,14 @@ export function HomePage({ path }) {
   const [brand, setBrand] = useState({ name: '', color: 0 });
   const onBrand = useCallback((next) => setBrand((b) => ({ ...b, ...next })), []);
   const name = brand.name.trim();
+  // So does the price they worked out for it.
+  const [answers, setAnswers] = useState([]);
+  const priced = estimate(answers);
+  const pick = priced && { packageId: priced.pack?.id || '', platform: priced.ids.length === 1 ? priced.ids[0] : 'unsure' };
+  const preview = [name && `فتح محل على الموقع باسم: ${name}، لون ${SIGN_COLORS[brand.color][0]}`, priced && `محلي بكام: ${priced.label}، ${priced.platform}. محتاج: ${priced.needs.join(' + ')}`].filter(Boolean).join('\n');
   return (
     <Layout path={path}>
-      <Street brand={brand} onBrand={onBrand} title="المحل ده مستني اسمك" lede={`CartMakers بتبني متاجر ومواقع في مصر على WordPress وShopify وقُمرة وسلة وزد. من ${PRICE} جنيه.`} />
+      <Street brand={brand} onBrand={onBrand} answers={answers} onAnswers={setAnswers} title="المحل ده مستني اسمك" lede={`CartMakers بتبني متاجر ومواقع في مصر على WordPress وShopify وقُمرة وسلة وزد. من ${PRICE} جنيه.`} />
 
       <section className="band" id="work">
         <div className="wrap">
@@ -87,7 +93,7 @@ export function HomePage({ path }) {
       <section className="contact-band" id="contact">
         <div className="wrap contact-grid">
           <div><h2>{name ? `خلينا نفتح ${name} بجد` : 'سيب رقمك، والباقي علينا'}</h2><p>هنكلمك من السبت للخميس، نفهم مشروعك، ونقولك المنصة المناسبة والسعر والميعاد.</p></div>
-          <LeadForm path={path} preview={name ? `فتح محل على الموقع باسم: ${name}، لون ${SIGN_COLORS[brand.color][0]}` : ''} />
+          <LeadForm path={path} preview={preview} pick={pick} />
         </div>
       </section>
     </Layout>
