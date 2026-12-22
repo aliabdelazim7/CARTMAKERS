@@ -1,5 +1,6 @@
 // "محلي بكام؟": three questions that lead to a published package. Every price, delivery time and
-// platform comes from packages.js and platforms.js, so nothing here can disagree with the packages page.
+// platform comes from packages.js, offer.js and platforms.js, so nothing here can disagree with the packages page.
+import { DELIVERY } from './offer.js';
 import { PACKAGE_CATEGORIES } from './packages.js';
 import { PLATFORMS, recommendPlatforms } from './platforms.js';
 
@@ -102,12 +103,13 @@ export function estimate(answers) {
   const ours = ids[0] === 'wordpress';
   const pack = ours ? category.list[Math.max(...picked.map((o) => o.tier || 0))] : null;
   const names = PLATFORMS.filter((p) => ids.includes(p.id)).map((p) => p.name).join(' أو ');
+  const beyond = picked.find((o) => o.beyond)?.beyond || '';
   return {
     kind, label: category.label, pack, ids,
     platform: ours && kind === 'stores' ? 'WordPress مع WooCommerce' : names,
     why: kind === 'stores' ? why : '',
-    delivery: pack?.deliveryDays ? `${pack.deliveryDays} من استلام المحتوى` : 'بنتفق عليه مكتوب قبل ما نبدأ',
-    beyond: picked.find((o) => o.beyond)?.beyond || '',
+    delivery: beyond ? 'بنتفق عليه مكتوب قبل ما نبدأ' : `${DELIVERY} من استلام المحتوى`,
+    beyond,
     needs: picked.map((o) => o.text),
     // Someone selling in Egypt can see a published price for the same needs on WooCommerce.
     priced: !ours && picked[0].choose.market === 'eg' ? [answers[0], 0, answers[2]] : null,

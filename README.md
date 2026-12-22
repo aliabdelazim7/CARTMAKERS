@@ -78,6 +78,6 @@ The sound (`src/street/sound.js`) is made in the browser and kept quiet, as if f
 
 After opening their shop, visitors can take it away as a picture and a 7 second MP4 (`src/street/keepsake.js`). Both are painted in the browser over `public/street/mine-*.webp`; nothing is uploaded. Browsers without an H.264 encoder offer the picture only. Redraw the two pictures with `node scripts/render-street.mjs mine`.
 
-After opening their shop, visitors can also ask "محلي بكام؟" (`src/components/Estimate.jsx`): three questions give the platform, package, price and delivery time, ready to send on WhatsApp or carry into the request form. The questions are in `src/data/estimate.js`; every price and time comes from `packages.js`. Shopify, Qumra, Salla and Zid have no published price, so it says so instead of giving a number.
+After opening their shop, visitors can also ask "محلي بكام؟" (`src/components/Estimate.jsx`): three questions give the platform, package, price and delivery time, ready to send on WhatsApp or carry into the request form. The questions are in `src/data/estimate.js`; every price comes from `packages.js`. Shopify, Qumra, Salla and Zid have no published price, so it says so instead of giving a number.
 
-Store offer terms (price, products, delivery) live in `src/data/offer.js`.
+Store offer terms and the delivery time of every package live in `src/data/offer.js`.

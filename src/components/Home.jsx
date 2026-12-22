@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { estimate } from '../data/estimate.js';
-import { OFFER, RENEWAL } from '../data/offer.js';
+import { DELIVERY, OFFER, RENEWAL } from '../data/offer.js';
 import { SIGN_COLORS } from '../data/street.js';
 import { CheckupBand } from './Checkup.jsx';
 import { Faq, Layout } from './Layout.jsx';
@@ -26,7 +26,7 @@ const PROCESS = [
 export const HOME_FAQ = [
   ['المتجر هيبقى باسمي؟', 'أيوه. بعد التسليم الموقع والدومين وكل بياناتك ملكك. الموقع بيتعمل على استضافتنا، وبتاخد دخول عليها خاص بموقعك إنت بس. ولو اخترت Shopify أو قُمرة أو سلة أو زد، الحساب بيتفتح باسمك إنت.'],
   [`سعر ${PRICE} جنيه نهائي؟`, `ده سعر باقة Starter للمتاجر على WooCommerce، شامل الدومين والاستضافة أول سنة، وإحنا اللي بنضيفلك أول ${OFFER.products} منتج. الرقم ده مش حد للمتجر، تقدر تضيف بعدهم بنفسك. من تاني سنة، تجديد الاستضافة والدومين ${RENEWAL} جنيه في السنة. أي زيادة بنسعرها ونتفق عليها قبل ما نبدأ.`],
-  ['إمتى المتجر يبقى جاهز؟', `${OFFER.delivery} من استلام المحتوى في باقة Starter. لو اتأخرنا بسببنا، بنكمل الشغل وبنضيف شهر متابعة على حسابنا.`],
+  ['إمتى المتجر يبقى جاهز؟', `${DELIVERY} من استلام المحتوى، وأحيانًا بنخلص في 3 أيام. لو اتأخرنا بسببنا، بنكمل الشغل وبنضيف شهر متابعة على حسابنا.`],
   ['مش عندي صور كويسة للمنتجات', 'ابعت صور الموبايل زي ما هي. معاك دليل تصوير بالموبايل، وبنبدأ بالمنتجات الجاهزة.'],
   ['بكام متجر Shopify أو قُمرة أو سلة أو زد؟', 'حسب عدد المنتجات والربط المطلوب. بنبعتلك رقم واحد مكتوب قبل ما تبدأ، واشتراك المنصة بتدفعه لها مباشرة.'],
   ['بتضمنوا مبيعات؟', 'لأ. بنضمن التنفيذ والميعاد المكتوب. المبيعات بتتأثر بالسعر والإعلان والسوق.'],
@@ -58,7 +58,7 @@ export function HomePage({ path }) {
       <section className="offer" id="offer">
         <div className="wrap offer-grid">
           <div>
-            <h2>متجر بيستقبل أوردرات في {OFFER.delivery}</h2>
+            <h2>متجر بيستقبل أوردرات في {DELIVERY}</h2>
             <p className="offer-price"><strong>{PRICE}</strong> جنيه</p>
             <p>شامل الدومين والاستضافة أول سنة، والتجديد بعدها {RENEWAL} جنيه في السنة. نص المبلغ في البداية، والنص عند التسليم.</p>
             <a className="btn btn-ink" href="/contact?package=wc-5000">ابدأ بالعرض ده</a>

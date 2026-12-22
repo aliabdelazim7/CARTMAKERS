@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Check } from 'lucide-react';
+import { DELIVERY } from '../data/offer.js';
 import { PACKAGE_CATEGORIES } from '../data/packages.js';
 
 export function PackagePicker({ initial = 'stores', only, details = false }) {
@@ -34,7 +35,7 @@ export function PackagePicker({ initial = 'stores', only, details = false }) {
             <p className="price"><strong>{p.price.toLocaleString('en-US')}</strong> جنيه</p>
             <p className="package-for">{p.headline}</p>
             <ul className="ticks">{p.shortItems.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
-            {p.deliveryDays && <p className="package-time">التسليم خلال {p.deliveryDays} من استلام المحتوى</p>}
+            <p className="package-time">التسليم خلال {DELIVERY} من استلام المحتوى</p>
             <a className={p.featured ? 'btn btn-ink' : 'btn btn-line'} href={`/contact?package=${p.id}`}>ابدأ بباقة <bdi dir="ltr">{p.name.split(' ')[0]}</bdi></a>
             {details && p.sections && (
               <details className="package-more">
