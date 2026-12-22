@@ -42,6 +42,7 @@ function Header({ path }) {
       <a className="skip" href="#main">تخطَّ إلى المحتوى</a>
       <div className="wrap header-row">
         <a className="logo-link" href="/" aria-label="CartMakers، الصفحة الرئيسية"><Logo /></a>
+        <a className="header-call" href={TEL_HREF} aria-label={`اتصل بينا: ${PHONE_DISPLAY}`}><Phone aria-hidden="true" /></a>
         <button ref={menuButton} type="button" className="menu-button" aria-expanded={menu} aria-controls="site-nav" onClick={() => setMenu(!menu)}>
           {menu ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span className="sr">القائمة</span>
         </button>

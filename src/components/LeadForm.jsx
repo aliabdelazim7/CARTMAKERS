@@ -10,7 +10,8 @@ const PLATFORM_CHOICES = [...PLATFORMS.map((p) => [p.id, p.name]), ['unsure', '�
 export function LeadForm({ path, full = false, preview = '', pick = null, id = 'lead', service = '', submitLabel = 'اطلب مكالمة', note = 'مفيش دفع دلوقتي. بنستخدم رقمك عشان نكلمك عن مشروعك بس.', onSent }) {
   const [packageId, setPackageId] = useState('');
   const [platform, setPlatform] = useState('unsure');
-  const [values, setValues] = useState({ name: '', phone: '', message: '' });
+  const [large, setLarge] = useState(false); // a project bigger than the packages, from /contact?project=large
+  const [values, setValues] = useState({ name: '', phone: '', company: '', message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [serverError, setServerError] = useState('');
@@ -22,6 +23,7 @@ export function LeadForm({ path, full = false, preview = '', pick = null, id = '
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     if (packageById(query.get('package'))) setPackageId(query.get('package'));
+    setLarge(full && query.get('project') === 'large');
     if (PLATFORM_CHOICES.some(([id]) => id === query.get('platform'))) setPlatform(query.get('platform'));
   }, []);
   // The shop estimate on the homepage makes the choice too.
@@ -29,10 +31,11 @@ export function LeadForm({ path, full = false, preview = '', pick = null, id = '
   useEffect(() => { if (status === 'sent') done.current?.focus(); }, [status]);
 
   const chosen = packageById(packageId);
+  // Every published package is built on WordPress, so choosing one settles the platform.
   const platformName = PLATFORM_CHOICES.find(([id]) => id === platform)[1];
-  const projectType = service || [categoryOfPackage(packageId)?.label, platform === 'unsure' ? (chosen ? '' : 'المنصة لسه مش محددة') : platformName].filter(Boolean).join('، ');
+  const projectType = service || [large && 'مشروع أكبر من الباقات', categoryOfPackage(packageId)?.label, chosen ? 'WordPress' : platform === 'unsure' ? 'المنصة لسه مش محددة' : platformName].filter(Boolean).join('، ');
   const set = (key) => (e) => { setValues({ ...values, [key]: e.target.value }); setErrors({ ...errors, [key]: undefined }); };
-  const summary = ['أهلًا CartMakers،', values.name && `أنا ${values.name}`, chosen && `الباقة: ${chosen.name} (${chosen.price.toLocaleString('en-US')} جنيه)`, projectType && `المشروع: ${projectType}`, preview, values.message].filter(Boolean).join('\n');
+  const summary = ['أهلًا CartMakers،', values.name && `أنا ${values.name}`, values.company && `الشركة: ${values.company}`, chosen && `الباقة: ${chosen.name} (${chosen.price.toLocaleString('en-US')} جنيه)`, projectType && `المشروع: ${projectType}`, preview, values.message].filter(Boolean).join('\n');
 
   async function submit(e) {
     e.preventDefault();
@@ -48,7 +51,7 @@ export function LeadForm({ path, full = false, preview = '', pick = null, id = '
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: values.name.trim(), phone, package_id: packageId, project_type: projectType, message: [preview, values.message.trim()].filter(Boolean).join('\n'), source: path, website: form.current.elements.website.value }),
+        body: JSON.stringify({ name: values.name.trim(), phone, company: values.company.trim(), package_id: packageId, project_type: projectType, message: [preview, values.message.trim()].filter(Boolean).join('\n'), source: path, website: form.current.elements.website.value }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(/[ء-ي]/.test(result.message || '') ? result.message : '');
@@ -85,7 +88,13 @@ export function LeadForm({ path, full = false, preview = '', pick = null, id = '
         <input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" maxLength={40} placeholder="01xxxxxxxxx" />
         {errors.phone && <p className="error" id={`${id}-phone-error`}>{errors.phone}</p>}
       </div>
-      {(full || chosen) && (
+      {large && (
+        <div className="field">
+          <label htmlFor={`${id}-company`}>اسم الشركة <span>اختياري</span></label>
+          <input {...field('company')} autoComplete="organization" maxLength={160} />
+        </div>
+      )}
+      {(full || chosen) && !large && (
         <div className="field">
           <label htmlFor={`${id}-package`}>الباقة</label>
           <select id={`${id}-package`} value={packageId} onChange={(e) => setPackageId(e.target.value)}>
@@ -98,17 +107,17 @@ export function LeadForm({ path, full = false, preview = '', pick = null, id = '
       )}
       {full && (
         <>
-          <fieldset className="field">
+          {chosen ? <p className="field-note">الباقات دي على WordPress. لو عايز Shopify أو قُمرة أو سلة أو زد، اختار «لسه مش محدد» في الباقة.</p> : <fieldset className="field">
             <legend>المنصة</legend>
             <div className="chips">
               {PLATFORM_CHOICES.map(([value, label]) => (
                 <label key={value} className="chip"><input type="radio" name="platform" value={value} checked={platform === value} onChange={() => setPlatform(value)} /><span>{label}</span></label>
               ))}
             </div>
-          </fieldset>
+          </fieldset>}
           <div className="field">
-            <label htmlFor={`${id}-message`}>حاجة تحب نعرفها؟ <span>اختياري</span></label>
-            <textarea {...field('message')} rows={3} maxLength={1000} />
+            <label htmlFor={`${id}-message`}>{large ? 'محتاج إيه بالظبط؟' : 'حاجة تحب نعرفها؟'} <span>اختياري</span></label>
+            <textarea {...field('message')} rows={large ? 5 : 3} placeholder={large ? 'عدد الصفحات أو المنتجات، والربط المطلوب، والميعاد اللي يناسبك' : undefined} maxLength={1000} />
           </div>
         </>
       )}

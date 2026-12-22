@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronDown, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, ChevronDown, MessageCircle, Volume2, VolumeX } from 'lucide-react';
 import { SHOPS, SIGN_COLORS } from '../data/street.js';
-import { measure, track } from '../lib/contact.js';
+import { DEFAULT_WA_MESSAGE, measure, track, waLink } from '../lib/contact.js';
 import { Estimate } from './Estimate.jsx';
 import { Keepsake } from './Keepsake.jsx';
 
@@ -171,10 +171,12 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
     track('shop_opened');
   };
   const stop = (i) => ({ className: `stop${mode === 'flat' || at === i ? ' on' : ''}`, onFocus: (e) => { if (mode !== 'flat' && at !== i && e.target.matches(':focus-visible')) goTo(i); } });
-  const picture = (id, first) => mode === 'flat' && <img className="stop-picture" src={`/street/shop-${id}.webp`} alt="" width="1920" height="1000" loading={first ? 'eager' : 'lazy'} />;
+  const picture = (id) => mode === 'flat' && <img className="stop-picture" src={`/street/shop-${id}.webp`} alt="" width="1920" height="1000" loading="lazy" />;
 
   return (
-    <section className={`street ${mode}${open ? ' opened' : ''}`} ref={root} style={{ '--stops': SHOPS.length, '--neon': color }} data-hide-whatsapp>
+    <section className={`street ${mode}${open ? ' opened' : ''}`} ref={root} style={{ '--stops': SHOPS.length, '--neon': color }}>
+      {/* The WhatsApp button waits until the visitor has walked past their own shop's form. */}
+      <span className="street-first" data-hide-whatsapp aria-hidden="true" />
       <div className="street-stage">
         <picture className="street-poster" aria-hidden="true">
           <source media="(max-width: 700px)" srcSet="/street/shop-street-tall.webp" width="780" height="1240" />
@@ -186,7 +188,6 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
         </nav>
         {mode === 'live' && audible && <button type="button" className="street-sound" aria-pressed={!muted} aria-label="صوت الشارع" title={!muted ? 'اقفل صوت الشارع' : 'شغّل صوت الشارع'} onClick={listen}>{muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}<span>{muted ? 'شغّل الصوت' : 'الصوت شغال'}</span></button>}
         <div {...stop(0)}>
-          {picture('street', true)}
           <div className="stop-text">
             <div className="before" hidden={open}>
               <h1>{title}</h1>
@@ -195,6 +196,7 @@ export function Street({ brand, onBrand, answers, onAnswers, title, lede }) {
                 <input ref={field} value={brand.name} maxLength={16} onChange={(e) => onBrand({ name: e.target.value })} placeholder="اسم مشروعك" aria-label="اسم مشروعك" autoComplete="off" />
                 <button className="btn btn-lime">افتح المحل</button>
               </form>
+              <p className="street-quick"><a href="#packages">شوف الأسعار</a><a href={waLink(DEFAULT_WA_MESSAGE)} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> كلمنا على واتساب</a></p>
             </div>
             {open && (
               <div className="after" role="status">

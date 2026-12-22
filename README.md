@@ -31,6 +31,8 @@ The contact endpoint sends the selected platform, package, add-ons, and estimate
 ## SEO
 The site updates title, description, canonical, Open Graph, Twitter, and JSON-LD metadata per route. Static `sitemap.xml` and `robots.txt` are included for launch.
 
+Projects with `live: true` in `src/data/projects.js` link to the client's real site. Open the site and check it before turning that on.
+
 ## Niche pages
 `/services/clinics` and `/services/real-estate` are driven by `src/data/niches.js` (copy) and `src/components/NichePages.jsx`. They use "نموذج مقترح" labels; do not add client names, results or prices that are not real.
 
@@ -79,5 +81,9 @@ The sound (`src/street/sound.js`) is made in the browser and kept quiet, as if f
 After opening their shop, visitors can take it away as a picture and a 7 second MP4 (`src/street/keepsake.js`). Both are painted in the browser over `public/street/mine-*.webp`; nothing is uploaded. Browsers without an H.264 encoder offer the picture only. Redraw the two pictures with `node scripts/render-street.mjs mine`.
 
 After opening their shop, visitors can also ask "محلي بكام؟" (`src/components/Estimate.jsx`): three questions give the platform, package, price and delivery time, ready to send on WhatsApp or carry into the request form. The questions are in `src/data/estimate.js`; every price comes from `packages.js`. Shopify, Qumra, Salla and Zid have no published price, so it says so instead of giving a number.
+
+The same questions open from the packages (`PackagePicker`), for visitors who never open a shop. Projects larger than the packages go to `/contact?project=large`, which asks for the company and what it needs.
+
+Every visitor needs a way out of the street: prices and WhatsApp are linked under the shop's name field, the WhatsApp button appears from the second shop on, and phones have a call button in the header.
 
 Store offer terms and the delivery time of every package live in `src/data/offer.js`.

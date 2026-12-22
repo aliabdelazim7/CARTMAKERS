@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Check, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowUpLeft, Check, Mail, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import { projects } from '../data/projects.js';
 import { qumraStores } from '../data/qumraStores.js';
@@ -48,8 +48,8 @@ export function ServicePage({ service: s, path }) {
     <Layout path={path} whatsapp={wa}>
       <PageHero title={s.title} lede={s.lede} shop={s.shop} crumb={['/services', 'كل الخدمات']}>
         <div className="actions">
-          <a className="btn btn-lime" href={waLink(wa)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /> اسأل عن السعر</a>
-          <a className="btn btn-ghost" href={contactHref}>اطلب مكالمة</a>
+          <a className="btn btn-lime" href={waLink(wa)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /> {s.category ? 'كلمنا على واتساب' : 'اسأل عن السعر'}</a>
+          {s.category ? <a className="btn btn-ghost" href="#packages">شوف الأسعار</a> : <a className="btn btn-ghost" href={contactHref}>اطلب مكالمة</a>}
         </div>
       </PageHero>
       <section className="band problem">
@@ -145,7 +145,7 @@ export function ProjectPage({ project: p, path }) {
     <Layout path={path}>
       <section className="project-hero" style={{ '--field': p.color }}>
         <div className="wrap">
-          <div><nav className="crumb"><a href="/portfolio">أعمالنا</a></nav><h1><bdi>{p.title}</bdi></h1><p className="lede">{p.summary}</p></div>
+          <div><nav className="crumb"><a href="/portfolio">أعمالنا</a></nav><h1><bdi>{p.title}</bdi></h1><p className="lede">{p.summary}</p>{p.live && <a className="btn btn-ghost" href={p.url} target="_blank" rel="noopener noreferrer">افتح الموقع الحقيقي <ArrowUpLeft size={18} aria-hidden="true" /></a>}</div>
           <img src={p.image} alt={`الصفحة الرئيسية لموقع ${p.title}`} width="893" height="768" fetchPriority="high" />
         </div>
       </section>

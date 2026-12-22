@@ -54,6 +54,7 @@ main:focus{outline:0}
 .skip{position:absolute;inset-inline-start:16px;top:-80px;background:var(--lime);color:var(--ink);padding:10px 18px;border-radius:var(--r);z-index:30}
 .skip:focus{top:14px}
 .logo{width:184px;height:auto}
+.header-call{display:none;place-items:center;width:48px;height:48px;margin-inline-start:auto;color:var(--lime)}
 .menu-button{display:none;width:48px;height:48px;place-items:center;border:0;background:none;color:#fff}
 .nav{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px)}
 .nav a:not(.btn),.nav-services>button{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;background:none;border:0}
@@ -154,10 +155,17 @@ main:focus{outline:0}
 /* No WebGL, data saver or a slow device: the same shops as pictures, one under the other */
 .street.flat{height:auto}
 .flat .street-stage{position:static;height:auto;min-height:0}
-.flat .street-stage canvas,.flat .street-poster,.flat .street-nav,.flat .street-down{display:none}
+.flat .street-stage canvas,.flat .street-down{display:none}
+.flat .street-poster img{height:min(86svh,820px)}
 .flat .stop{position:relative;overflow:hidden;min-height:min(86svh,820px);display:grid;align-items:end}
+.flat .stop:nth-of-type(n+2){min-height:min(66svh,620px)}
 .stop-picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .flat .stop-text{position:relative}
+.street-first{position:absolute;inset:0 0 auto;height:36svh;pointer-events:none}
+.flat .street-first{height:70svh}
+.street-quick{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
+.street-quick a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-underline-offset:6px}
+.lifted .street-quick{visibility:hidden}
 
 /* Choices */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -234,6 +242,11 @@ main:focus{outline:0}
 .price{margin:8px 0 12px;color:var(--ink)}
 .price strong{font:700 46px/1.3 Alexandria,sans-serif}
 .package-for{min-height:3.5em;color:var(--ink);font-weight:600}
+.package-fit{margin-top:6px;font-size:15px;line-height:1.7}
+.packages-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:28px;padding:18px 24px;background:var(--ink);color:#fff;border-radius:var(--r);font-weight:600;--focus:var(--lime)}
+.larger{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:28px;padding-top:28px;border-top:2px solid var(--ink)}
+.larger>div{flex:1 1 340px;max-width:64ch}
+.larger p{margin-top:6px}
 .ticks{display:grid;gap:10px;margin:20px 0}
 .ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:16px;line-height:1.65}
 .ticks svg{margin-top:4px;color:var(--olive)}
@@ -280,6 +293,7 @@ main:focus{outline:0}
 .field input:not([type=radio]),.field select,.field textarea{width:100%;min-height:54px;padding:12px 16px;border:1.5px solid #8b937f;border-radius:var(--r);background:#fff;color:var(--ink);font-size:17px}
 .field input[dir=ltr]{text-align:right}
 .field [aria-invalid]{border-color:var(--error)!important}
+.field-note{font-size:15px;line-height:1.7}
 .error{color:var(--error);font-size:15px}
 .error a{font-weight:600}
 .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -332,6 +346,7 @@ main:focus{outline:0}
 .project-hero .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:32px 64px;align-items:center;padding-top:clamp(40px,5vw,72px)}
 .project-hero h1{color:inherit}
 .project-hero .lede{margin-top:16px}
+.project-hero .btn{margin-top:24px}
 .project-hero img{width:100%;height:clamp(280px,42vw,600px);object-fit:cover;object-position:top;border-radius:8px 8px 0 0;box-shadow:0 20px 60px #0a0f1a66}
 .store-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px}
 .store-links a{display:grid;text-decoration:none}
@@ -423,7 +438,7 @@ main:focus{outline:0}
   .footer-about{grid-column:1/-1}
 }
 @media(max-width:960px){
-  .menu-button{display:grid}
+  .menu-button,.header-call{display:grid}
   .nav{display:none}
   .menu-open{overflow:hidden}
   .nav.open{position:fixed;inset:76px 0 0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px var(--gutter) 32px;background:var(--ink);overflow-y:auto}
@@ -442,6 +457,10 @@ main:focus{outline:0}
   .articles a{grid-template-columns:1fr}
 }
 @media(max-width:640px){
+  /* Every kind of project in view: tabs cut off at the edge were easy to miss */
+  .tabs{flex-wrap:wrap;gap:8px;overflow:visible;border:0}
+  .tabs button{flex:1 1 auto;min-height:48px;padding:8px 14px;border-radius:var(--r);background:#fff}
+  .packages-help .btn,.larger .btn{width:100%}
   .street-nav button{padding:6px 13px;font-size:15px}
   .street-down{display:none}
   .stop form{flex-wrap:nowrap}
