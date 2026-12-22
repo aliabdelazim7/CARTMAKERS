@@ -110,6 +110,9 @@ main:focus{outline:0}
 .street-nav{position:absolute;top:16px;inset-inline:0;z-index:2;display:flex;justify-content:center;gap:4px;padding-inline:12px}
 .street-nav button{min-height:44px;padding:6px 18px;border:0;border-radius:24px;background:#070a14b3;color:#fff;font-size:16px;font-weight:600}
 .street-nav button[aria-current]{background:#fff;color:var(--ink)}
+.street-sound{position:absolute;top:16px;inset-inline-end:var(--gutter);z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:6px 16px;border:0;border-radius:24px;background:#070a14b3;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.street-sound[aria-pressed=true]{color:var(--lime)}
+@media(max-width:900px){.street-sound{top:72px;inset-inline-end:16px;padding:0}.street-sound span{display:none}}
 .street-down{position:absolute;inset-inline-start:var(--gutter);bottom:max(36px,5vh);z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:#fff;font-weight:600}
 /* The words wait for the shutter */
 @keyframes appear{from{opacity:0}}
