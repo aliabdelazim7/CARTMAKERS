@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { estimate } from '../data/estimate.js';
 import { OFFER, RENEWAL } from '../data/offer.js';
 import { SIGN_COLORS } from '../data/street.js';
+import { CheckupBand } from './Checkup.jsx';
 import { Faq, Layout } from './Layout.jsx';
 import { LeadForm } from './LeadForm.jsx';
 import { PackagePicker } from './Packages.jsx';
@@ -51,6 +52,8 @@ export function HomePage({ path }) {
           <DemoRow keys={['shoes', 'skincare', 'dental', 'travel']} />
         </div>
       </section>
+
+      <CheckupBand path={path} />
 
       <section className="offer" id="offer">
         <div className="wrap offer-grid">

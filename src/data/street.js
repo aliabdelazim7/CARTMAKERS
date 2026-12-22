@@ -34,6 +34,7 @@ export const STOREFRONTS = {
   portfolio: { sign: 'أعمالنا', color: '#ff8a45', window: '9ten' },
   about: { sign: 'CartMakers', color: '#c7f36b', room: '#2c3a5c' },
   insights: { sign: 'المدونة', color: '#ff9cc8', room: '#5a2742' },
+  checkup: { sign: 'افحص متجرك', color: '#7ff0d8', room: '#0b4a4f' },
   policies: { sign: 'السياسات', color: '#6fa8ff', room: '#223456' },
   closed: { sign: 'مقفول', color: '#ff7a5c', shut: true },
   street: { sign: 'اسم مشروعك', color: '#c7f36b', shut: true, dark: true },

@@ -9,6 +9,7 @@ import {
   TRAVEL_PACKAGES,
   CLINIC_PACKAGES,
 } from '../src/data/packages.js';
+import { RETRY_AFTER_SECONDS, clientIp, createLimiter, isSameOrigin, readBody } from '../server/guard.js';
 
 const PACKAGES = new Map(
   [...DETAILED_PACKAGES, ...ECOMMERCE_PACKAGES, ...COURSE_PACKAGES, ...TRAVEL_PACKAGES, ...CLINIC_PACKAGES]
@@ -26,29 +27,10 @@ const ADDONS = new Map([
 ]);
 
 const MAX_BODY_BYTES = 20000;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX_REQUESTS = 5;
-const RATE_MAX_TRACKED_IPS = 5000;
 const TELEGRAM_ATTEMPTS = 2;
 const TELEGRAM_TIMEOUT_MS = 5000;
 
-// Best effort only: each serverless instance keeps its own counter.
-// The hard limit belongs in a Vercel WAF rate limiting rule on /api/contact.
-const hits = new Map();
-function rateLimited(ip) {
-  const now = Date.now();
-  if (hits.size >= RATE_MAX_TRACKED_IPS) {
-    for (const [key, times] of hits) {
-      if (times[times.length - 1] <= now - RATE_WINDOW_MS) hits.delete(key);
-    }
-    if (hits.size >= RATE_MAX_TRACKED_IPS) hits.clear();
-  }
-  const recent = (hits.get(ip) || []).filter((time) => time > now - RATE_WINDOW_MS);
-  const limited = recent.length >= RATE_MAX_REQUESTS;
-  if (!limited) recent.push(now);
-  hits.set(ip, recent);
-  return limited;
-}
+const rateLimited = createLimiter(5);
 
 // Multi-line text: drops control and text-direction characters, keeps line breaks.
 function text(value, max) {
@@ -87,24 +69,6 @@ function whatsappLink(phone) {
   if (/^201[0125]\d{8}$/.test(digits)) return `https://wa.me/${digits}`;
   if (/^(\+|00)/.test(phone) && digits.length >= 10) return `https://wa.me/${digits}`;
   return '';
-}
-
-function isSameOrigin(req) {
-  try {
-    return new URL(String(req.headers.origin)).host === String(req.headers.host);
-  } catch {
-    return false;
-  }
-}
-
-// Vercel parses the body lazily and throws from the getter when the JSON is invalid.
-function readBody(req) {
-  try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-    return body && typeof body === 'object' && !Array.isArray(body) ? body : null;
-  } catch {
-    return null;
-  }
 }
 
 function object(value) {
@@ -224,9 +188,8 @@ export default async function handler(req, res) {
     return fail(422, 'من فضلك اكتب بريد إلكتروني صحيح.');
   }
 
-  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
-  if (rateLimited(ip)) {
-    res.setHeader('Retry-After', String(RATE_WINDOW_MS / 1000));
+  if (rateLimited(clientIp(req))) {
+    res.setHeader('Retry-After', RETRY_AFTER_SECONDS);
     return fail(429, 'بعت طلبات كتير في وقت قصير. حاول تاني بعد 10 دقايق.');
   }
 

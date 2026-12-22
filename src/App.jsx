@@ -2,10 +2,11 @@ import React from 'react';
 import { projects } from './data/projects.js';
 import { insightArticles } from './data/insights.js';
 import { serviceByPath } from './data/services.js';
+import { CheckupPage } from './components/Checkup.jsx';
 import { HomePage } from './components/Home.jsx';
 import { AboutPage, ArticlePage, ContactPage, InsightsPage, NotFoundPage, PackagesPage, PoliciesPage, PortfolioPage, ProjectPage, ServicePage, ServicesPage } from './components/Pages.jsx';
 
-const PAGES = { '/': HomePage, '/services': ServicesPage, '/packages': PackagesPage, '/portfolio': PortfolioPage, '/about': AboutPage, '/contact': ContactPage, '/insights': InsightsPage, '/policies': PoliciesPage };
+const PAGES = { '/': HomePage, '/services': ServicesPage, '/packages': PackagesPage, '/portfolio': PortfolioPage, '/about': AboutPage, '/contact': ContactPage, '/checkup': CheckupPage, '/insights': InsightsPage, '/policies': PoliciesPage };
 
 export const normalizePath = (path) => path.replace(/\/+$/, '') || '/';
 

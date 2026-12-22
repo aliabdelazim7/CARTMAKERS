@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
 import { SERVICE_GROUPS } from '../data/services.js';
 import { DEFAULT_WA_MESSAGE, EMAIL_HREF, PHONE_DISPLAY, TEL_HREF, waLink } from '../lib/contact.js';
 
-const NAV = [['/packages', 'الباقات'], ['/portfolio', 'أعمالنا'], ['/insights', 'المدونة'], ['/about', 'من نحن']];
+const NAV = [['/packages', 'الباقات'], ['/portfolio', 'أعمالنا'], ['/checkup', 'افحص متجرك'], ['/insights', 'المدونة'], ['/about', 'من نحن']];
 
 function Logo() {
   return <img className="logo" src="/assets/cartmakers-logo-on-dark.webp" alt="CartMakers" width="580" height="88" />;

@@ -6,7 +6,8 @@ import { cleanPhone, measure, track, waLink } from '../lib/contact.js';
 
 const PLATFORM_CHOICES = [...PLATFORMS.map((p) => [p.id, p.name]), ['unsure', 'لسه مش عارف']];
 
-export function LeadForm({ path, full = false, preview = '', pick = null }) {
+// `id` keeps the fields apart when a page has two forms.
+export function LeadForm({ path, full = false, preview = '', pick = null, id = 'lead', service = '', submitLabel = 'اطلب مكالمة', note = 'مفيش دفع دلوقتي. بنستخدم رقمك عشان نكلمك عن مشروعك بس.', onSent }) {
   const [packageId, setPackageId] = useState('');
   const [platform, setPlatform] = useState('unsure');
   const [values, setValues] = useState({ name: '', phone: '', message: '' });
@@ -29,7 +30,7 @@ export function LeadForm({ path, full = false, preview = '', pick = null }) {
 
   const chosen = packageById(packageId);
   const platformName = PLATFORM_CHOICES.find(([id]) => id === platform)[1];
-  const projectType = [categoryOfPackage(packageId)?.label, platform === 'unsure' ? (chosen ? '' : 'المنصة لسه مش محددة') : platformName].filter(Boolean).join('، ');
+  const projectType = service || [categoryOfPackage(packageId)?.label, platform === 'unsure' ? (chosen ? '' : 'المنصة لسه مش محددة') : platformName].filter(Boolean).join('، ');
   const set = (key) => (e) => { setValues({ ...values, [key]: e.target.value }); setErrors({ ...errors, [key]: undefined }); };
   const summary = ['أهلًا CartMakers،', values.name && `أنا ${values.name}`, chosen && `الباقة: ${chosen.name} (${chosen.price.toLocaleString('en-US')} جنيه)`, projectType && `المشروع: ${projectType}`, preview, values.message].filter(Boolean).join('\n');
 
@@ -53,6 +54,7 @@ export function LeadForm({ path, full = false, preview = '', pick = null }) {
       if (!response.ok || !result.ok) throw new Error(/[ء-ي]/.test(result.message || '') ? result.message : '');
       track('brief_submitted', { package: chosen?.name || 'none' }, 'Lead');
       setStatus('sent');
+      onSent?.();
     } catch (error) {
       measure('form_failed', { page: path });
       setServerError(error instanceof TypeError || !error.message ? 'الطلب ماوصلش. جرب تاني، أو ابعته لنا على واتساب.' : error.message);
@@ -70,23 +72,23 @@ export function LeadForm({ path, full = false, preview = '', pick = null }) {
       </div>
     );
   }
-  const field = (key) => ({ id: `lead-${key}`, name: key, value: values[key], onChange: set(key), 'aria-invalid': errors[key] ? true : undefined, 'aria-describedby': errors[key] ? `lead-${key}-error` : undefined });
+  const field = (key) => ({ id: `${id}-${key}`, name: key, value: values[key], onChange: set(key), 'aria-invalid': errors[key] ? true : undefined, 'aria-describedby': errors[key] ? `${id}-${key}-error` : undefined });
   return (
     <form className="lead" ref={form} onSubmit={submit} onFocus={() => { if (!started.current) { started.current = true; measure('form_started', { page: path }); } }} noValidate data-hide-whatsapp>
       <div className="field">
-        <label htmlFor="lead-name">اسمك</label>
+        <label htmlFor={`${id}-name`}>اسمك</label>
         <input {...field('name')} autoComplete="name" maxLength={100} />
-        {errors.name && <p className="error" id="lead-name-error">{errors.name}</p>}
+        {errors.name && <p className="error" id={`${id}-name-error`}>{errors.name}</p>}
       </div>
       <div className="field">
-        <label htmlFor="lead-phone">رقم الموبايل أو الواتساب</label>
+        <label htmlFor={`${id}-phone`}>رقم الموبايل أو الواتساب</label>
         <input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" maxLength={40} placeholder="01xxxxxxxxx" />
-        {errors.phone && <p className="error" id="lead-phone-error">{errors.phone}</p>}
+        {errors.phone && <p className="error" id={`${id}-phone-error`}>{errors.phone}</p>}
       </div>
       {(full || chosen) && (
         <div className="field">
-          <label htmlFor="lead-package">الباقة</label>
-          <select id="lead-package" value={packageId} onChange={(e) => setPackageId(e.target.value)}>
+          <label htmlFor={`${id}-package`}>الباقة</label>
+          <select id={`${id}-package`} value={packageId} onChange={(e) => setPackageId(e.target.value)}>
             <option value="">لسه مش محدد</option>
             {PACKAGE_CATEGORIES.map((c) => (
               <optgroup key={c.id} label={c.label}>{c.list.map((p) => <option key={p.id} value={p.id}>{p.name}، {p.price.toLocaleString('en-US')} جنيه</option>)}</optgroup>
@@ -99,21 +101,21 @@ export function LeadForm({ path, full = false, preview = '', pick = null }) {
           <fieldset className="field">
             <legend>المنصة</legend>
             <div className="chips">
-              {PLATFORM_CHOICES.map(([id, label]) => (
-                <label key={id} className="chip"><input type="radio" name="platform" value={id} checked={platform === id} onChange={() => setPlatform(id)} /><span>{label}</span></label>
+              {PLATFORM_CHOICES.map(([value, label]) => (
+                <label key={value} className="chip"><input type="radio" name="platform" value={value} checked={platform === value} onChange={() => setPlatform(value)} /><span>{label}</span></label>
               ))}
             </div>
           </fieldset>
           <div className="field">
-            <label htmlFor="lead-message">حاجة تحب نعرفها؟ <span>اختياري</span></label>
+            <label htmlFor={`${id}-message`}>حاجة تحب نعرفها؟ <span>اختياري</span></label>
             <textarea {...field('message')} rows={3} maxLength={1000} />
           </div>
         </>
       )}
       <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {serverError && <div className="error" role="alert"><p>{serverError}</p><a href={waLink(summary)} target="_blank" rel="noopener noreferrer">ابعت نفس البيانات على واتساب</a></div>}
-      <button className="btn btn-lime" disabled={status === 'busy'}>{status === 'busy' ? 'بنبعت طلبك…' : 'اطلب مكالمة'}</button>
-      <p className="fine">مفيش دفع دلوقتي. بنستخدم رقمك عشان نكلمك عن مشروعك بس.</p>
+      <button className="btn btn-lime" disabled={status === 'busy'}>{status === 'busy' ? 'بنبعت طلبك…' : submitLabel}</button>
+      <p className="fine">{note}</p>
     </form>
   );
 }
