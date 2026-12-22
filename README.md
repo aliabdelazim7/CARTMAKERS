@@ -42,6 +42,17 @@ The built-in limit (5 requests per IP in 10 minutes) is kept per server instance
 ## Security policy
 `vercel.json` blocks inline scripts, except the Meta Pixel snippet in `index.html`, which is allowed by its hash. Editing that snippet changes the hash. Put JavaScript in a file or module; `npm run test:csp` fails on other inline scripts and `onclick`-style attributes. A new third-party script or analytics tool needs its domains added to the policy.
 
+## Analytics
+`public/analytics.js` loads Google Analytics 4 on cart-makers.com only, so previews and tests are not counted. `track()` in `src/lib/contact.js` sends an event to Meta Pixel and Google; `measure()` sends to Google only. Never pass anything the visitor typed. Do not also add a Tag Manager container with the same GA4 ID, or visits are counted twice.
+
+| Event | When |
+| --- | --- |
+| `street_stop` (`shop`, `stop`) | The visitor stays at a shop for 1.5 seconds, once per shop. 3D street only |
+| `shop_opened`, `shop_kept`, `shop_shared` | They open their shop, make its picture or film, share it |
+| `form_started`, `form_failed` | They enter the request form; sending it fails |
+| `generate_lead` | The request is accepted |
+| `whatsapp_clicked`, `phone_clicked` | They choose to message or call |
+
 ## Checks
 `npm test` (contact endpoint), then `npm run build`, `npm run test:seo`, `npm run test:csp` and `npm run test:browser`. GitHub Actions runs them on every pull request.
 

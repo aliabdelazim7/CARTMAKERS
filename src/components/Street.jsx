@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { SHOPS, SIGN_COLORS } from '../data/street.js';
-import { track } from '../lib/contact.js';
+import { measure, track } from '../lib/contact.js';
 import { Keepsake } from './Keepsake.jsx';
 
 const STOPS = [['mine', 'محلك'], ['work', 'شغلنا'], ['platforms', 'المنصات'], ['offer', 'العرض']].map(([group, label]) => [Math.max(0, SHOPS.findIndex((s) => s.group === group)), label]);
@@ -16,7 +16,7 @@ export function Street({ brand, onBrand, title, lede }) {
   const [open, setOpen] = useState(false);
   const [keeping, setKeeping] = useState(false);
   const [loud, setLoud] = useState(false);
-  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {}), sound = useRef(null);
+  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {}), sound = useRef(null), visited = useRef(new Set());
   const name = brand.name.trim();
   const color = SIGN_COLORS[brand.color][1];
 
@@ -106,6 +106,17 @@ export function Street({ brand, onBrand, title, lede }) {
   useEffect(() => {
     if (mode !== 'live' || /2g|3g/.test(navigator.connection?.effectiveType) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const wait = setTimeout(() => street.current?.playFilm(at), 500);
+    return () => clearTimeout(wait);
+  }, [mode, at]);
+  // Which shops visitors stop at, each counted once. Walking past does not count.
+  useEffect(() => {
+    if (mode !== 'live' || visited.current.has(at)) return undefined;
+    const wait = setTimeout(() => {
+      // Someone who jumped past the street to the form did not stop at its last shop.
+      if (!root.current || root.current.getBoundingClientRect().bottom < window.innerHeight / 2) return;
+      visited.current.add(at);
+      measure('street_stop', { shop: SHOPS[at].id, stop: at + 1 });
+    }, 1500);
     return () => clearTimeout(wait);
   }, [mode, at]);
   const listen = () => {
