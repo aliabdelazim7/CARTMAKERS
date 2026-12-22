@@ -1,7 +1,7 @@
 
 ## Portfolio
 
-The Arabic-first site includes sixteen public reference samples (نماذج مرجعية) with local presentation snapshots and individual project pages:
+Sixteen client projects, confirmed by the owner, each with its own page:
 
 - `/projects/her-majesty-world`
 - `/projects/black-horses`
@@ -20,8 +20,7 @@ The Arabic-first site includes sixteen public reference samples (نماذج مر
 - `/projects/vervac`
 - `/projects/shopping-online-store`
 
-The portfolio language is intentionally careful: these are third-party sites used as visual and information-architecture references for inspiration. CartMakers did not build all of them, and no client results, speed scores, or implementation technologies are claimed unless separately documented. The canonical list lives in `src/data/projects.js`, which both the app (`src/main.jsx`) and the prerender script (`scripts/prerender.mjs`) read, so counts and routes cannot drift apart.
-
+The canonical list lives in `src/data/projects.js`, which the app and the prerender script both read. No client results or quotes are claimed unless the client gave them.
 
 ## Brand assets
 Official CartMakers primary, light, monochrome, and symbol SVGs are available under `public/assets/`.
@@ -51,5 +50,7 @@ The built-in limit (5 requests per IP in 10 minutes) is kept per server instance
 The homepage opens on a 3D shopping street (`src/street/engine.js`, three.js, loaded after the page). The shops, their neon signs and colours are listed in `src/data/street.js`. Visitors without WebGL, on data saver or on a slow device get the same shops as pictures.
 
 The shopfront pictures at the top of inner pages live in `public/street/shop-*.webp`. After changing a sign or the street, redraw them with `node scripts/render-street.mjs` (needs Playwright with Chromium).
+
+After opening their shop, visitors can take it away as a picture and a 7 second MP4 (`src/street/keepsake.js`). Both are painted in the browser over `public/street/mine-*.webp`; nothing is uploaded. Browsers without an H.264 encoder offer the picture only. Redraw the two pictures with `node scripts/render-street.mjs mine`.
 
 Store offer terms (price, products, delivery) live in `src/data/offer.js`.
