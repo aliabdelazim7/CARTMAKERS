@@ -8,7 +8,7 @@ const money = (n) => n.toLocaleString('en-US');
 
 const message = (shop, r) => [
   'أهلًا CartMakers، عايز أفتح محلي بجد.',
-  `اسم المحل: ${shop}`,
+  shop && `اسم المحل: ${shop}`,
   `النوع: ${r.label}`,
   `المنصة: ${r.platform}`,
   r.pack && `الباقة: ${r.pack.name}`,
@@ -19,7 +19,8 @@ const message = (shop, r) => [
 ].filter(Boolean).join('\n');
 
 // Three questions, then the shop's bill: platform, package, price and delivery, ready to send on WhatsApp.
-export function Estimate({ shop, answers, onAnswers, onClose }) {
+// `callHref` turns the result into the address of the request form; the homepage has its form on the same page.
+export function Estimate({ shop = '', answers, onAnswers, onClose, callHref = () => '#contact' }) {
   const dialog = useRef(null), heading = useRef(null);
   const step = answers.length, result = estimate(answers);
 
@@ -40,7 +41,7 @@ export function Estimate({ shop, answers, onAnswers, onClose }) {
           {step > 0 && <button type="button" className="estimate-back" onClick={() => onAnswers(answers.slice(0, -1))}><ArrowRight size={20} aria-hidden="true" /> رجوع</button>}
           <button type="button" className="estimate-close" onClick={() => dialog.current.close()} aria-label="اقفل"><X size={22} aria-hidden="true" /></button>
         </div>
-        <p className="estimate-sign"><bdi>{shop}</bdi></p>
+        {shop && <p className="estimate-sign"><bdi>{shop}</bdi></p>}
         {question ? (
           <div className="estimate-question" key={step}>
             <p className="estimate-step">سؤال {step + 1} من {STEPS}</p>
@@ -74,7 +75,7 @@ export function Estimate({ shop, answers, onAnswers, onClose }) {
             </div>
             <div className="estimate-actions">
               <a className="btn btn-lime" href={waLink(message(shop, result))} target="_blank" rel="noopener noreferrer" onClick={() => measure('estimate_sent', seen(result))}><MessageCircle size={20} aria-hidden="true" /> ابعته على واتساب</a>
-              <a className="btn btn-ghost" href="#contact" onClick={() => dialog.current.close()}>اطلب مكالمة</a>
+              <a className="btn btn-ghost" href={callHref(result)} onClick={() => dialog.current.close()}>اطلب مكالمة</a>
             </div>
           </>
         )}
