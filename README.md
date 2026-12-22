@@ -49,6 +49,7 @@ The built-in limit (5 requests per IP in 10 minutes) is kept per server instance
 | --- | --- |
 | `street_stop` (`shop`, `stop`) | The visitor stays at a shop for 1.5 seconds, once per shop. 3D street only |
 | `shop_opened`, `shop_kept`, `shop_shared` | They open their shop, make its picture or film, share it |
+| `estimate_opened`, `estimate_ready`, `estimate_sent` (`kind`, `package`, `platform`) | They open "محلي بكام؟", reach the price, send it on WhatsApp |
 | `form_started`, `form_failed` | They enter the request form; sending it fails |
 | `generate_lead` | The request is accepted |
 | `whatsapp_clicked`, `phone_clicked` | They choose to message or call |
@@ -67,5 +68,7 @@ The client shops play a silent recording of the real store being browsed (`film`
 The sound (`src/street/sound.js`) is made in the browser and kept quiet, as if far away. It starts with the visitor's first tap, because browsers block it before that. The button turns it off, which is remembered for the next visit. It stops when the street is out of sight.
 
 After opening their shop, visitors can take it away as a picture and a 7 second MP4 (`src/street/keepsake.js`). Both are painted in the browser over `public/street/mine-*.webp`; nothing is uploaded. Browsers without an H.264 encoder offer the picture only. Redraw the two pictures with `node scripts/render-street.mjs mine`.
+
+After opening their shop, visitors can also ask "محلي بكام؟" (`src/components/Estimate.jsx`): three questions give the platform, package, price and delivery time, ready to send on WhatsApp or carry into the request form. The questions are in `src/data/estimate.js`; every price and time comes from `packages.js`. Shopify, Qumra, Salla and Zid have no published price, so it says so instead of giving a number.
 
 Store offer terms (price, products, delivery) live in `src/data/offer.js`.
