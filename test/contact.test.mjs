@@ -153,3 +153,10 @@ test('a preview deployment works on its own host and labels the message as a tes
   assert.equal((await post(LEAD, { headers })).status, 200);
   assert.match(sent[0], /Preview/);
 });
+
+test('the message says where the visitor came from, and says so when it is unknown', async () => {
+  await post({ ...LEAD, came_from: 'facebook / <b>paid</b>\nالاسم: مزور' });
+  assert.match(sent[0], /<b>جه منين:<\/b> facebook \/ &lt;b&gt;paid&lt;\/b&gt; الاسم: مزور/);
+  await post(LEAD);
+  assert.match(sent[1], /<b>جه منين:<\/b> مش معروف/);
+});
