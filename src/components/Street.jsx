@@ -5,7 +5,7 @@ import { track } from '../lib/contact.js';
 import { Keepsake } from './Keepsake.jsx';
 
 const STOPS = [['mine', 'محلك'], ['work', 'شغلنا'], ['platforms', 'المنصات'], ['offer', 'العرض']].map(([group, label]) => [Math.max(0, SHOPS.findIndex((s) => s.group === group)), label]);
-const INTRO = { work: 'محل إحنا فتحناه', platforms: 'محل ممكن يبقى محلك', offer: 'وده أول محل ليك' };
+const INTRO = { work: 'متجر حقيقي إحنا عملناه', platforms: 'محل ممكن يبقى محلك', offer: 'وده أول محل ليك' };
 
 // The camera rests in front of each shop and moves between them.
 const restful = (p) => { const i = Math.floor(p), f = Math.min(1, Math.max(0, (p - i - 0.12) / 0.76)); return i + f * f * (3 - 2 * f); };
@@ -101,6 +101,12 @@ export function Street({ brand, onBrand, title, lede }) {
 
   // The street stops while the visitor's picture and film are made over it.
   const keep = (on) => { covered.current = on; rerun.current(); setKeeping(on); if (on) track('shop_kept'); };
+  // A store's film starts once the visitor has stopped there, not while they walk past.
+  useEffect(() => {
+    if (mode !== 'live' || /2g|3g/.test(navigator.connection?.effectiveType) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const wait = setTimeout(() => street.current?.playFilm(at), 500);
+    return () => clearTimeout(wait);
+  }, [mode, at]);
   const goTo = (i) => {
     if (mode === 'flat') { root.current.querySelectorAll('.stop')[i].scrollIntoView(); return; }
     const box = root.current.getBoundingClientRect();

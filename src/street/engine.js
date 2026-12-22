@@ -197,15 +197,21 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
     const spill = put(plane(5.4, 5), basic({ map: spillMap, color: '#ffe2b0', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0.045, 2.55, g);
     spill.rotation.x = -Math.PI / 2;
     const inside = new THREE.Group(); g.add(inside);
-    let inner = null;
+    let inner = null, screen = null;
     if (shop.id === 'mine') {
       visitorRoom(inside);
       inner = put(plane(4.6, 0.96), basic({ map: on.material.map, transparent: true, blending: THREE.AdditiveBlending, toneMapped: false, depthWrite: false }), 0, 2.05, -8.9, inside);
     } else if (shop.window) {
       put(plane(5.1, 3.15), basic({ color: shop.color }), 0, 1.575, -0.35, inside);
       put(plane(4.6, 2.85), basic({ map: picture(shop.window), toneMapped: false, color: '#e8e8e8' }), 0, 1.6, -0.25, inside);
+      if (shop.film && !still) {
+        const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none' }), map = new THREE.VideoTexture(video);
+        map.colorSpace = THREE.SRGBColorSpace;
+        screen = put(plane(4.6, 2.85), basic({ map, toneMapped: false, color: '#e8e8e8', transparent: true, opacity: 0 }), 0, 1.6, -0.24, inside);
+        screen.visible = false; screen.userData = { video, src: shop.film };
+      }
     } else if (shop.room) paintedRoom(inside, shop.room, shop.color);
-    return { shop, x, off, on, door, map, halo, spill, inside, inner, color: new THREE.Color(shop.color), t: 0, neon: 0, open: 0 };
+    return { shop, x, off, on, door, map, halo, spill, inside, inner, screen, color: new THREE.Color(shop.color), t: 0, neon: 0, open: 0 };
   });
   for (const x of [first, first / 2, last + STEP, last]) {
     block(5.3, 1.15, 0.35, x, 3.72, 0.2, '#262c37');
@@ -243,6 +249,17 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
     u.door.visible = k > 0.002; u.door.scale.y = k; u.door.position.y = 3.15 - 1.575 * k; u.map.repeat.y = k; u.inside.visible = u.open > 0;
     if (u.inner) u.inner.material.opacity = u.open;
   }
+  // Only the store in front of the visitor plays, and its film is fetched when they first stop there.
+  let showing = -1;
+  function film() {
+    units.forEach(({ screen }, i) => {
+      if (!screen) return;
+      const { video, src } = screen.userData;
+      if (i !== showing || !running) { video.pause(); return; }
+      if (!video.src) video.src = src;
+      video.play().catch(() => {}); // power saving can refuse: the picture behind stays
+    });
+  }
   function draw(dt) {
     clock += dt;
     road.material.uniforms.time.value = clock;
@@ -268,6 +285,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
       if (!still) { u.neon = u === mine ? neonAt(t) : neonAt(t * 1.4); u.open = u === mine ? span(t, 1.3, 3.2) : span(t, 0.45, 1.6); }
       u.door.parent.visible = away < 22;
       dress(u);
+      if (u.screen) { const m = u.screen.material, ready = u.screen.userData.video.currentTime > 0; m.opacity = ready ? Math.min(1, m.opacity + dt * 3) : 0; u.screen.visible = m.opacity > 0; }
     }
     const near = Math.max(0, 1 - Math.abs(close.x - x) / 5);
     neonLight.color.copy(close.color); neonLight.position.set(close.x, 3.8, 1.8); neonLight.intensity = close.neon * 13 * near;
@@ -319,7 +337,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
   // Shaders and pictures reach the graphics chip now, not the first time a shop comes into view.
   if (!still) {
     const maps = new Set();
-    scene.traverse((o) => { if (o.material?.map) maps.add(o.material.map); });
+    scene.traverse((o) => { if (o.material?.map && !o.material.map.isVideoTexture) maps.add(o.material.map); });
     maps.forEach((t) => { if (t.image?.complete !== false && t.image) renderer.initTexture(t); });
     await renderer.compileAsync(scene, camera);
     draw(0);
@@ -343,10 +361,11 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
       old.forEach((t) => t.dispose());
     },
     open() { opened = true; },
+    playFilm(i) { if (i !== showing) { showing = i; film(); } },
     show(i, { neon = 1, open = 1 } = {}) { units.forEach((u, n) => { u.neon = n === i ? neon : 0; u.open = n === i ? open : 0; }); place = i; },
-    run(on) { if (on === running) return; running = on; before = 0; if (on) frame = requestAnimationFrame(loop); else cancelAnimationFrame(frame); },
+    run(on) { if (on === running) return; running = on; before = 0; film(); if (on) frame = requestAnimationFrame(loop); else cancelAnimationFrame(frame); },
     destroy() {
-      running = false; cancelAnimationFrame(frame); observer.disconnect();
+      running = false; cancelAnimationFrame(frame); observer.disconnect(); film();
       scene.traverse((o) => { o.geometry?.dispose(); [o.material].flat().forEach((m) => { m?.map?.dispose(); m?.dispose(); }); });
       road.dispose(); renderer.dispose();
     },

@@ -149,6 +149,10 @@ export function ProjectPage({ project: p, path }) {
           <img src={p.image} alt={`الصفحة الرئيسية لموقع ${p.title}`} width="893" height="768" fetchPriority="high" />
         </div>
       </section>
+      {p.film && <section className="band ink"><div className="wrap project-film">
+        <h2>المتجر وهو شغال</h2>
+        <video src={p.film} poster={`/street/${p.slug}.webp`} width="960" height="594" controls muted loop playsInline preload="none" aria-label={`تصوير من موقع ${p.title}`} />
+      </div></section>}
       <section className="band"><div className="wrap outcomes-grid">
         <div><h2>الفكرة</h2><p className="big">{p.brief}</p><p>{p.insight}</p></div>
         <ul className="outcomes">{p.features.map((f) => <li key={f}><Check size={22} aria-hidden="true" /><div><p>{f}</p></div></li>)}</ul>

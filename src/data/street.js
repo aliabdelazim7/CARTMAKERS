@@ -4,13 +4,14 @@ import { projects } from './projects.js';
 
 // The shops on the homepage street, in walking order. `window` is a picture behind the glass;
 // `room` is the wall colour of a shop you can see into.
-const NEON = { '9ten': ['9TEN', '#ff8a45'], velora: ['Velora', '#ff9cc0'], 'pharaohs-stone': ['Pharaohs Stone', '#6db8ff'], vervac: ['Vervac', '#ff6b7e'] };
+// A client's shop plays a recording of the real store being browsed (public/films, listed by `film` in projects.js).
+const NEON = { opreva: ['OPREVA', '#7ff0e0'], velora: ['Velora', '#ff9cc0'], vervac: ['Vervac', '#ff6b7e'], 'her-majesty-world': ['Her Majesty', '#d59bff'] };
 const PLATFORM_LOOK = { wordpress: ['#5cc4ff', '#1b5a7a'], shopify: ['#a6e35f', '#3f6a26'], qumra: ['#8fa8ff', '#24307a'], salla: ['#7ff0d8', '#0b5f66'], zid: ['#d59bff', '#4a2368'] };
 
 export const MINE = { id: 'mine', sign: 'اسم مشروعك', color: '#c7f36b' };
 export const SHOPS = [
   MINE,
-  ...projects.filter((p) => NEON[p.slug]).map((p) => ({ id: p.slug, sign: NEON[p.slug][0], color: NEON[p.slug][1], window: p.slug, title: p.title, text: p.tag, href: `/projects/${p.slug}`, action: 'ادخل المشروع', group: 'work' })),
+  ...Object.keys(NEON).map((slug) => projects.find((p) => p.slug === slug)).map((p) => ({ id: p.slug, sign: NEON[p.slug][0], color: NEON[p.slug][1], window: p.slug, film: p.film, title: p.title, text: p.tag, href: `/projects/${p.slug}`, action: 'ادخل المشروع', group: 'work' })),
   ...PLATFORMS.map((p) => ({ id: p.id, sign: p.name, color: PLATFORM_LOOK[p.id][0], room: PLATFORM_LOOK[p.id][1], title: `متاجر ${p.name}`, text: `الأنسب لـ: ${p.best}`, href: p.path, action: 'ادخل واعرف التفاصيل', group: 'platforms' })),
   { id: 'offer', sign: `من ${OFFER.price.toLocaleString('en-US')} جنيه`, color: '#c7f36b', room: '#33420f', title: `متجرك يفتح في ${OFFER.delivery}`, text: `شامل الدومين والاستضافة أول سنة، وبنضيفلك أول ${OFFER.products} منتج، وتكمل بعدهم براحتك.`, href: '/contact?package=wc-5000', action: 'ابدأ بالعرض ده', group: 'offer' },
 ];
