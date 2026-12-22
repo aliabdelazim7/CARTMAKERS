@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { SHOPS, SIGN_COLORS } from '../data/street.js';
 import { track } from '../lib/contact.js';
 import { Keepsake } from './Keepsake.jsx';
@@ -15,12 +15,13 @@ export function Street({ brand, onBrand, title, lede }) {
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
   const [keeping, setKeeping] = useState(false);
-  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {});
+  const [loud, setLoud] = useState(false);
+  const root = useRef(null), canvas = useRef(null), street = useRef(null), field = useRef(null), opened = useRef(false), typing = useRef(null), covered = useRef(false), rerun = useRef(() => {}), sound = useRef(null);
   const name = brand.name.trim();
   const color = SIGN_COLORS[brand.color][1];
 
   useEffect(() => {
-    const flat = () => { street.current?.destroy(); street.current = null; setMode('flat'); };
+    const flat = () => { street.current?.destroy(); street.current = null; sound.current?.close(); sound.current = null; setMode('flat'); };
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe || navigator.connection?.saveData) { flat(); return undefined; }
     probe.getExtension('WEBGL_lose_context')?.loseContext();
@@ -33,11 +34,11 @@ export function Street({ brand, onBrand, title, lede }) {
       street.current?.setPlace(restful(p));
       setAt(Math.round(restful(p)));
     };
-    const run = () => street.current?.run(visible && !document.hidden && !covered.current);
+    const run = () => { const on = visible && !document.hidden && !covered.current; street.current?.run(on); sound.current?.run(on); };
     rerun.current = run;
     const pointer = (e) => { if (e.pointerType === 'mouse') street.current?.setPointer(e.clientX / window.innerWidth - 0.5); };
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
-    import('../street/engine.js').then(({ createStreet }) => createStreet(canvas.current, { shops: SHOPS, reducedMotion, onSlow: flat })).then((s) => {
+    import('../street/engine.js').then(({ createStreet }) => createStreet(canvas.current, { shops: SHOPS, reducedMotion, onSlow: flat, onShop: (mine) => sound.current?.shop(mine), onIndoors: (inside) => sound.current?.indoors(inside) })).then((s) => {
       if (gone) { s.destroy(); return; }
       street.current = s; if (opened.current) s.open(); place(); seen.observe(root.current); run(); setMode('live');
     }).catch(flat);
@@ -47,7 +48,7 @@ export function Street({ brand, onBrand, title, lede }) {
     window.addEventListener('pointermove', pointer, { passive: true });
     document.addEventListener('visibilitychange', run);
     return () => {
-      gone = true; seen.disconnect(); street.current?.destroy(); street.current = null;
+      gone = true; seen.disconnect(); street.current?.destroy(); street.current = null; sound.current?.close(); sound.current = null;
       window.removeEventListener('scroll', place); window.removeEventListener('resize', place); window.removeEventListener('pointermove', pointer); document.removeEventListener('visibilitychange', run);
     };
   }, []);
@@ -107,6 +108,15 @@ export function Street({ brand, onBrand, title, lede }) {
     const wait = setTimeout(() => street.current?.playFilm(at), 500);
     return () => clearTimeout(wait);
   }, [mode, at]);
+  const listen = () => {
+    const on = !loud;
+    setLoud(on); track(on ? 'sound_on' : 'sound_off');
+    if (sound.current) { sound.current.turn(on); return; }
+    // Made inside the tap itself, because phones only let a tap start sound.
+    const audio = new AudioContext();
+    audio.resume();
+    import('../street/sound.js').then(({ createSound }) => { sound.current = createSound(audio); sound.current.turn(true); });
+  };
   const goTo = (i) => {
     if (mode === 'flat') { root.current.querySelectorAll('.stop')[i].scrollIntoView(); return; }
     const box = root.current.getBoundingClientRect();
@@ -117,7 +127,6 @@ export function Street({ brand, onBrand, title, lede }) {
     if (!name) { field.current.focus(); return; }
     field.current.blur(); setOpen(true); opened.current = true; street.current?.open();
     if (mode === 'flat' || !typing.current) goTo(0);
-    import('../street/sound.js').then((m) => m.openingSound());
     track('shop_opened');
   };
   const stop = (i) => ({ className: `stop${mode === 'flat' || at === i ? ' on' : ''}`, onFocus: (e) => { if (mode !== 'flat' && at !== i && e.target.matches(':focus-visible')) goTo(i); } });
@@ -134,6 +143,7 @@ export function Street({ brand, onBrand, title, lede }) {
         <nav className="street-nav" aria-label="محلات الشارع">
           {STOPS.map(([i, label], n) => <button key={label} type="button" aria-current={at >= i && (n === STOPS.length - 1 || at < STOPS[n + 1][0]) ? 'true' : undefined} onClick={() => goTo(i)}>{label}</button>)}
         </nav>
+        {mode === 'live' && <button type="button" className="street-sound" aria-pressed={loud} aria-label="صوت الشارع" title={loud ? 'اقفل صوت الشارع' : 'شغّل صوت الشارع'} onClick={listen}>{loud ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}<span>{loud ? 'الصوت شغال' : 'شغّل الصوت'}</span></button>}
         <div {...stop(0)}>
           {picture('street', true)}
           <div className="stop-text">

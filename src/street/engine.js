@@ -37,7 +37,7 @@ const WET = {
   }`,
 };
 
-export async function createStreet(canvas, { shops, assets = '/street/', still = false, reducedMotion = false, onSlow }) {
+export async function createStreet(canvas, { shops, assets = '/street/', still = false, reducedMotion = false, onSlow, onShop, onIndoors }) {
   await Promise.all([document.fonts.load('800 60px Alexandria', 'اسم'), document.fonts.load('800 60px Alexandria', 'Cart')]);
   const small = Math.min(window.innerWidth, window.innerHeight) < 600;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: still, powerPreference: 'high-performance' });
@@ -237,7 +237,7 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
 
   /* State */
   const mine = units[0];
-  let place = 0, walked = 0, speed = 0, opened = false, enter = 0, pointer = 0, clock = 0, tall = false, running = false, frame = 0, before = 0;
+  let place = 0, walked = 0, speed = 0, opened = false, enter = 0, indoors = false, pointer = 0, clock = 0, tall = false, running = false, frame = 0, before = 0;
   // Sharpness steps down until frames keep up; the reflection shrinks with it.
   const LEVELS = small ? [[1.5, 384], [1.2, 320], [1, 256], [0.75, 192]] : [[1.75, 768], [1.35, 512], [1, 384], [0.75, 256]];
   let level = 0, slowFrames = 0, verySlow = 0, frames = 0;
@@ -270,17 +270,18 @@ export async function createStreet(canvas, { shops, assets = '/street/', still =
     }
     // Outside the visitor's shop as soon as they start walking.
     const wantIn = opened && place < 0.12;
-    if (opened) mine.t += dt;
+    if (opened) { if (!mine.t) onShop?.(true); mine.t += dt; }
     if (!wantIn) enter = Math.max(0, enter - dt / 1.1);
     else if (mine.t > 2.2) enter = Math.min(1, enter + dt / 4);
     if (reducedMotion) enter = wantIn ? 1 : 0;
+    if (enter > 0.6 !== indoors) { indoors = !indoors; onIndoors?.(indoors); }
     const home = tall ? 14.5 : 13.6, look = tall ? 1.4 : 2.5, inside = tall ? 2.6 : -0.1, k = ease(enter);
     const x = -walked * STEP;
     let close = units[0];
     for (const u of units) {
       const away = Math.abs(u.x - x);
       if (away < Math.abs(close.x - x)) close = u;
-      if (u !== mine && !still && away < 8.4) u.t += dt;
+      if (u !== mine && !still && away < 8.4) { if (!u.t && dt) onShop?.(false); u.t += dt; }
       const t = reducedMotion && u.t > 0 ? 9 : u.t;
       if (!still) { u.neon = u === mine ? neonAt(t) : neonAt(t * 1.4); u.open = u === mine ? span(t, 1.3, 3.2) : span(t, 0.45, 1.6); }
       u.door.parent.visible = away < 22;
