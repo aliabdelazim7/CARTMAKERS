@@ -3,6 +3,7 @@ import { CircleCheck, MessageCircle } from 'lucide-react';
 import { PACKAGE_CATEGORIES, categoryOfPackage, packageById } from '../data/packages.js';
 import { PLATFORMS } from '../data/platforms.js';
 import { cleanPhone, measure, track, waLink } from '../lib/contact.js';
+import { visitSource } from '../lib/source.js';
 
 const PLATFORM_CHOICES = [...PLATFORMS.map((p) => [p.id, p.name]), ['unsure', 'لسه مش عارف']];
 
@@ -51,7 +52,7 @@ export function LeadForm({ path, full = false, preview = '', pick = null, id = '
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: values.name.trim(), phone, company: values.company.trim(), package_id: packageId, project_type: projectType, message: [preview, values.message.trim()].filter(Boolean).join('\n'), source: path, website: form.current.elements.website.value }),
+        body: JSON.stringify({ name: values.name.trim(), phone, company: values.company.trim(), package_id: packageId, project_type: projectType, message: [preview, values.message.trim()].filter(Boolean).join('\n'), source: path, came_from: visitSource(), website: form.current.elements.website.value }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(/[ء-ي]/.test(result.message || '') ? result.message : '');

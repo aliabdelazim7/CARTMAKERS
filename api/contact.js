@@ -92,6 +92,7 @@ function readLead(body) {
     timeline: line(body.timeline, 100),
     message: text(body.notes, 2000) || text(body.message, 2000),
     source: line(body.source, 60).replace(/[^a-z0-9\-_/]/gi, ''),
+    cameFrom: line(body.came_from, 250),
     recommendation: line(diagnostic.recommendation, 300),
     insight: line(diagnostic.insight, 300),
     pkg,
@@ -120,6 +121,7 @@ function formatLead(lead) {
     ['نتيجة التشخيص', lead.recommendation],
     ['ملاحظة التشخيص', lead.insight],
     ['من صفحة', lead.source],
+    ['جه منين', lead.cameFrom || 'مش معروف'],
     ['التفاصيل', lead.message],
   ];
   return [

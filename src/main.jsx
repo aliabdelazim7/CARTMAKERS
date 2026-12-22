@@ -3,6 +3,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles.css';
 import { App, normalizePath } from './App.jsx';
 import { track } from './lib/contact.js';
+import { rememberSource } from './lib/source.js';
+
+rememberSource();
 
 const root = document.getElementById('root');
 const app = <App path={normalizePath(window.location.pathname)} />;
