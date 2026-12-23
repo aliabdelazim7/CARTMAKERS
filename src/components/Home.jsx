@@ -63,7 +63,7 @@ export function HomePage({ path }) {
           <div>
             <h2>متجر بيستقبل أوردرات في {DELIVERY}</h2>
             <p className="offer-price"><strong>{PRICE}</strong> جنيه</p>
-            <p>شامل الدومين والاستضافة أول سنة، والتجديد بعدها {RENEWAL} جنيه في السنة. نص المبلغ في البداية، والنص عند التسليم.</p>
+            <p>شامل الدومين والاستضافة أول سنة، والتجديد بعدها {RENEWAL} جنيه في السنة. نص المبلغ في البداية، والنص قبل التسليم.</p>
             <a className="btn btn-ink" href="/contact?package=wc-5000">ابدأ بالعرض ده</a>
           </div>
           <ul>{RECEIVE.map(([title, body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ul>
