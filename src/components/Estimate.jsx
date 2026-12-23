@@ -60,7 +60,7 @@ export function Estimate({ shop = '', answers, onAnswers, onClose, callHref = ()
                 {result.pack && <div><dt>الباقة</dt><dd><bdi dir="ltr">{result.pack.name}</bdi></dd></div>}
                 <div><dt>التسليم</dt><dd>{result.delivery}</dd></div>
                 {result.pack
-                  ? <div><dt>الدفع</dt><dd>{money(result.pack.price / 2)} في البداية، و{money(result.pack.price / 2)} عند التسليم</dd></div>
+                  ? <div><dt>الدفع</dt><dd>{money(result.pack.price / 2)} في البداية، و{money(result.pack.price / 2)} قبل التسليم</dd></div>
                   : <div><dt>اشتراك المنصة</dt><dd>بتدفعه للمنصة مباشرة</dd></div>}
               </dl>
               {result.why && <p className="bill-note">{result.why}</p>}
